@@ -1,5 +1,16 @@
 # Poise Connect – P0-Datenschutzprobleme: Analyse und Remediation-Plan
 
+> **Produktionsstand 22.11.2026:** Die P0-Minimal-V2-Berechtigungskorrektur
+> wurde laut Betreiber produktiv umgesetzt und kontrolliert. Sie entzieht
+> Browserrechten den direkten Tabellenzugriff auf `anfragen` und die zwei
+> Messaging-Tabellen und entfernt die zwei Legacy-Messaging-Policies.
+> Die nachstehende Analyse beschreibt den historischen Stand vor dieser
+> Korrektur; insbesondere Aussagen über damals bestehende direkte
+> Browserzugriffe und aktive Legacy-Policies sind nicht mehr aktuell.
+> Die große P0-Migration und die übrigen Maßnahmen sind dadurch nicht
+> abgeschlossen. Kontrollen, Grenzen und Restore:
+> [P0-Minimal-V2-Produktionsabschluss](./privacy-p0-minimal-v2-production-readiness.md).
+
 **Stand:** 27. Oktober 2026
 **Modus:** Read-only-Analyse und neue Dokumentation. Keine Code- oder Bestandsdokumentänderung, keine Migration, kein Produktivzugriff, kein Versand und kein Deployment.
 **Zweck:** Technische Entscheidungsvorlage zur Freigabe einer späteren Implementierung. Keine rechtliche Bewertung oder Produktivfreigabe.

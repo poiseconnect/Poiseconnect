@@ -1,5 +1,11 @@
 # Datenbankabhängigkeiten – Trigger, RPCs, Objekt- und API-Bezüge
 
+> **PROD, 22.11.2026:** P0-Minimal-V2 wurde laut Betreiber ausgeführt;
+> Admin-Dashboard, Matching, Coach-Dashboard und bestehendes Messaging wurden
+> anschließend manuell erfolgreich geprüft. Die große P0-Migration und ihre
+> nachstehend beschriebenen Trigger und RPCs bleiben zurückgestellt.
+> [Produktionsabschluss](../privacy-p0-minimal-v2-production-readiness.md).
+
 > Manuell gepflegte Architekturreferenz (kein Generator-Artefakt).
 > Verbindlichkeitskategorien (REPO / PROD / UNVERIFIZIERT) wie in
 > [database-schema.md](./database-schema.md). Stand: 2026-10-31.

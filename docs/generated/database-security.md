@@ -1,5 +1,13 @@
 # Datenbanksicherheit – Rollen, GRANTs, RLS und Funktionsrechte
 
+> **PROD, 22.11.2026:** P0-Minimal-V2 wurde laut Betreiber ausgeführt.
+> SELECT und MAINTAIN für `anon`/`authenticated` auf `anfragen` und den zwei
+> Messaging-Tabellen sind jeweils false; SELECT für `service_role` jeweils
+> true. Es gibt keine expliziten Spalten-ACLs und keine der zwei
+> Legacy-Messaging-Policies mehr. Angaben unten zu früher aktiven Grants und
+> Policies beschreiben den Vorzustand; die große P0-Migration bleibt
+> zurückgestellt. [Produktionsabschluss](../privacy-p0-minimal-v2-production-readiness.md).
+
 > Manuell gepflegte Architekturreferenz (kein Generator-Artefakt).
 > Rekonstruiert aus allen SQL-Migrationen; Verbindlichkeitskategorien
 > (REPO / PROD / UNVERIFIZIERT) wie in

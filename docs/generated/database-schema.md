@@ -1,5 +1,12 @@
 # Datenbankschema – rekonstruierter Soll-Zustand
 
+> **PROD, 22.11.2026:** Die P0-Minimal-V2-Berechtigungskorrektur wurde laut
+> Betreiber produktiv ausgeführt. Die zwei Legacy-Messaging-Policies sind
+> entfernt; frühere Angaben unten zu deren produktiver Präsenz und breiten
+> Browserrechten beschreiben den Vorzustand. Die große P0-Migration bleibt
+> zurückgestellt. Details:
+> [Produktionsabschluss](../privacy-p0-minimal-v2-production-readiness.md).
+
 > Manuell gepflegte Architekturreferenz (kein Generator-Artefakt).
 > Rekonstruiert aus allen SQL-Migrationen in `supabase/migrations/` in
 > chronologischer und tatsächlicher Abhängigkeitsreihenfolge.
