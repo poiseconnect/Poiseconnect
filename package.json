@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:reengagement-concurrency": "bash scripts/reengagement-concurrency-check.sh",
     "affiliate:preflight": "node scripts/affiliate-preflight.mjs",
+    "affiliate:security-probe": "node scripts/affiliate-security-probe.mjs",
     "affiliate:webhooks": "node scripts/affiliate-shopify-webhooks.mjs"
   },
   "dependencies": {

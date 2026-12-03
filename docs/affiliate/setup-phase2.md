@@ -2,7 +2,8 @@
 
 Stand: 2026-12-03. Ergänzt [foundation.md](./foundation.md).
 
-**Status: Vorbereitet, aber noch KEINE externe Ressource angelegt.**
+**Status: Schritt A (Supabase) ist ausgeführt und verifiziert; die
+Härtungsmigration (siehe unten) sowie die Schritte B–E stehen aus.**
 Jeder Schritt mit ⛔ erfordert eine ausdrückliche Freigabe des Betreibers und
 wird von diesem selbst in den jeweiligen Dashboards ausgeführt. Geheime
 Schlüssel werden niemals im Chat, im Repository oder in Logs weitergegeben.
@@ -13,13 +14,50 @@ Schlüssel werden niemals im Chat, im Repository oder in Logs weitergegeben.
   erreichbar). Shopify setzt das Consent-Cookie `_shopify_cmp` mit
   `domain=mypoise.de` – die geteilte Root-Domain für das Tracking aus
   [foundation.md](./foundation.md) ist damit produktiv bestätigt.
-- Es existieren keinerlei `AFFILIATE_*`-Zugangsdaten: weder in der lokalen
-  Umgebung noch in `.env`-Dateien. `.env.example` listet jetzt alle Namen.
 - Supabase- und Vercel-CLI sind in der Entwicklungsumgebung nicht
   installiert; alle externen Schritte laufen über die Web-Dashboards des
   Betreibers.
 
-## Schritt A – Supabase (⛔ Freigabe erforderlich)
+## Schritt-A-Verifikation (durchgeführt, 03.12.2026)
+
+Das separate Supabase-Projekt „poise-affiliate“ (Region West EU/Ireland)
+existiert; die Foundation-Migration wurde dort ausgeführt. Lokal verifiziert
+(`npm run affiliate:preflight`, read-only):
+
+- Verbindung mit dem neuen `sb_secret_`-Schlüsselformat funktioniert
+  (supabase-js/PostgREST-kompatibel).
+- Alle 13 Tabellen vorhanden; `program_settings`-Seed vollständig.
+- Trennungs-Guard gegen die Poise-Connect-DB und Shadow-Modus bestanden.
+
+Berechtigungs-Proben (`npm run affiliate:security-probe`, Null-Effekt-
+Statements, keine Datenänderung) ergaben eine Abweichung vom dokumentierten
+Append-only-Design: Die Supabase-**Default-Privileges** vergeben für neue
+Tabellen automatisch ALL an `service_role`; der explizite
+`grant select, insert, update` der Foundation-Migration hat das nicht
+eingegrenzt. Tatsächlicher Zustand vor der Härtung:
+
+- `service_role` hatte **DELETE auf allen 13 Tabellen** (unbeabsichtigt).
+- `service_role` hatte UPDATE auch auf `affiliate_audit_log`,
+  `click_events` und `partner_commission_rate_periods` (strikt
+  unveränderliche Tabellen).
+
+**⛔ Nachträgliche Härtungsmigration (Freigabe erforderlich):**
+`supabase-affiliate/migrations/20261203000000_affiliate_security_hardening.sql`
+im SQL-Editor des Affiliate-Projekts ausführen (idempotent, verändert keine
+Daten; die Foundation-Migration wird NICHT erneut ausgeführt). Sie entzieht
+DELETE/TRUNCATE überall, UPDATE auf den unveränderlichen Tabellen, schließt
+die Default-Privileges-Falle für künftige Tabellen und schützt die
+finanziellen Felder des Provisions-Ledgers per Trigger (Korrekturen nur als
+Gegenbuchung).
+
+Nachkontrolle danach:
+
+- `npm run affiliate:security-probe` → Ergebnis „GEHÄRTET“.
+- Optional im SQL-Editor: `docs/sql/affiliate-security-verification.sql`
+  (nur SELECTs: RLS-Status, Policies, Grants, Funktionsrechte,
+  Default-Privileges, Trigger).
+
+## Schritt A – Supabase (✅ ausgeführt, siehe Verifikation oben)
 
 1. Auf [supabase.com](https://supabase.com) ein **neues, separates Projekt**
    anlegen (Organisation Poise, Region EU, z. B. Frankfurt). Niemals das
@@ -114,6 +152,7 @@ eines Production-Deployments:
 | Kommando | Wirkung |
 |---|---|
 | `npm run affiliate:preflight` | Read-only: Env-Präsenz (nur Namen), Trennungs-Guard gegen die Poise-Connect-DB, Shadow-Modus-Guard, Tabellen-/Seed-Prüfung im Affiliate-Projekt |
+| `npm run affiliate:security-probe` | Null-Effekt-Proben (Filter auf nicht existierende Schlüssel): prüft, ob service_role unbeabsichtigte DELETE-/UPDATE-Rechte besitzt |
 | `npm run affiliate:webhooks` | Read-only: listet bestehende Webhook-Subscriptions der App |
 | `npm run affiliate:webhooks -- --apply` | ⛔ legt fehlende Subscriptions an (nur nach Freigabe) |
 
