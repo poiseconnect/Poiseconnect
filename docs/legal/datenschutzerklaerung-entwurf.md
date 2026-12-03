@@ -318,6 +318,13 @@ Dienstleisterkopien, vor Veröffentlichung verbindlich festlegen.]**
 Aufbewahrung erforderlicher Abrechnungsbelege Löschkriterien und tatsächliche
 Umsetzung bestätigen; keine Kontaktdaten für spätere Wiederbuchung
 zurückbehalten.]**
+**[Ziel ist, nicht mehr benötigte operative Klient:innendaten und
+Klient:innen-zu-Einzelsitzung-Verknüpfungen nach endgültigem Abschluss und
+erforderlicher Abrechnung möglichst früh zu löschen. Coachbezogene,
+erforderliche Abrechnungsaggregate und gesetzlich aufzubewahrende
+Rechnungsbelege sind getrennt zu behandeln. Dieses Verfahren ist noch nicht
+produktiv bestätigt; konkrete Kriterien, Belegfristen, Empfänger- und
+Backuplöschung vor Veröffentlichung ergänzen.]**
 
 ### C.3 Termine und Sitzungen
 

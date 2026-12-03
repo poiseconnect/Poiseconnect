@@ -97,17 +97,34 @@ Bestätigung bleibt erforderlich.
    Betreiberbestätigung und [Löschkonzept-Entwurf](./loeschkonzept-entwurf.md),
    Abschnitte 2.6–2.7.
 4. **Betreuungsabschluss und Datenminimierung:** Kriterien für endgültigen
-   Abschluss, rechtlich und steuerlich erforderliche Restfelder,
-   historische Rechnungs-/Coachzuordnung sowie Zugriffsschutz und sichere
-   Trennung von operativen Daten verbindlich entscheiden. Die
-   Geschäftsentscheidung schließt die Aufbewahrung der E-Mail für spätere
-   Kontaktaufnahme oder Wiederbuchung aus; notwendige Rechnungsangaben
-   und unabhängige Newsletterbestände sind gesondert zu beurteilen.
-   **Relevant:** Art. 5, 6, 9 und 17 DSGVO und konkrete
+   Abschluss, Aggregatfelder, rechtlich und steuerlich erforderliche
+   Restdaten, Korrekturverfahren, historische Snapshot-IDs und Zugriffsschutz
+   verbindlich entscheiden. Die Geschäftsentscheidung schließt die
+   Aufbewahrung von Kontaktangaben für Wiederbuchung sowie eine dauerhafte
+   Klient:innen-zu-Sitzung-Zuordnung aus, sofern letztere nicht konkret
+   erforderlich ist. Unabhängige Newsletterbestände und gesetzlich
+   erforderliche personenbezogene Rechnungsbelege sind gesondert zu
+   beurteilen. **Relevant:** Art. 5, 6, 9 und 17 DSGVO und konkrete
    Aufbewahrungspflichten. **Grundlagen:**
    [Implementierungsplan](./loeschkonzept-implementierungsplan.md),
-   insbesondere Abschnitte 2–5; lokaler Arbeitsbaum, kein
-   Produktivnachweis.
+   insbesondere Abschnitte 2–4; Geschäftsentscheidung vom 03.12.2026.
+5. **Aggregat, Jahresläufe und mögliche Zweijahresfrist:** Steuerberatung
+   und Rechtsberatung müssen bestätigen, ob clientreferenzfreie
+   Coach-/Quartalsaggregate (Zahl, Zeitraum, erforderlicher Tarif,
+   Honorar, Provision und Status) für konkrete Bücher, Belege,
+   Korrekturen und Nachfragen ausreichen, und ob einzelne Leistungsdaten
+   oder Klient:innenzuordnungen gesetzlich notwendig sind. Die gewünschten
+   Februar-/April-Läufe sind organisatorische Bereinigungstermine, keine
+   gesetzlichen Fristen; frühere Löschung nach abgeschlossenem
+   Abrechnungszweck ist das Ziel. Eine zweijährige Aufbewahrung einzelner
+   Klient:innen-Sitzungszuordnungen darf nur nach konkretem Nachweis eines
+   notwendigen Zwecks und rechtlicher Prüfung als eng begrenzte Ausnahme
+   festgelegt werden; eine pauschale Zweijahresfrist ist nicht belegt.
+   **Relevant:** Art. 5 Abs. 1 lit. e DSGVO, Art. 17 DSGVO,
+   § 132 BAO und einschlägige steuerliche/unternehmensrechtliche Pflichten.
+   **Grundlagen:** [Löschkonzept](./loeschkonzept-entwurf.md), Abschnitt
+   2.7, und [Implementierungsplan](./loeschkonzept-implementierungsplan.md),
+   Abschnitte 3–4.
 
 ### Spätere Optimierungen
 

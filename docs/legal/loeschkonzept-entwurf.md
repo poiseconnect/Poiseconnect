@@ -126,11 +126,21 @@ Verantwortlichkeit ist gesondert zu beurteilen.
   [Implementierungsplan](./loeschkonzept-implementierungsplan.md)
   beschreibt Voraussetzungen und Blocker; dies ist noch nicht produktiv
   umgesetzt. Betroffenenrechte bleiben davon unabhängig.
+- **Zeitpunkt:** Sobald Abschluss, relevante Sitzungen und die für die
+  erforderliche Abrechnung nötigen Quartalsvorgänge nachweisbar finalisiert
+  sind, soll die personenbezogene operative Zuordnung entfernt werden.
+  Sie darf nicht nur wegen eines jährlichen Bereinigungstermins bis Februar
+  oder April aufbewahrt werden. Eine konkrete gesetzliche Pflicht oder
+  ungelöste Abrechnungs-/Korrekturanforderung kann einzelne Felder
+  ausnehmen; dies ist je Fall zu dokumentieren.
 - **Technik:** Status `beendet` ist keine Löschung. Ein durchgängiger
   produktiver Löschablauf über Anfragen, externe Kopien und Abhängigkeiten
-  ist nicht nachgewiesen.
+  ist nicht nachgewiesen. Das Zielverfahren ist eine zeitlich begrenzte
+  Erfassung der für den Betreuungs- und Abrechnungsprozess nötigen
+  Sessionzuordnung und anschließende Aggregation ohne Klient:innen-ID.
 - **Offen:** Verbindliches Betreuungsende, Rolle von Poise und der
-  Fachperson, sachgerechte Fristen, zulässige getrennte Archivierung und
+  Fachperson, rechtlich ausreichende Abrechnungsaggregate, sachgerechte
+  Fristen, zulässige getrennte Archivierung, Snapshot-Behandlung und
   Behandlung offener Vorgänge.
 
 ### 2.4 Gesundheits- und Matchingdaten
@@ -212,11 +222,40 @@ Verantwortlichkeit ist gesondert zu beurteilen.
   aufbewahrungspflichtiger Datensatz ist, ist gesondert steuerrechtlich
   zu prüfen. Dies ist keine pauschale Siebenjahresfrist für alle
   Sitzungsdaten oder Kalenderkopien.
-- **Vorschlag:** Nur für Rechnung und gesetzliche Nachvollziehbarkeit
-  erforderliche Informationen nach bestätigter Rechtsgrundlage
-  zweckgebunden vorhalten. Nach Ablauf der tatsächlich einschlägigen
-  Pflicht und sonstiger konkret begründeter Ausnahmen löschen oder
-  irreversibel anonymisieren. Eine zusätzliche Frist ist nicht festgelegt.
+- **Geschäftsziel:** Coachidentität, Zahl der durchgeführten Sitzungen,
+  Quartal, erforderlicher Stundensatz, Honorar, Provisionssatz/-betrag,
+  Abrechnungsstatus und Rechnungsreferenzen für notwendige Buchhaltung
+  erhalten. Eine dauerhafte Klient:innen-zu-Einzelsitzung-Verknüpfung ist
+  nicht gewünscht, sofern sie nicht konkret erforderlich ist.
+- **Vorschlag:** Nach Abschluss des Betreuungsvorgangs und der
+  zugehörigen Quartalsabrechnung die notwendigen Finanzwerte in
+  clientreferenzfreie Coach-/Quartalsaggregate überführen und die
+  operative Einzelzuordnung entfernen. Aggregation muss alle erforderlichen
+  Gebühren-, Umsatzsteuer- und Provisionsgruppen erhalten, darf aber keine
+  Klient:innen-ID, Session-ID, exakten Sitzungstage, Kalenderreferenz oder
+  rückverknüpfbare Hashes enthalten. Bis zur abgeschlossenen Prüfung nicht
+  automatisch als anonym bezeichnen. Eine dauerhafte Detail-Einzelzeile
+  ist nicht die Standardlösung.
+- **Bereinigungstermine:** Anfang Februar Q1–Q3 des Vorjahres und im April
+  Q4 des Vorjahres sind gewünschte organisatorische Kontroll-/Nachläufe
+  (z. B. Februar 2027: Q1–Q3 2026; April 2027: Q4 2026), keine
+  gesetzlichen Fristen und keine Mindestaufbewahrung. Wenn die
+  erforderliche Abrechnung früher endgültig abgeschlossen ist, soll die
+  nicht mehr erforderliche Klient:innenreferenz früher entfernt werden.
+- **Zweijahresalternative:** Für eine pauschale zweijährige Speicherung
+  einzelner Klient:innen-Sitzungszuordnungen ist bisher weder eine
+  konkrete gesetzliche Pflicht noch eine notwendige Korrekturgrundlage
+  belegt. Nur eine rechtlich geprüfte, tatsächlich notwendige Ausnahme
+  rechtfertigt eine befristete Einzelfallaufbewahrung mit minimalem
+  Umfang, beschränktem Zugriff, begründetem Fristbeginn und Reviewtermin.
+  Ist der Zweck erfüllt, gilt die kürzere Frist.
+- **Rechnungen:** Personenbezogene Angaben, die in einem gesetzlich
+  erforderlichen Rechnungsbeleg enthalten sein müssen, bleiben im
+  Originalbeleg unverändert und zweckgebunden gespeichert. Die
+  grundsätzlich siebenjährige Frist des § 132 BAO (gegebenenfalls länger)
+  wird nicht pauschal auf operative Anfrage-, Kalender- oder
+  Einzelsitzungszuordnungen übertragen; Anwendbarkeit und Fristbeginn je
+  Beleg sind steuerlich zu bestätigen.
 - **Technik:** `sessions` ist die führende Quelle für abrechenbare
   Sitzungen. Ein feld- oder datensatzbezogener Lösch- und Archivierungsweg
   einschließlich Rechnungsbezug ist produktiv nicht belegt; keine
@@ -225,10 +264,16 @@ Verantwortlichkeit ist gesondert zu beurteilen.
   Entfernung oder Minimierung erfordert daher kompatible Anpassungen und
   Nachweise wie im
   [Implementierungsplan](./loeschkonzept-implementierungsplan.md).
+  Quartalssnapshots enthalten laut Repository-Modell derzeit individuelle
+  Session-/Anfrage-IDs und sind daher noch keine clientreferenzfreie
+  Aggregation. Freigegebene Beträge und sevDesk-Rechnungen dürfen nicht
+  verändert werden; eine Entfernung alter IDs aus Snapshots benötigt eine
+  separate Rechts-/Datenintegritätsentscheidung.
 - **Offen:** Steuerlich relevante Felder, konkrete Fristberechnung und
-  Ausnahmen, technisch sichere Trennung von rein organisatorischen Daten,
-  Zugriffsschutz und gegebenenfalls Art.-9-Ausnahme. Dieselbe Information
-  kann mehreren Zwecken dienen und ist je Zweck zu prüfen.
+  Ausnahmen, Gruppierung der Aggregate, rechtlich ausreichende Nachweise,
+  Korrekturweg, Snapshot-Redaktion, Reidentifizierungsrisiko, Zugriffsschutz
+  und gegebenenfalls Art.-9-Ausnahme. Dieselbe Information kann mehreren
+  Zwecken dienen und ist je Zweck zu prüfen.
 
 ### 2.8 Einwilligungs- und Widerrufsnachweise
 
@@ -264,6 +309,12 @@ Verantwortlichkeit ist gesondert zu beurteilen.
   bestätigten Pflicht und sonstiger begründeter Anforderungen löschen oder
   irreversibel anonymisieren; bis dahin Zugriff zweckgebunden begrenzen.
   Eine zusätzliche Frist ist **noch nicht festgelegt**.
+- Coachbezogene Quartalssummen, Honorare, Provisionsdaten und
+  Rechnungsstatus sollen getrennt von Klient:innenidentität erhalten
+  bleiben. Gesetzlich erforderliche personenbezogene Daten auf
+  Klient:innenrechnungen bleiben unverändert im Beleg; andere
+  Abrechnungsaggregate enthalten nach Zielbild keine identifizierenden
+  Klient:innenreferenzen.
 - **Technik:** Rechnungs- und Sitzungsdaten sowie gegebenenfalls sevDesk
   bilden getrennte Ablage- beziehungsweise Abrechnungswege. Ein
   vollständiger produktiver Archivierungs- und Löschprozess einschließlich
