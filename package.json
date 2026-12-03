@@ -11,7 +11,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "test:reengagement-concurrency": "bash scripts/reengagement-concurrency-check.sh"
+    "test:reengagement-concurrency": "bash scripts/reengagement-concurrency-check.sh",
+    "affiliate:preflight": "node scripts/affiliate-preflight.mjs",
+    "affiliate:webhooks": "node scripts/affiliate-shopify-webhooks.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.43.4",
