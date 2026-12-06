@@ -1,11 +1,19 @@
 # Poise Connect – Lösch- und Aufbewahrungskonzept
 
-**Arbeitsstand: 23. November 2026. Entwurf, nicht freigegeben.** Dieses
+**Arbeitsstand: 6. Dezember 2026. Entwurf, nicht freigegeben.** Dieses
 Konzept betrifft Poise Connect; Website- und Shop-Daten benötigen eigene
 Regeln. Es basiert auf bereits vorhandener Dokumentation und einzelnen
 lokalen Statusnachweisen, nicht auf einer erneuten Gesamtprüfung oder einem
 Produktivzugriff. Es begründet weder eine Freigabe zur Löschung noch eine
-automatische Löschroutine.
+automatische Löschroutine. Neue Geschäftsgrundlage sind die
+[AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) und der
+[Kooperations- und Plattformdienstleistungsvertrag](./kooperationsvertrag-dezember-2026-aktualisiert.md)
+mit den Vergütungsanlagen A (Deutschland, prozentuale Service Fee) und
+B (Österreich, fixe terminabhängige Service Fee). Soweit Poise Daten im
+Auftrag der Fachperson verarbeitet (siehe
+[Rollenmatrix](./datenschutz-rollenmatrix.md)), richten sich Löschung und
+Rückgabe zusätzlich nach deren Weisungen und der
+[Auftragsverarbeitungsvereinbarung](./auftragsverarbeitungsvereinbarung-entwurf.md).
 
 Die nachfolgenden Löschkriterien sind **vorläufige Vorschläge** und vor
 Anwendung rechtlich und fachlich zu prüfen. Die gesetzliche Grundfrist für
@@ -222,11 +230,26 @@ Verantwortlichkeit ist gesondert zu beurteilen.
   aufbewahrungspflichtiger Datensatz ist, ist gesondert steuerrechtlich
   zu prüfen. Dies ist keine pauschale Siebenjahresfrist für alle
   Sitzungsdaten oder Kalenderkopien.
-- **Geschäftsziel:** Coachidentität, Zahl der durchgeführten Sitzungen,
-  Quartal, erforderlicher Stundensatz, Honorar, Provisionssatz/-betrag,
-  Abrechnungsstatus und Rechnungsreferenzen für notwendige Buchhaltung
-  erhalten. Eine dauerhafte Klient:innen-zu-Einzelsitzung-Verknüpfung ist
+- **Geschäftsziel:** Coachidentität, Zahl der durchgeführten
+  kostenpflichtigen Termine, Quartal, Tätigkeitsland, gültige
+  Vergütungsanlage samt Vertrags-/Vergütungsversion, Kooperationsstatus,
+  je nach Modell erforderlicher Tarif beziehungsweise fixe Service Fee je
+  Termin, Honorar-/Bemessungswerte (nur Anlage A), Provisions-/Fee-Satz
+  und -Betrag, Abrechnungsstatus und Rechnungsreferenzen für notwendige
+  Buchhaltung erhalten. Eine dauerhafte
+  Klient:innen-zu-Einzelsitzung-Verknüpfung ist
   nicht gewünscht, sofern sie nicht konkret erforderlich ist.
+- **Vergütungsmodelle:** Für die österreichische fixe terminabhängige
+  Service Fee (Anlage B) sind individuelles Beratungshonorar und
+  Sitzungsdauer für Poises eigene Abrechnung nicht erforderlich; für die
+  deutsche honorarabhängige Service Fee (Anlage A) bleibt die
+  Netto-Bemessungsgrundlage erforderlich. Kostenlose Erstgespräche,
+  unentgeltliche Einheiten und abgesagte oder nicht durchgeführte
+  Termine sind gebührenfrei und dürfen in keiner Fee-Zählung erscheinen.
+  Neue Modelle gelten nur ab dem jeweils wirksamen Vertragsbeginn; keine
+  rückwirkende Veränderung historischer Abrechnungen. Welche
+  Einzelterminnachweise als Grundaufzeichnungen gesetzlich erhalten
+  bleiben müssen, ist steuerlich offen.
 - **Vorschlag:** Nach Abschluss des Betreuungsvorgangs und der
   zugehörigen Quartalsabrechnung die notwendigen Finanzwerte in
   clientreferenzfreie Coach-/Quartalsaggregate überführen und die
@@ -347,6 +370,47 @@ Verantwortlichkeit ist gesondert zu beurteilen.
 - **Offen:** Tatsächliche Log-, Backup-, Export- und Anbieterfristen,
   eingeschränkter Zugriff, Löschbarkeit, Behandlung gescheiterter Jobs,
   nicht zuordenbarer Events, Restore-Nachbearbeitung und Nachweisführung.
+
+### 2.11 Beendigungsszenarien als getrennte Auslöser
+
+Die folgenden Szenarien haben jeweils eigene Auslöser, Zuständigkeiten
+und Prüfkriterien; keines ersetzt ein anderes:
+
+- **Abgelehnte Anfragen** und **nicht zustande gekommene
+  Beratungsverhältnisse:** Behandlung nach Abschnitt 2.2; keine
+  Abrechnungsblocker, da keine kostenpflichtigen Einheiten entstanden
+  sind.
+- **Abgeschlossene Beratungsverhältnisse:** Behandlung nach
+  Abschnitten 2.3 und 2.7 (Aggregation, dann Entfernen der operativen
+  Zuordnung).
+- **Beendigung der Plattformnutzung durch Klient:innen:** Die Beendigung
+  berührt das Beratungsverhältnis mit der Fachperson nicht (AGB § 14);
+  Poise prüft die eigenen Zwecke und löscht nicht mehr Benötigtes.
+- **Beendigung des Kooperationsvertrags durch die Fachperson:** Zugang,
+  Profil und Kennzeichnung enden (Kooperationsvertrag § 9). Poise
+  ermöglicht den Export der für die Fachperson erforderlichen Daten und
+  löscht im Auftrag verarbeitete Daten nach Weisung beziehungsweise
+  AVV § 10; eigene Service-Fee-Belege von Poise bleiben nach diesem
+  Konzept erhalten. Offene Abrechnungen bis Vertragsende abschließen;
+  für danach außerhalb erbrachte Leistungen fällt keine Service Fee an
+  und es entstehen keine neuen Daten.
+- **Fortsetzung eines Beratungsverhältnisses außerhalb von Poise:**
+  Keine weitere operative Verarbeitung durch Poise; Übergabe an die
+  Fachperson im zulässigen Umfang, danach Löschprüfung der
+  Plattformdaten.
+- **Widerruf einer Einwilligung** und **datenschutzrechtliche
+  Löschanträge:** eigene Auslöser nach Abschnitt 3; nicht durch
+  Abrechnungs- oder Beendigungsprüfungen verzögern, soweit Daten
+  unabhängig löschbar sind.
+
+Offene Abrechnungen dürfen nicht automatisch die Löschung sämtlicher
+hierfür nicht benötigter personenbezogener Daten verhindern. Bei
+Auftragsverarbeitung sind die Weisungen der jeweiligen Verantwortlichen
+und Art. 28 DSGVO zu berücksichtigen; externe Datenkopien, Backups,
+Kalender, E-Mail-Dienstleister und gesetzliche Belegarchive sind je
+Szenario einzubeziehen (Abschnitt 2.10 und
+[Implementierungsplan](./loeschkonzept-implementierungsplan.md),
+Abschnitt 6).
 
 ## 3. Vorgeschlagener Umgang mit einem Löschbegehren
 

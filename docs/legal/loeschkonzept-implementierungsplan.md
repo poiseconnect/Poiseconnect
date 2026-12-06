@@ -1,11 +1,16 @@
 # Poise Connect – Implementierungsplan für kontrollierte Datenlöschung
 
-**Status: Entscheidungsvorlage, nicht implementiert und nicht freigegeben.**
+**Status: Entscheidungsvorlage, nicht implementiert und nicht freigegeben.
+Stand: 6. Dezember 2026.**
 Dieser Plan ergänzt das [Lösch- und Aufbewahrungskonzept](./loeschkonzept-entwurf.md)
 auf Grundlage einer gezielten Prüfung des lokalen Arbeitsbaums und der
 bestehenden Referenzen. Er ist weder eine Anweisung zur produktiven
 Ausführung noch ein Nachweis einer vollständigen Produktionsinventur.
 Keine produktiven Daten wurden für diesen Plan abgefragt oder verändert.
+Die neue Geschäftsgrundlage (AGB Dezember 2026, Kooperationsvertrag mit
+Vergütungsanlagen A/B) und deren technische Folgen sind im
+[Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md)
+beschrieben; dessen Arbeitspaket 5 baut auf diesem Plan auf.
 
 ## 1. Ziel und Nachweisstand
 
@@ -191,25 +196,42 @@ coach_quarter_billing_aggregates
   coach_id                   UUID FK -> team_members.id
   billing_year               INTEGER
   billing_quarter            INTEGER
+  fee_model                  Vergütungsanlage (prozentual-DE | fix-AT)
+                             samt Vertrags-/Vergütungsversion
   bundle_key                 ENUM/CHECK der verwendeten Coach-Rechnung
   employment_group           nur falls für Rechnungsposition erforderlich
   client_tax_treatment       nur erforderliche VAT-Berechnungsklasse
-  commission_rate            angewandter Satz (je Position/Rategruppe)
+  commission_rate            angewandter Satz (nur Anlage A, je Position)
+  service_fee_per_session    fixer Satz je Termin (nur Anlage B)
   coach_tax_rate             falls zur Reproduktion der Berechnung nötig
-  session_count              INTEGER
-  total_duration_min         INTEGER
-  service_rate               erforderlicher Stundensatz/Tarif
-  client_fee_total           NUMERIC
-  coach_honorarium_total     NUMERIC
-  poise_commission_total     NUMERIC
+  session_count              INTEGER (nur kostenpflichtige, tatsächlich
+                             durchgeführte Termine; fee-freie Einheiten
+                             erscheinen nicht)
+  total_duration_min         INTEGER (nur Anlage A, falls erforderlich)
+  service_rate               erforderlicher Stundensatz/Tarif (Anlage A)
+  client_fee_total           NUMERIC (nur Anlage A)
+  coach_honorarium_total     NUMERIC (nur Anlage A)
+  poise_commission_total     NUMERIC (Fee-Betrag beider Modelle)
   calculation_version        TEXT
   currency                   TEXT
   finalized_at               TIMESTAMPTZ
   correction_state           kontrollierter Status
-  Idempotenzschlüssel: Coach + Periode + Bundle + freigegebene
+  Idempotenzschlüssel: Coach + Periode + Modell + Bundle + freigegebene
   Gruppierungsdimensionen (keine Client-/Session-ID oder daraus
   abgeleiteter Hash)
 ```
+
+**Stand der lokalen Vorbereitung:** Auf dem Branch
+`feat/coach-quarter-aggregates` (Commit `786d5f6`) existieren ein
+additiver Migrationsentwurf
+(`supabase/migrations/20261203000000_coach_quarter_billing_aggregates.sql`),
+die Bibliothek `app/lib/coachQuarterAggregates.js` (Aggregation über die
+bestehende Rechnungslogik, Vergleichsfunktion, idempotenter
+Replace-Plan, Dry-Run mit Blockern) und 19 synthetische Tests. Diese
+Vorbereitung bildet das bisherige prozentuale Modell ab; die Dimension
+`fee_model` samt Anlage-B-Logik (fixe Termin-Fee, keine Honorar-/
+Dauerpflichtfelder) ist gemäß Umstellungsplan Arbeitspaket 4/5 noch zu
+ergänzen. Nichts davon ist produktiv ausgeführt.
 
 `service_rate` und die Honorarbegriffe müssen vor Schemafreigabe anhand
 der aktuellen `sessions.price`, `commission`, `payout`- und
@@ -222,6 +244,11 @@ als nötig enthalten. Die Provisionsrate wird aus dem konkreten
 Leistungszeitpunkt in `Europe/Vienna` und der damals gültigen
 Coach-Statusperiode berechnet und im finalisierten Aggregat festgehalten:
 vor Q4 2026 grundsätzlich 30 %, ab Q4 Partner 30 % und Netzwerk 25 %.
+Ab dem jeweils wirksamen Vertragsbeginn der neuen Kooperationsverträge
+gilt stattdessen die vereinbarte Vergütungsanlage (Deutschland:
+Netzwerk 25 %/Partner 30 % des Nettohonorars; Österreich: fix
+37,50 €/45,00 € netto je kostenpflichtigem Termin); frühere
+Leistungszeiträume bleiben unverändert nach der alten Logik abgerechnet.
 Spätere Statusänderungen dürfen das Aggregat nicht neu berechnen.
 
 Das Aggregat enthält ausdrücklich **keine** Klient:innen-ID, `anfrage_id`,

@@ -1,11 +1,14 @@
 # Offene Punkte zur gemeinsamen Datenschutzerklärung
 
-**Freigabestatus: nicht veröffentlichungsreif.** Die Website-Erklärung vom
+**Freigabestatus: nicht veröffentlichungsreif. Stand: 6. Dezember 2026.**
+Die Website-Erklärung vom
 19. Oktober 2026 und die Shopify-Erklärung vom 1. November 2026 wurden von
 der Betreiberin als Text bereitgestellt. Sie beschreiben frühere Angaben,
 belegen aber für sich allein keine aktuelle Konfiguration oder Verträge.
 Der Entwurf ist sprachlich konsolidiert; rechtliche und tatsächliche
-Bestätigung bleibt erforderlich.
+Bestätigung bleibt erforderlich. Neue Grundlage sind die
+[AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) und der
+[Kooperations- und Plattformdienstleistungsvertrag](./kooperationsvertrag-dezember-2026-aktualisiert.md).
 
 ## Unternehmensdaten und Verantwortlichkeiten
 
@@ -19,12 +22,20 @@ Bestätigung bleibt erforderlich.
    **Relevant:** Art. 13 und 14 DSGVO. **Grundlagen:** bereitgestellte
    Website-Erklärung, [Shop-Impressum](https://shop.mypoise.de/policies/legal-notice),
    `app/lib/healthDataConsentShared.js`.
-2. **Poise, Fachpersonen und Shopify:** Die tatsächliche Verantwortung je
-   Vermittlung, Weitergabe, Betreuung, Termin, Zahlung und Shopify-Funktion
-   sowie gegebenenfalls die wesentlichen Inhalte einer Art.-26-Vereinbarung
-   festlegen. **Relevant:** korrekte Information über Verantwortliche,
-   Empfänger und Betroffenenrechte. **Grundlagen:** bereitgestellte
-   Erklärungen; `docs/privacy-handover-architecture-decision.md`.
+2. **Rollenmatrix und Vereinbarungen:** Die vorgeschlagene
+   [Rollenmatrix](./datenschutz-rollenmatrix.md) (Poise als
+   Verantwortliche, Auftragsverarbeitung für Rechnungsstellung der
+   Fachperson und eigenständig gewonnene Klient:innen, mögliche
+   Art.-26-Kandidaten) rechtlich bestätigen; den
+   [AVV-Entwurf](./auftragsverarbeitungsvereinbarung-entwurf.md)
+   vervollständigen (TOM-Anlage, Unterauftragsverarbeiter, Drittland,
+   Meldewege) und mit den Fachpersonen abschließen. **Relevant:**
+   Art. 26 und 28 DSGVO. **Grundlagen:** Kooperationsvertrag § 7 Abs. 8.
+3. **Datenschutz-Folgenabschätzung:** Prüfen und dokumentieren, ob für
+   die Verarbeitung besonderer Kategorien in Verbindung mit der
+   thematischen Orientierungsfunktion eine DSFA nach Art. 35 DSGVO
+   erforderlich ist (Positivlisten der DSB berücksichtigen).
+   **Status:** offen, nicht begonnen.
 
 ### Spätere Optimierungen
 
@@ -65,18 +76,36 @@ Bestätigung bleibt erforderlich.
 
 ### Zwingend vor Veröffentlichung
 
-1. **Anfrage, Matching und Coachwechsel:** Art.-6- und Art.-9-Grundlage,
-   Umfang der ausdrücklichen Einwilligung, Empfänger, Weitergabe beim
-   Wechsel und Umgang mit bisherigen Nachrichten für die tatsächlich
-   genutzten Abläufe festlegen. Prüfen, ob Art. 22 DSGVO relevante
-   automatisierte Entscheidungen vorliegen und gegebenenfalls Logik,
-   Tragweite und Folgen erläutern. **Relevant:** Transparenz und
-   Rechtmäßigkeit sensibler Verarbeitung. **Grundlagen:**
-   `app/lib/healthDataConsentShared.js`,
-   `docs/privacy-handover-architecture-decision.md` und
-   `docs/privacy-p0-remediation-plan.md`; die Zielarchitektur ist kein
-   Nachweis des aktuellen Produktivzustands.
-2. **Widerruf, Klaviyo und optionale Funktionen:** Den praktischen
+1. **Thematische Orientierung – Produktivstand und Zielzustand:** Die
+   derzeit produktive Reihenfolgeberechnung verwendet neben den
+   Themengewichten auch Leidensdruck, Diagnose, Ausbildungsrolle und das
+   interne Qualifikationsmerkmal und zeigt nur Fachpersonen mit
+   Themenwert > 0 an (Code-Analyse 06.12.2026, siehe
+   [Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md),
+   Abschnitt 0). Entscheiden: belastungs-/diagnosebasierte Faktoren
+   entfernen (Zielzustand) oder bis dahin Art.-9-Grundlage und
+   transparente Beschreibung in der veröffentlichten Erklärung
+   sicherstellen. Zusätzlich den Widerspruch zu AGB § 5 auflösen
+   (Auswahl „nicht auf angezeigte Fachpersonen beschränkt“ vs.
+   gefilterte Formularliste). Profiling-Einordnung nach Art. 4 Nr. 4 und
+   Negativabgrenzung zu Art. 22 DSGVO dokumentieren. **Relevant:**
+   Art. 5, 6, 9, 13, 22 DSGVO.
+2. **Einwilligungsstruktur des Anfrageformulars:** Die vier getrennten
+   Bestätigungen (AGB, Kenntnisnahme Datenschutzerklärung, ausdrückliche
+   Art.-9-Einwilligung, Newsletter) und den vorgeschlagenen
+   Einwilligungstext rechtlich prüfen (Bestimmtheit, Empfängerbenennung,
+   Widerrufsfolgen, Nachweis/Versionierung, Zeitpunkt vor Datenerhebung).
+   Die bisherige verpflichtende Diagnosefrage entfällt nach
+   Geschäftsentscheidung; Übergang und Altdaten regeln. **Relevant:**
+   Art. 4 Nr. 11, 7, 9 Abs. 2 lit. a DSGVO.
+3. **Erforderlichkeit der Stammangaben:** Prüfen, ob eine
+   Volljährigkeitsbestätigung das vollständige Geburtsdatum ersetzt
+   (AGB § 4) und ob Anschrift und Beschäftigungsgrad erst später (für
+   die Rechnungsstellung der Fachperson) erhoben werden können.
+   `beschaeftigungsgrad` und `invoice_with_vat` sind derzeit
+   Abrechnungs-Gruppierungen; Änderungen nur mit Arbeitspaket 4
+   abstimmen. **Relevant:** Art. 5 Abs. 1 lit. c DSGVO.
+4. **Widerruf, Klaviyo und optionale Funktionen:** Den praktischen
    Widerrufs- und Löschprozess einschließlich Empfänger- und
    Dienstleisterkopien sowie die Folgen für laufende Anfragen bestätigen.
    Historische Klaviyo-Kontakte, Abmeldeweg und Verarbeitung getrennt von
@@ -86,7 +115,7 @@ Bestätigung bleibt erforderlich.
    13–17 DSGVO und elektronische Werbung. **Grundlagen:** bereitgestellte
    Website-Erklärung; `AI_CONTEXT.md`; `docs/privacy-audit-closeout.md`;
    bestätigte produktive Klaviyo-Deaktivierung.
-3. **Organisatorische Termine und Abrechnung:** Die Betreiberin bestätigt,
+5. **Organisatorische Termine und Abrechnung:** Die Betreiberin bestätigt,
    dass Poise Connect keine therapeutischen oder psychologischen
    Sitzungsnotizen und keine Behandlungsdokumentation speichert. Welche
    organisatorischen Termin- und abrechnungsrelevanten Sitzungsfelder
@@ -96,7 +125,13 @@ Bestätigung bleibt erforderlich.
    Fachpersonen nicht pauschal auf Poise übertragen. **Grundlagen:**
    Betreiberbestätigung und [Löschkonzept-Entwurf](./loeschkonzept-entwurf.md),
    Abschnitte 2.6–2.7.
-4. **Betreuungsabschluss und Datenminimierung:** Kriterien für endgültigen
+6. **Supervision und kollegialer Austausch:** Regeln für den Grundsatz
+   anonymisierter Fallinformationen und für die ausnahmsweise
+   Verarbeitung personenbezogener Fallinformationen festlegen
+   (Rechtsgrundlage, Einwilligung der Klient:in, Verschwiegenheit,
+   Dokumentation). **Relevant:** Art. 6, 9 DSGVO; Kooperationsvertrag
+   § 2.4, § 3.2.
+7. **Betreuungsabschluss und Datenminimierung:** Kriterien für endgültigen
    Abschluss, Aggregatfelder, rechtlich und steuerlich erforderliche
    Restdaten, Korrekturverfahren, historische Snapshot-IDs und Zugriffsschutz
    verbindlich entscheiden. Die Geschäftsentscheidung schließt die
@@ -108,7 +143,7 @@ Bestätigung bleibt erforderlich.
    Aufbewahrungspflichten. **Grundlagen:**
    [Implementierungsplan](./loeschkonzept-implementierungsplan.md),
    insbesondere Abschnitte 2–4; Geschäftsentscheidung vom 03.12.2026.
-5. **Aggregat, Jahresläufe und mögliche Zweijahresfrist:** Steuerberatung
+8. **Aggregat, Jahresläufe und mögliche Zweijahresfrist:** Steuerberatung
    und Rechtsberatung müssen bestätigen, ob clientreferenzfreie
    Coach-/Quartalsaggregate (Zahl, Zeitraum, erforderlicher Tarif,
    Honorar, Provision und Status) für konkrete Bücher, Belege,
@@ -125,6 +160,20 @@ Bestätigung bleibt erforderlich.
    **Grundlagen:** [Löschkonzept](./loeschkonzept-entwurf.md), Abschnitt
    2.7, und [Implementierungsplan](./loeschkonzept-implementierungsplan.md),
    Abschnitte 3–4.
+9. **Service-Fee-Datenbedarf je Vergütungsanlage:** Getrennt für
+   Deutschland (prozentual vom Nettohonorar) und Österreich (fix je
+   Termin) bestätigen, welche personenbezogenen Daten für die eigene
+   Abrechnung von Poise erforderlich sind. Für Österreich ist zu
+   bestätigen, dass Identität der Fachperson, Tätigkeitsland, Quartal,
+   gültiger Kooperationsstatus, Anzahl kostenpflichtiger Termine,
+   Service Fee je Termin, Abrechnungsbetrag, USt-Informationen,
+   Rechnungsreferenzen und Vertrags-/Vergütungsversion ausreichen und
+   Beratungshonorar sowie Sitzungsdauer nicht benötigt werden. Zudem
+   klären, welche Einzelterminnachweise als Grundaufzeichnungen
+   gesetzlich erhalten bleiben müssen. **Relevant:** Art. 5 Abs. 1
+   lit. c DSGVO, § 132 BAO. **Grundlagen:** Anlagen A/B des
+   Kooperationsvertrags; [Rollenmatrix](./datenschutz-rollenmatrix.md),
+   Abschnitt 4.
 
 ### Spätere Optimierungen
 

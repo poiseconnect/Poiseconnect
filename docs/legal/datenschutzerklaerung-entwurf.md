@@ -1,11 +1,18 @@
 # Gemeinsame Datenschutzerklärung für Poise
 
-**Arbeitsstand: 23. November 2026 – nicht zur Veröffentlichung freigegeben.**
+**Arbeitsstand: 6. Dezember 2026 – nicht zur Veröffentlichung freigegeben.**
+Diese Fassung berücksichtigt die neue Geschäftsgrundlage
+([AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md),
+[Kooperations- und Plattformdienstleistungsvertrag](./kooperationsvertrag-dezember-2026-aktualisiert.md)).
 Die Angaben in
 eckigen Klammern müssen ergänzt oder entschieden und sämtliche
 Rechtsgrundlagen, tatsächlichen Abläufe und Anbieterangaben rechtlich geprüft
 werden. Dieser Entwurf gilt nicht als Nachweis, dass eine bestimmte technische
-oder organisatorische Maßnahme bereits umgesetzt ist.
+oder organisatorische Maßnahme bereits umgesetzt ist. Solange bisherige
+Funktionen (insbesondere die bisherige Vermittlungs-/Matchinglogik)
+tatsächlich produktiv aktiv sind, gilt für diese die jeweils
+veröffentlichte Erklärung; dieser Entwurf unterscheidet daher ausdrücklich
+zwischen aktuellem Produktivstand und Zielzustand.
 
 ## A. Allgemeine Datenschutzinformationen
 
@@ -26,17 +33,30 @@ Hamberg 21, 4813 Altmünster, Österreich
 
 E-Mail: [hallo@mypoise.de](mailto:hallo@mypoise.de)
 
-Telefon: 0660 1482022
+Telefon: +43 660 1482022
 
-**[Rechtsträger, Anschrift, Telefon und Verantwortlichkeit für alle drei
+Firmenbuchnummer: FN 591128 g
+
+**[Verantwortlichkeit für alle drei
 Bereiche bestätigen; gegebenenfalls Kontaktdaten einer oder eines
 Datenschutzbeauftragten ergänzen.]**
 
-Poise vermittelt über Poise Connect an selbstständig tätige Coaches und
-psychologische Fachpersonen. Diese können für ihre eigene Berufsausübung
-Verantwortliche sein. **[Für Vermittlung, Weitergabe, Betreuung und
-Terminorganisation tatsächliche Verantwortlichkeiten und gegebenenfalls die
-wesentlichen Inhalte einer Vereinbarung nach Art. 26 DSGVO ergänzen.]**
+Poise stellt selbstständig tätigen Fachpersonen digitale, technische,
+administrative, organisatorische und marketingbezogene Dienstleistungen
+zur Verfügung und ermöglicht interessierten Personen, sich über die
+angebotenen Beratungsleistungen zu informieren und eigenständig mit einer
+Fachperson Kontakt aufzunehmen. Poise erbringt selbst keine
+psychologischen Beratungsleistungen; Beratungsverträge kommen unmittelbar
+zwischen Fachperson und Klient:in zustande. Die Fachpersonen sind für
+ihre eigene Berufsausübung und die dabei erfolgende Datenverarbeitung
+eigenständige Verantwortliche. Für einzelne Vorgänge (insbesondere die
+Verwaltung eigenständig gewonnener Klient:innen und die administrative
+Unterstützung der Rechnungsstellung der Fachperson) verarbeitet Poise
+Daten im Auftrag der Fachperson. **[Rollenverteilung gemäß
+[Rollenmatrix](./datenschutz-rollenmatrix.md) rechtlich bestätigen;
+falls für einzelne Vorgänge gemeinsame Verantwortlichkeit nach Art. 26
+DSGVO festgestellt wird, das Wesentliche der Vereinbarung hier
+verfügbar machen.]**
 Die Information der Fachperson über ihre eigene Datenverarbeitung bleibt
 davon unberührt.
 
@@ -149,13 +169,13 @@ Für Newsletter und andere werbliche E-Mails werden bei einer Anmeldung
 insbesondere E-Mail-Adresse, gegebenenfalls Name sowie Einwilligungs- und
 Abmeldedaten verarbeitet; je nach tatsächlicher Konfiguration können
 Versand-, Öffnungs- und Klickdaten hinzukommen. Zweck sind Versand und
-Verwaltung der gewählten Informationen und Angebote. ActiveCampaign wird
-nach Angaben der Betreiberin für Marketing verwendet. **[Bestätigen, ob und
-über welche Formulare die Website ActiveCampaign nutzt, welche Daten und
-Trackingfunktionen betroffen sind und ob weitere Anbieter oder Altdaten
-bestehen. Die Website-Erklärung vom 19. Oktober 2026 nennt Klaviyo für
-Newsletter und eine vorgesehene Umstellung auf ActiveCampaign; aktuellen
-Migrations- und Altbestandsstatus klären.]**
+Verwaltung der gewählten Informationen und Angebote. Nach bestätigter
+Angabe der Betreiberin wird **ActiveCampaign für Newsletter auf der
+Website und im Onlineshop** verwendet. **[Konkrete Formulare, Listen,
+Trackingfunktionen und Datenflüsse bestätigen. Klaviyo ist hinsichtlich
+historischer Datenbestände und der erfolgten Umstellung gesondert zu
+prüfen; die Website-Erklärung vom 19. Oktober 2026 nannte Klaviyo für
+Newsletter.]**
 
 Werbliche E-Mails beruhen grundsätzlich auf einer Einwilligung nach Art. 6
 Abs. 1 lit. a DSGVO; die jeweils anwendbaren zusätzlichen
@@ -254,22 +274,57 @@ ergänzen.]**
 
 ## C. Poise Connect app.mypoise.de
 
-### C.1 Anfrage und besondere Kategorien personenbezogener Daten
+### C.1 Anfrage, Einwilligungen und besondere Kategorien personenbezogener Daten
 
-Wenn Sie eine Anfrage stellen oder einen Entwurf beginnen, verarbeiten wir
-Ihre Kontakt- und Anfragedaten sowie die Angaben, die Sie zu Ihrem Anliegen,
-zu Ihren Wünschen und zu einer möglichen Begleitung machen. Diese Angaben
-können Informationen über Ihre psychische oder körperliche Gesundheit und
-damit besondere Kategorien personenbezogener Daten nach Art. 9 DSGVO
-enthalten.
+**Zielablauf (noch nicht produktiv umgesetzt):** Sie wählen zunächst
+anhand der öffentlichen Profile und der thematischen
+Orientierungsfunktion eigenständig eine Fachperson aus. Vor der Erhebung
+weiterer Angaben erhalten Sie die Datenschutzinformationen und geben die
+erforderlichen Bestätigungen getrennt ab: (1) Zustimmung zu den AGB,
+(2) Kenntnisnahme dieser Datenschutzerklärung, (3) eine ausdrückliche
+Einwilligung für Angaben zu Ihrer persönlichen Situation und
+(4) optional eine Newsletter-Einwilligung. Anschließend können Sie Ihre
+persönliche Situation **freiwillig** beschreiben (aktuelles Anliegen,
+empfundene Belastung, zeitlicher Verlauf, bisherige Erfahrungen, Ziel der
+Begleitung, weitere Informationen), geben die erforderlichen Kontaktdaten
+ein und wählen ein verfügbares kostenloses Erstgespräch von grundsätzlich
+30 Minuten. Eine Kontaktaufnahme ist auch ohne Angaben zur persönlichen
+Situation möglich. **[Produktivstand des Formulars weicht derzeit ab;
+vor Veröffentlichung tatsächlichen Ablauf, Pflichtfelder und Folgen der
+Nichtbereitstellung bestätigen – siehe
+[Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md),
+Arbeitspaket 2.]**
 
-Zweck ist die Bearbeitung Ihrer Anfrage und die Vermittlung einer geeigneten
-Fachperson. Für mögliche Gesundheitsdaten sieht das Anfrageformular eine
-gesonderte ausdrückliche Einwilligung vor. Vorgesehene Rechtsgrundlage sind
-Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO; für nicht sensible
-Angaben können je nach Vorgang auch vorvertragliche oder vertragliche
-Maßnahmen nach Art. 6 Abs. 1 lit. b einschlägig sein. **[Rechtsgrundlagen
+Ihre freiwilligen Angaben zur persönlichen Situation können
+Informationen über Ihre psychische oder körperliche Gesundheit und damit
+besondere Kategorien personenbezogener Daten nach Art. 9 DSGVO
+enthalten. Sie dienen ausschließlich der Bearbeitung Ihrer Anfrage und
+der Vorbereitung des Erstgesprächs durch die von Ihnen ausgewählte
+Fachperson; Poise nimmt keine diagnostische Bewertung vor.
+
+Vorgesehener Einwilligungstext: *„Ich willige ausdrücklich ein, dass
+Poise meine freiwilligen Angaben zu meiner persönlichen Situation,
+einschließlich gegebenenfalls enthaltener Gesundheitsdaten, zur
+Bearbeitung meiner Anfrage verarbeitet und an die von mir ausgewählte
+Fachperson zur Vorbereitung des Erstgesprächs übermittelt. Ich kann
+diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.“*
+**[Formulierung rechtlich auf Vollständigkeit prüfen, insbesondere:
+Benennung der konkreten Empfängerin, Hinweis auf Folgen des Widerrufs
+für die weitere Bearbeitung, Speicherhinweis und Verweis auf diese
+Erklärung; Versionierung und Nachweis der Einwilligung sicherstellen.]**
+
+Vorgesehene Rechtsgrundlagen sind Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2
+lit. a DSGVO für die freiwilligen Angaben; für erforderliche Kontakt- und
+Termindaten vorvertragliche beziehungsweise vertragliche Maßnahmen nach
+Art. 6 Abs. 1 lit. b DSGVO. **[Rechtsgrundlagen
 und Reichweite je Verarbeitung rechtlich bestätigen.]**
+
+Die über Poise angebotene psychologische Beratung und Begleitung dient
+der persönlichen Entwicklung und der Unterstützung bei individuellen
+Herausforderungen. Sie ersetzt keine psychotherapeutische,
+klinisch-psychologische oder medizinische Behandlung. Poise ist kein
+Krisendienst; in akuten Krisen wenden Sie sich bitte an geeignete
+Notdienste.
 
 Empfänger sind zuständige Mitarbeitende, die ausgewählte Fachperson im
 Rahmen der jeweiligen Berechtigung und eingesetzte technische Dienstleister,
@@ -287,22 +342,50 @@ gegebenenfalls für eine rechtmäßig erforderliche weitere Aufbewahrung
 gespeichert. **[Fristen für Entwürfe, Anfragen, Gesundheitsdaten und
 Einwilligungsnachweise einschließlich Backups ergänzen.]**
 
-### C.2 Auswahl und Zusammenarbeit mit Fachpersonen
+### C.2 Thematische Orientierungsfunktion und Zusammenarbeit mit Fachpersonen
 
-Für die Auswahl einer passenden Begleitung können Anfrageangaben wie Themen,
-Wünsche und gegebenenfalls gesundheitsbezogene Angaben ausgewertet und mit
-Informationen über Fachpersonen abgeglichen werden. Zweck ist ein geeigneter
-Vermittlungsvorschlag. Die Bearbeitung erfolgt durch Poise und gegebenenfalls
-mit Unterstützung der Plattform; eine ausgewählte Fachperson erhält
-Informationen für die weitere Bearbeitung. Rechtsgrundlagen:
-**[Art. 6 und bei Gesundheitsdaten Art. 9 je Auswahl und Weitergabe
-bestätigen]**. Speicherdauer: **[Fristen für Auswahl- und
-Zuordnungsinformationen ergänzen]**.
+Zur Unterstützung Ihrer eigenständigen Auswahl können die von Ihnen
+selbst ausgewählten Themengebiete automatisiert mit den hinterlegten und
+gewichteten Themenschwerpunkten der Fachpersonen abgeglichen werden. Die
+Darstellung und Reihenfolge der Ergebnisse kann sich nach dem Grad der
+thematischen Übereinstimmung sowie nach den ausgewählten Suchkriterien
+(zum Beispiel Einzel- oder Paarberatung, Verfügbarkeit für neue
+Klient:innen) richten. Die thematische Übereinstimmung stellt keine
+diagnostische Beurteilung, fachliche Eignungsprüfung oder verbindliche
+Zuweisung dar. Die Auswahl der Fachperson treffen Sie eigenständig und
+freiwillig; eine ausschließlich automatisierte Entscheidung mit
+Rechtswirkung oder ähnlich erheblicher Beeinträchtigung im Sinne von
+Art. 22 DSGVO findet nicht statt. Der automatisierte Themenabgleich kann
+eine Form der Auswertung persönlicher Interessen (Profiling im Sinne von
+Art. 4 Nr. 4 DSGVO) darstellen; er dient ausschließlich der Sortierung
+der Ergebnisliste.
 
-**[Prüfen und gegebenenfalls erläutern, ob eine ausschließlich
-automatisierte Entscheidung mit Rechtswirkung oder ähnlich erheblicher
-Beeinträchtigung nach Art. 22 DSGVO stattfindet; falls ja, erforderliche
-Informationen über Logik, Tragweite und Folgen ergänzen.]**
+**[Aktueller Produktivstand – vor Veröffentlichung anpassen oder
+zutreffend beschreiben:** Die derzeit produktive Berechnung bezieht
+neben den Themengewichten auch die Ausbildungsrolle der Fachperson, ein
+internes Qualifikationsmerkmal sowie die angegebene persönliche
+Belastung und eine Diagnoseangabe in die Reihenfolge ein und zeigt nur
+Fachpersonen mit thematischer Übereinstimmung an. Nach dem Zielzustand
+entfallen die belastungs- und diagnosebasierten Faktoren; bis zur
+Umstellung muss die veröffentlichte Erklärung die tatsächliche Logik
+transparent beschreiben und die Art.-9-Grundlage hierfür geklärt sein.
+Siehe [Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md),
+Abschnitt 0 und Arbeitspaket 2.]**
+
+Verarbeitete Daten: Ihre ausgewählten Themengebiete und Suchkriterien
+sowie die Themenschwerpunkte der Fachpersonen. Rechtsgrundlage:
+**[Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen
+auf Ihre Anfrage) oder lit. f; bei Einbeziehung sensibler Angaben
+Art. 9 – rechtlich festlegen]**. Speicherdauer: Die Themenauswahl wird
+Teil Ihrer Anfrage; berechnete Reihungen werden nicht dauerhaft
+gespeichert. **[Fristen für Auswahl- und Zuordnungsinformationen
+ergänzen.]**
+
+Nach Ihrer Auswahl erhält die ausgewählte Fachperson Ihre Anfrage
+einschließlich Ihrer freiwilligen Angaben zur Vorbereitung des
+Erstgesprächs (siehe C.1). Die Fachperson entscheidet eigenverantwortlich
+über die Annahme und ist für ihre eigene weitere Verarbeitung
+datenschutzrechtlich selbst verantwortlich.
 
 Bei einem Wechsel der Begleitung können für die Weiterbearbeitung
 erforderliche Informationen an eine andere Fachperson weitergegeben werden.
@@ -330,13 +413,16 @@ Backuplöschung vor Veröffentlichung ergänzen.]**
 
 Für Erstgespräche und Folgesitzungen verarbeiten wir Kontaktdaten,
 Terminzeit, Dauer, Zuordnung zur Fachperson und organisatorische
-Informationen. Zweck sind Buchung, Bestätigung, Änderung und Verwaltung der
-Termine und gegebenenfalls die Abrechnung. Poise Connect speichert keine
-therapeutischen oder psychologischen Sitzungsnotizen und keine
-Behandlungsdokumentation. Die Plattform speichert organisatorische
-Sitzungs- und Termindaten sowie abrechnungsrelevante
-Sitzungsinformationen. Auch diese organisatorischen Angaben können einen
-Gesundheitsbezug erkennen lassen.
+Informationen. Das Erstgespräch ist für Klient:innen kostenlos und
+unverbindlich. Zweck sind Buchung, Bestätigung, Änderung und Verwaltung
+der Termine und gegebenenfalls die Abrechnung (siehe C.5). Poise Connect
+speichert keine therapeutischen oder psychologischen Sitzungsnotizen,
+keine Behandlungsdokumentation und keine vertraulichen
+Gesprächsinhalte; gespeichert wird eine **administrative
+Sitzungsdokumentation** (organisatorische Termin- und
+abrechnungsrelevante Sitzungsinformationen). Auch diese
+organisatorischen Angaben können einen Gesundheitsbezug erkennen
+lassen.
 
 Empfänger sind zuständige
 Mitarbeitende, die beteiligte Fachperson sowie Dienstleister für Kalender
@@ -375,14 +461,41 @@ lit. b oder lit. f DSGVO in Betracht; das berechtigte Interesse ist die
 geschützte Verwaltung der Plattform. Speicherdauer: **[Konto- und
 Protokollfristen ergänzen]**.
 
-Für Rechnungen und Abrechnung verarbeiten wir die jeweils erforderlichen
-Kontakt-, Leistungs-, Rechnungs- und Steuerdaten. Empfänger können
-Fachpersonen, Steuerberatung und der Rechnungsdienst sevDesk sein.
-Rechtsgrundlagen sind je nach Vorgang Art. 6 Abs. 1 lit. b DSGVO und bei
-gesetzlichen Pflichten lit. c; **[für gegebenenfalls gesundheitsbezogene
-Daten Art. 9 gesondert prüfen]**. Speicherdauer:
-**[anwendbare steuer- und unternehmensrechtliche Fristen und sonstige
-Kriterien ergänzen]**.
+Für Rechnungen und Abrechnung sind zwei Vorgänge zu unterscheiden:
+
+**Honorarrechnungen der Fachperson an Klient:innen:** Soweit die
+Fachperson ihre Rechnungen über Poise Connect erstellt und versendet,
+verarbeitet Poise die hierfür erforderlichen Kontakt-, Leistungs- und
+Rechnungsdaten **im Auftrag der Fachperson** (Art. 28 DSGVO); die
+Fachperson ist hierfür Verantwortliche. **[AVV-Abschluss und
+Rollenbestätigung gemäß [Rollenmatrix](./datenschutz-rollenmatrix.md)
+erforderlich.]**
+
+**Service-Fee-Abrechnung von Poise gegenüber der Fachperson:** Für die
+eigene quartalsweise Abrechnung der Plattform- und Serviceleistungen
+verarbeitet Poise als Verantwortliche die erforderlichen Abrechnungsdaten
+der Fachperson (Identität, Tätigkeitsland, Kooperationsstatus,
+Vertrags-/Vergütungsversion, Anzahl tatsächlich durchgeführter
+kostenpflichtiger Termine, je nach Vergütungsmodell die
+Netto-Bemessungsgrundlage, Abrechnungsbeträge, Umsatzsteuerinformationen
+und Rechnungsreferenzen). Kostenlose Erstgespräche, unentgeltliche
+Beratungseinheiten sowie abgesagte oder nicht durchgeführte Termine
+bleiben gebührenfrei. Nach dem Zielbild enthält diese Abrechnung keine
+dauerhafte Zuordnung zu einzelnen Klient:innen; Einzelheiten regelt das
+[Löschkonzept](./loeschkonzept-entwurf.md). Empfänger können
+Steuerberatung und der Rechnungsdienst sevDesk sein. Rechtsgrundlagen
+sind Art. 6 Abs. 1 lit. b DSGVO und bei gesetzlichen Pflichten lit. c.
+Speicherdauer: **[anwendbare steuer- und unternehmensrechtliche Fristen
+und sonstige Kriterien ergänzen]**.
+
+**Eigenständig gewonnene Klient:innen:** Fachpersonen können Poise
+Connect auch für Klient:innen nutzen, die sie außerhalb der Plattform
+gewonnen haben. In diesem Fall verarbeitet Poise die Klient:innendaten
+im Auftrag der Fachperson; die Fachperson stellt die
+Datenschutzinformationen bereit und holt erforderliche Einwilligungen
+ein. Für die eigene Service-Fee-Abrechnung verwendet Poise nur die oben
+genannten abrechnungsrelevanten Angaben. **[Produktivstatus dieser
+Funktion bestätigen; Anlageprozess ist noch nicht implementiert.]**
 
 ### C.6 Newsletter und technische Funktionen
 
@@ -453,6 +566,11 @@ Weitere Informationen:
 
 Nach Angaben der Betreiberin ist Billbee für den Shop relevant;
 **[konkrete Anbindung, Aufgaben, Datenumfang und Rolle bestätigen]**.
+Bestätigter Fulfillmentdienstleister ist die Entwicklungsbüro für
+Ökologischen Landbau und Innovation GmbH, Am Holzweg 4, 39615 Zehrental
+OT Lindenberg, Deutschland; sie erhält die für Versand und Abwicklung
+erforderlichen Bestell- und Lieferdaten. **[Vertragliche Rolle
+(Auftragsverarbeitung) und Datenumfang bestätigen.]**
 
 Speicherdauer: **[Fristen für Bestellungen, Zahlungs- und Versanddaten
 sowie gesetzliche Buchführungs- und Steuerfristen ergänzen]**.
@@ -495,6 +613,61 @@ Aktivierung, Datenflüsse, Zwecke, Anbieter, Verantwortlichkeiten,
 Rechtsgrundlagen, Consent und Speicherfristen vor Veröffentlichung
 bestätigen; falls aktiv, hier konkret erläutern.]** Es gelten die Hinweise
 zu Einwilligung und unbedingt erforderlichen Funktionen in Abschnitt B.3.
+
+## E. Informationen für Fachpersonen
+
+Dieser Abschnitt informiert die auf Poise vertretenen selbstständigen
+Fachpersonen über die Verarbeitung ihrer personenbezogenen Daten durch
+Poise als Verantwortliche.
+
+**Profil und öffentliche Darstellung:** Für Erstellung, Pflege und
+Veröffentlichung des Onlineprofils verarbeiten wir die von Ihnen
+bereitgestellten Angaben (Name, Profilbild, Profiltexte, berufliche
+Qualifikationen, Themenschwerpunkte und deren Gewichtung,
+Beratungsangebote, Tätigkeitsland) sowie die Kennzeichnung des
+Kooperationsstatus (Netzwerk/Partner). Die Kennzeichnung beschreibt
+ausschließlich die Form der Zusammenarbeit und ist keine fachliche
+Bewertung. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO
+(Kooperationsvertrag). Empfänger: Websitebesucher:innen, eingesetzte
+Hosting-Dienstleister. Speicherdauer: für die Dauer der Zusammenarbeit;
+nach Beendigung wird das öffentliche Profil entfernt.
+
+**Vertrags- und Statusdaten:** Wir verarbeiten Vertragsdaten
+(Vertragsbeginn, Vergütungsanlage, Kooperationsstatus einschließlich
+historischer Statusänderungen mit Wirksamkeitszeiträumen),
+Qualifikations- und Berechtigungsnachweise auf begründete Anfrage sowie
+Kontaktdaten. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b und für gesetzliche
+Pflichten lit. c DSGVO. Historische Statusperioden bleiben für die
+korrekte Abrechnung vergangener Leistungszeiträume gespeichert.
+
+**Abrechnung:** Für die quartalsweise Service-Fee-Abrechnung siehe C.5.
+Empfänger können Steuerberatung und sevDesk sein; gesetzliche
+Aufbewahrungspflichten (§ 132 BAO) gelten für Belege.
+
+**Supervision und Teamformate (Partnerstatus):** Für Organisation und
+Teilnahme an Supervisionen, Teamtreffen und kollegialem Austausch können
+Teilnahmedaten verarbeitet werden. Für Fallbesprechungen sind
+grundsätzlich anonymisierte Fallinformationen zu verwenden.
+**[Tatsächliche Erfassung von Teilnahmedaten, Zwecke, Speicherdauer und
+Regeln für ausnahmsweise personenbezogene Fallinformationen bestätigen
+und ergänzen.]**
+
+**Dashboardzugang:** siehe C.5 (Anmelde-, Profil- und Zugriffsdaten).
+
+**Beendigung und Datenexport:** Nach Vertragsbeendigung ermöglicht Poise
+im erforderlichen und datenschutzrechtlich zulässigen Umfang die
+geordnete Abwicklung und den Export der für Sie erforderlichen Daten;
+Einzelheiten regeln Kooperationsvertrag § 9 und die
+[Auftragsverarbeitungsvereinbarung](./auftragsverarbeitungsvereinbarung-entwurf.md).
+**[Exportprozess noch nicht implementiert; vor Veröffentlichung
+tatsächliche Abläufe bestätigen.]**
+
+**Gruppenangebote:** Soweit Gruppenangebote über die Plattform
+veröffentlicht werden, verarbeitet Poise Anmelde- und Kontaktdaten zur
+Weiterleitung an die anbietende Fachperson; die Durchführung
+verantwortet die Fachperson. **[Nur aufnehmen, wenn Gruppenfunktionen
+tatsächlich aktiv eingesetzt werden; derzeit kein produktiver
+Nachweis.]**
 
 ## Änderungen dieser Erklärung
 
