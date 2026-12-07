@@ -4,7 +4,9 @@ zwischen
 
 **Poise by Linda Leinweber GmbH**
 
-Anschrift: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+Anschrift: Hamberg 21, 4813 Altmünster, Österreich
+Firmenbuchnummer: FN 591128 g
+E-Mail: hallo@mypoise.de
 
 nachfolgend „Poise“ genannt,
 

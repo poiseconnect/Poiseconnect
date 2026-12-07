@@ -12,8 +12,8 @@ vorbereiten, technische Umstellung danach.
 |---|---|---|---|
 | [Datenschutzerklärung Ist-Fassung](./datenschutzerklaerung-ist-fassung.md) | beschreibt den gegenwärtigen tatsächlichen Stand inkl. produktiver Reihenfolgeberechnung | vollständig entworfen | F1–F11 beantwortet + anwaltliche Prüfung |
 | [Datenschutzerklärung Ziel-Fassung](./datenschutzerklaerung-ziel-fassung.md) | Fassung nach der technischen Umstellung | vollständig entworfen | wie oben + Abschluss Arbeitspakete 1–3; ersetzt die Ist-Fassung am Umstellungstag |
-| [AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) | neue Nutzungsbedingungen | Text fertig (unverändert) | anwaltliche Prüfung; **Veröffentlichung sofort möglich mit zukünftigem Geltungsdatum** (F12); Geltungsbeginn erst nach AGB-Checkbox + A1/A3 (Abschnitt 5) |
-| [Kooperationsvertrag mit Anlagen A/B](./kooperationsvertrag-dezember-2026-aktualisiert.md) | neue Vertragsgrundlage Fachpersonen | Text fertig (unverändert) | anwaltliche Prüfung inkl. [Übergangsbestimmungen](./agb-kooperationsvertrag-uebergangsregelung.md) + Entscheidung F12; **Versand dann sofort möglich** |
+| [AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) | neue Nutzungsbedingungen | Text fertig; direkte Auswahl ohne vorherige Themenauswahl ergänzt | anwaltliche Prüfung; Geltungsdatum F12 und AGB-Checkbox + A1/A3 vor Inkrafttreten (Abschnitt 5) |
+| [Kooperationsvertrag mit Anlagen A/B/C](./kooperationsvertrag-dezember-2026-aktualisiert.md) | neue Vertragsgrundlage Fachpersonen | Entwurf mit ausdrücklicher Anlage C für Vergütungsbeginn ab 01.10.2026 | anwaltliche Prüfung; allgemeines Inkrafttretensdatum F12 und Übergangsregelungen final abstimmen |
 | [Übergangsregelung AGB/KoopV](./agb-kooperationsvertrag-uebergangsregelung.md) | Inkrafttreten, Altfälle, Änderungsvorschläge | fertig | anwaltliche Prüfung |
 | [Auftragsverarbeitungsvereinbarung](./auftragsverarbeitungsvereinbarung-entwurf.md) inkl. Anlagen 1/2 | Art.-28-Vereinbarung, Versand mit KoopV | finalisierter Entwurf | F8 + F16 beantwortet, TOM-Bestätigung, anwaltliche Prüfung (inkl. Rollenmatrix/Art. 26) |
 | [Organisatorisches Löschkonzept](./loeschkonzept-organisatorisch.md) | Betriebsfassung Löschprozesse | fertig | F4/F7/F9 beantwortet + Rechts-/Steuerbestätigung der Fristen (F10) |
@@ -138,10 +138,11 @@ Wiederbuchung); Kontroll-Läufe Februar/April.
 ### Verträge und Produkt
 
 - **F12 – Stichtage:** Geltungsdatum der neuen AGB und allgemeines
-  Inkrafttretensdatum der Kooperationsverträge. Das Datum der letzten
-  Unterzeichnung bleibt echt und darf nicht auf den 1. Oktober 2026
-  zurückdatiert werden. Vergütungsbeginn ab 1. Oktober 2026 nur über
-  Anlage C und ausdrückliche Zustimmung jeder Fachperson.
+   Inkrafttretensdatum der Kooperationsverträge. Der Vergütungsbeginn ab
+   1. Oktober 2026 ist über Anlage C mit ausdrücklicher Zustimmung jeder
+   Fachperson vorgesehen; das tatsächliche Unterzeichnungsdatum wird
+   nicht zurückdatiert. Noch offen sind das Geltungsdatum der AGB und
+   das allgemeine Inkrafttretensdatum der Kooperationsverträge.
 - **F13 – Qualifikations-/Rollenbonus (Abweichung A2):** Soll die
   Reihenfolge künftig ausschließlich nach Themenübereinstimmung
   sortieren (Empfehlung; entspricht Ziel-Fassung) oder sollen

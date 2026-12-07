@@ -7,8 +7,11 @@ Nicht rechtlich geprüft.** Grundlage:
 [Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md)
 (Befund 0, Abweichungen A1–A4) sowie der am 7. Dezember 2026 gegen
 `origin/main` verifizierte Produktivstand. **Die Vertragsdokumente
-selbst wurden nicht verändert**; Änderungsvorschläge stehen gesammelt
-in Abschnitt 5.
+wurden am 7. Dezember ergänzt: Die AGB erlauben nun auch die direkte
+Auswahl ohne vorherige Themenauswahl; der Kooperationsvertrag enthält
+§ 11 und Anlage C für den ausdrücklich zu vereinbarenden
+Vergütungsbeginn ab 1. Oktober 2026. Diese Vorlage ist daran angepasst;
+weitere offene Änderungsvorschläge stehen in Abschnitt 5.
 
 ## 1. Leitfrage und Ergebnis
 
@@ -19,12 +22,12 @@ technische Umstellung erst anschließend erfolgt?
 **Ergebnis (Kurzfassung):**
 
 - **Kooperationsvertrag: ja.** Er kann nach anwaltlicher Prüfung sofort
-  versendet und unterzeichnet werden, wenn ein **zukünftiger
-  Vertragsbeginn** vereinbart wird (Empfehlung: einheitlich zu einem
-  Quartalsbeginn) und die Übergangsbestimmungen aus Abschnitt 4
-  aufgenommen werden. Bis zum Vertragsbeginn gilt die bisherige
-  Grundlage unverändert weiter (§ 10 Abs. 6 des neuen Vertrags stützt
-  das bereits).
+  versendet und unterzeichnet werden. § 11 trennt das tatsächliche
+  Unterzeichnungsdatum, das allgemeine Inkrafttreten und den
+  Vergütungsbeginn. Anlage C regelt die ausdrückliche Zustimmung zur
+  Anwendung ab 1. Oktober 2026. Das allgemeine Inkrafttretensdatum
+  bleibt auszufüllen; Abschnitt 4 unten ist eine Prüfübersicht und
+  nicht zusätzlich als zweite Anlage einzufügen.
 - **AGB: ja, mit zukünftigem Geltungsdatum.** Eine Veröffentlichung
   „gültig ab [Datum]“ ist möglich. Die AGB dürfen aber erst an dem Tag
   **in Geltung treten**, an dem das Formular die in Abschnitt 2.2
@@ -186,11 +189,15 @@ implementiert ist (AP 3). Folgen:
 | Datenexport bei Beendigung (§ 9 Abs. 8) | nicht implementiert | Pflicht entsteht erst bei Beendigung; manueller Export als Interim zusichern (AVV § 10) |
 | Anlage-B-Abrechnung (§ 5 Abs. 3) | nicht implementiert | Abschnitt 3.4 |
 
-## 4. Vorschlag: Übergangsbestimmungen
+## 4. Frühere Übergangsregelung – teilweise in § 11 und Anlage C übernommen
 
-Vorschlag für eine **gesonderte Anlage „Übergangsbestimmungen“** zum
-Kooperationsvertrag (alternativ als § 11). **Textvorschlag zur
-anwaltlichen Prüfung – nicht in das Vertragsdokument eingearbeitet:**
+Der folgende Text ist eine frühere Prüffassung und **nicht nochmals als
+separate Anlage einzufügen**. Unterzeichnungsdatum, allgemeines
+Inkrafttreten, ausdrückliche Zustimmung zum Vergütungsbeginn ab
+1. Oktober 2026 sowie gebührenfreie und bereits abgerechnete Termine
+sind inzwischen in § 5, § 11 und Anlage C des Kooperationsvertrags
+geregelt. Die weiteren Übergangslösungen sind anhand der Abschnitte
+3.4–3.7 und 5.2 zu prüfen:
 
 > **Übergangsbestimmungen**
 >
@@ -250,7 +257,10 @@ b) **§ 5 Abs. 4 – Definition „tatsächlich durchgeführt“:** ergänzen,
 c) **§ 7 Abs. 8 konkretisieren:** „…, insbesondere die als Anlage
    beigefügte Vereinbarung zur Auftragsverarbeitung gemäß Art. 28
    DSGVO“, damit die AVV fester Vertragsbestandteil wird.
-d) **Übergangsbestimmungen** gemäß Abschnitt 4 als Anlage C aufnehmen.
+d) **Anlage C** mit der ausdrücklichen Vergütungszustimmung ist bereits
+  in den Vertragsentwurf aufgenommen; anwaltlich prüfen lassen, ob die
+  ergänzenden Übergangslösungen aus Abschnitt 4 weiterhin erforderlich
+  sind.
 
 ### 5.3 Redaktionelle Hinweise (beide Dokumente)
 
@@ -259,8 +269,8 @@ d) **Übergangsbestimmungen** gemäß Abschnitt 4 als Anlage C aufnehmen.
   vermutlich Suchen-und-Ersetzen-Rest von „Klient:innen“.
 - AGB § 1: doppelter Punkt am Ende des Aufzählungspunkts „… der
   Fachpersonen..“; AGB-Fassungsplatzhalter „\[Dezember/2026\]“ füllen.
-- KoopV: Anschrift von Poise ist noch Blankofeld; Firmenbuchnummer und
-  E-Mail ergänzen (Konsistenz mit AGB § 1).
+- KoopV: Anschrift von Poise, Firmenbuchnummer und E-Mail wurden gemäß
+  AGB § 1 in den Vertragskopf übernommen.
 
 ## 6. Anwaltlich zu prüfende Punkte (dieses Dokument)
 
