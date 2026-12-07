@@ -1,12 +1,17 @@
-# Vereinbarung zur Auftragsverarbeitung gemäß Art. 28 DSGVO (Entwurf)
+# Vereinbarung zur Auftragsverarbeitung gemäß Art. 28 DSGVO
 
-**Arbeitsstand: 6. Dezember 2026. Entwurf, nicht rechtlich geprüft, nicht
-abgeschlossen und nicht freigegeben.** Dieser Entwurf ergänzt den
+**Finalisierter Entwurf zur anwaltlichen Prüfung. Stand: 7. Dezember
+2026. Versandfertig erst nach anwaltlicher Bestätigung der
+[Rollenmatrix](./datenschutz-rollenmatrix.md) und der verbleibenden, in
+eckigen Klammern markierten Angaben** (Zusammenstellung in der
+[Statusübersicht](./rechtsdokumente-status-uebersicht.md)). Diese
+Vereinbarung ergänzt den
 [Kooperations- und Plattformdienstleistungsvertrag](./kooperationsvertrag-dezember-2026-aktualisiert.md)
-(§ 7 Abs. 8) und beruht auf der
-[Rollenmatrix](./datenschutz-rollenmatrix.md). Er gilt ausschließlich für
-die dort als Auftragsverarbeitung eingestuften Vorgänge. Alle in eckigen
-Klammern markierten Angaben sind zu bestätigen oder zu ergänzen.
+(§ 7 Abs. 8) und gilt ausschließlich für die in der Rollenmatrix als
+Auftragsverarbeitung eingestuften Vorgänge. Die Anlagen 1 (technische
+und organisatorische Maßnahmen) und 2 (Unterauftragsverarbeiter) sind
+Bestandteil der Vereinbarung. Vorgesehener Versand: gemeinsam mit dem
+neuen Kooperationsvertrag.
 
 zwischen
 
@@ -28,9 +33,13 @@ und der
      Vorgangsverwaltung);
    - administrative Unterstützung der **Rechnungsstellung der
      Verantwortlichen an ihre Klient:innen** (Erstellung, Speicherung und
-     Versand der Honorarrechnungen der Verantwortlichen);
-   - **[weitere Vorgänge nur nach bestätigter Einstufung der
-     Rollenmatrix ergänzen, z. B. Teile der Terminorganisation.]**
+     Versand der Honorarrechnungen der Verantwortlichen über
+     Poise Connect).
+
+   **[Nur falls die anwaltliche Prüfung der Rollenmatrix weitere
+   Vorgänge – etwa Teile der Terminorganisation – als
+   Auftragsverarbeitung einstuft, sind diese hier zu ergänzen;
+   andernfalls Klammer ersatzlos streichen.]**
 2. Nicht Gegenstand dieser Vereinbarung sind Verarbeitungen, die Poise als
    eigenständige Verantwortliche durchführt, insbesondere der Betrieb der
    öffentlichen Plattform, die Entgegennahme von Plattformanfragen bis zur
@@ -97,14 +106,13 @@ Berechtigungskonzept von Poise Connect).
 ## § 6 Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
 
 1. Die Auftragsverarbeiterin trifft geeignete technische und
-   organisatorische Maßnahmen, insbesondere: Transportverschlüsselung,
-   rollenbasierte Zugriffskontrolle einschließlich Row Level Security,
-   Mandanten-/Coachtrennung der Dashboards, Protokollierung
-   administrativer Zugriffe, Backup-Verfahren sowie Grundsätze der
-   Datenminimierung in E-Mails, Kalendereinträgen und Logs.
-2. **[Konkrete Maßnahmenliste (TOM-Anlage) auf Grundlage von
-   `docs/security.md` erstellen, tatsächliche Umsetzung bestätigen und als
-   Anlage 1 beifügen; keine nicht verifizierten Maßnahmen zusichern.]**
+   organisatorische Maßnahmen zur Gewährleistung eines dem Risiko
+   angemessenen Schutzniveaus. Die bei Vertragsschluss umgesetzten
+   Maßnahmen sind in **Anlage 1** beschrieben.
+2. Die Auftragsverarbeiterin darf die Maßnahmen an den Stand der
+   Technik anpassen, sofern das vereinbarte Schutzniveau nicht
+   unterschritten wird; wesentliche Änderungen werden der
+   Verantwortlichen mitgeteilt.
 
 ## § 7 Unterauftragsverarbeiter
 
@@ -112,17 +120,8 @@ Berechtigungskonzept von Poise Connect).
    Einschaltung von Unterauftragsverarbeitern. Die Auftragsverarbeiterin
    informiert über beabsichtigte Änderungen und räumt ein
    Widerspruchsrecht ein.
-2. Bei Vertragsschluss eingesetzte Unterauftragsverarbeiter
-   **[juristische Einheiten, Sitz und Vertragsgrundlagen je Anbieter
-   bestätigen]**:
-   - Supabase (Datenbank/Backend) – [Einheit, Region bestätigen];
-   - Vercel (Hosting der Anwendung) – [Einheit, Region bestätigen];
-   - Google (Google Calendar, Kalenderintegration) – [Einheit bestätigen];
-   - Resend (E-Mail-Versand) – [Einheit bestätigen];
-   - sevDesk (Rechnungssoftware, soweit für die Rechnungsstellung der
-     Verantwortlichen genutzt) – **[tatsächliche Nutzung für
-     Klient:innenrechnungen der Fachperson prüfen; derzeit ist sevDesk für
-     die Service-Fee-Abrechnung von Poise dokumentiert]**.
+2. Die bei Vertragsschluss eingesetzten Unterauftragsverarbeiter sind
+   in **Anlage 2** aufgeführt.
 3. Die Auftragsverarbeiterin erlegt Unterauftragsverarbeitern dieselben
    Datenschutzpflichten auf, wie sie in dieser Vereinbarung festgelegt
    sind.
@@ -131,10 +130,12 @@ Berechtigungskonzept von Poise Connect).
 
 Übermittlungen in Drittländer erfolgen nur bei Vorliegen der
 Voraussetzungen der Art. 44 ff. DSGVO (Angemessenheitsbeschluss,
-Standardvertragsklauseln, gegebenenfalls ergänzende Maßnahmen).
-**[Für jeden tatsächlich betroffenen Unterauftragsverarbeiter
-Empfängerland, Transfermechanismus und Zugriffsmöglichkeit auf eine Kopie
-der Garantien ergänzen; keine Garantien ungeprüft zusichern.]**
+Standardvertragsklauseln, gegebenenfalls ergänzende Maßnahmen). Die je
+Unterauftragsverarbeiter maßgeblichen Empfängerländer und
+Transfermechanismen ergeben sich aus **Anlage 2**; die Verantwortliche
+kann eine Kopie geeigneter Garantien anfordern. **[F8: Angaben in
+Anlage 2 vor Versand vervollständigen; keine Garantien ungeprüft
+zusichern.]**
 
 ## § 9 Unterstützungspflichten
 
@@ -149,8 +150,14 @@ der Garantien ergänzen; keine Garantien ungeprüft zusichern.]**
    Verarbeitung und der ihr zur Verfügung stehenden Informationen.
 3. **Datenschutzverletzungen:** Die Auftragsverarbeiterin meldet der
    Verantwortlichen Verletzungen des Schutzes der im Auftrag
-   verarbeiteten personenbezogenen Daten unverzüglich nach Bekanntwerden
-   **[Meldeweg, Inhalte und Zielfrist festlegen]**.
+   verarbeiteten personenbezogenen Daten unverzüglich nach
+   Bekanntwerden, spätestens innerhalb von **[Vorschlag: 48 Stunden –
+   F16 bestätigen]**, per E-Mail an die hinterlegte Kontaktadresse der
+   Verantwortlichen. Die Meldung enthält, soweit bekannt: Art der
+   Verletzung, betroffene Datenkategorien und ungefähre Zahl der
+   betroffenen Personen und Datensätze, wahrscheinliche Folgen sowie
+   ergriffene und vorgeschlagene Abhilfemaßnahmen; Informationen können
+   schrittweise nachgereicht werden.
 
 ## § 10 Rückgabe und Löschung nach Vertragsbeendigung
 
@@ -159,9 +166,11 @@ der Garantien ergänzen; keine Garantien ungeprüft zusichern.]**
    Daten in einem gängigen, strukturierten Format zum **Export** bereit
    (Kooperationsvertrag § 9 Abs. 8) und löscht sie anschließend, sofern
    keine gesetzliche Aufbewahrungspflicht der Auftragsverarbeiterin
-   besteht. **[Exportumfang, Format, Frist und
-   Berechtigungsprüfung festlegen; technischer Exportprozess ist noch
-   nicht implementiert – siehe Umstellungsplan, Arbeitspaket 5.]**
+   besteht. Bis zur Bereitstellung einer Exportfunktion in Poise Connect
+   erfolgt der Export als manuell erstellter, strukturierter Datenauszug
+   (z. B. CSV) innerhalb von **[Vorschlag: 30 Tagen]** nach
+   Vertragsende; die Übergabe erfolgt nur nach Identitäts- und
+   Berechtigungsprüfung über einen gesicherten Übertragungsweg.
 2. Daten, die Poise als eigenständige Verantwortliche für die eigene
    Service-Fee-Abrechnung und gesetzliche Belege benötigt, bleiben von
    Abs. 1 unberührt; sie unterliegen dem
@@ -178,8 +187,12 @@ der Garantien ergänzen; keine Garantien ungeprüft zusichern.]**
    aus Art. 28 DSGVO zur Verfügung.
 2. Sie ermöglicht und unterstützt Überprüfungen – einschließlich
    Inspektionen – durch die Verantwortliche oder beauftragte Prüfer:innen
-   in angemessenem Umfang nach vorheriger Ankündigung.
-   **[Audit-Modalitäten, Vertraulichkeit und Kostentragung festlegen.]**
+   in angemessenem Umfang nach vorheriger Ankündigung in Textform mit
+   einer Frist von mindestens **[Vorschlag: 14 Tagen]**. Überprüfungen
+   erfolgen grundsätzlich durch Beantwortung schriftlicher Anfragen und
+   Vorlage geeigneter Nachweise; Vor-Ort-Inspektionen nur bei konkretem
+   Anlass. Jede Partei trägt die eigenen Kosten; Prüfer:innen sind zur
+   Vertraulichkeit zu verpflichten. **[F16: Modalitäten bestätigen.]**
 
 ## § 12 Schlussbestimmungen
 
@@ -191,9 +204,80 @@ der Garantien ergänzen; keine Garantien ungeprüft zusichern.]**
 
 ---
 
-**Offen vor Abschluss:** Bestätigung der Rollenmatrix; TOM-Anlage;
-Liste und Verträge der Unterauftragsverarbeiter; Drittlandprüfung;
-Export-/Löschprozess; Meldewege bei Datenschutzverletzungen; Prüfung,
-ob für einzelne Vorgänge stattdessen eine Vereinbarung nach Art. 26
-DSGVO erforderlich ist (siehe [Rollenmatrix](./datenschutz-rollenmatrix.md),
-Abschnitt 5).
+## Anlage 1 – Technische und organisatorische Maßnahmen (Art. 32 DSGVO)
+
+Grundlage: dokumentiertes
+[Sicherheits- und Datenschutzkonzept](../security.md) und technische
+Architektur von Poise Connect. **[Vor Versand durch die Betreiberin
+bestätigen, dass alle genannten Maßnahmen aktuell umgesetzt sind; keine
+nicht verifizierte Maßnahme zusichern.]**
+
+1. **Zugangs- und Zugriffskontrolle**
+   - Authentifizierung aller Dashboard- und API-Zugriffe; Vergabe von
+     Berechtigungen nach dem Least-Privilege-Prinzip.
+   - Rollenbasierte Trennung (Fachperson/Administration); Fachpersonen
+     sehen ausschließlich die ihnen zugeordneten Vorgänge
+     (Mandanten-/Coachtrennung, Row Level Security in der Datenbank).
+   - Kein direkter Datenbankzugriff aus dem Browser auf Abrechnungs-
+     und Vertragsdaten; sicherheitskritische Operationen ausschließlich
+     serverseitig.
+2. **Übertragungskontrolle**
+   - Transportverschlüsselung (TLS) für sämtliche Verbindungen zwischen
+     Browser, Anwendung, Datenbank und eingesetzten Dienstleistern.
+3. **Datenminimierung und Vertraulichkeit**
+   - Keine Speicherung therapeutischer oder psychologischer
+     Sitzungsnotizen in Poise Connect.
+   - Keine inhaltlichen Angaben zur persönlichen Situation in
+     Kalendereinträgen und Terminbestätigungen.
+   - Serverprotokolle ohne vollständige Request-Bodies; E-Mail-Adressen,
+     Telefonnummern, Anschriften, Freitext-Anliegen, Diagnosen, Tokens
+     und Meeting-Links werden nicht protokolliert oder maskiert.
+   - Tests und Vorschauumgebungen ausschließlich mit künstlichen Daten.
+4. **Schlüssel- und Zugangsdatenverwaltung**
+   - Zugangsschlüssel ausschließlich als geschützte Umgebungsvariablen;
+     keine Schlüssel in Quellcode, Dokumentation oder Logs.
+   - Dokumentierter Prozess bei Verdacht auf kompromittierte Schlüssel
+     (sofortiger Widerruf, Rotation, Prüfung, Meldepflichtprüfung).
+5. **Verfügbarkeit und Wiederherstellbarkeit**
+   - Dokumentiertes Sicherungs- und Wiederherstellungsverfahren der
+     Datenbank; Wiederherstellungen nur kontrolliert und dokumentiert.
+     **[F7: Backup-Rotation und -Fristen bestätigen.]**
+6. **Auftragskontrolle und Änderungsprozess**
+   - Änderungen am System über getrennte Branches, Review, Preview-
+     Umgebung und kontrollierte Freigabe in die Produktion; keine
+     automatischen Produktionsänderungen durch KI-Systeme.
+   - Unterauftragsverarbeiter nur gemäß § 7 und Anlage 2.
+7. **Organisatorische Maßnahmen**
+   - Vertraulichkeitsverpflichtung der zur Verarbeitung befugten
+     Personen (§ 5).
+   - Zweckgebundener, anlassbezogener administrativer Zugriff.
+
+## Anlage 2 – Unterauftragsverarbeiter bei Vertragsschluss
+
+**[F8: Je Anbieter Vertragsgesellschaft, Sitz, Verarbeitungsregion und
+Transfermechanismus vor Versand bestätigen – ablesbar aus den
+jeweiligen Vertrags-/Kontoeinstellungen; keine Angabe ungeprüft
+zusichern.]**
+
+| Unterauftragsverarbeiter | Funktion | Sitz/Region | Transfergrundlage |
+|---|---|---|---|
+| Supabase – [Gesellschaft bestätigen] | Datenbank und Backend (Hosting der Auftragsdaten) | [Region bestätigen] | [bestätigen] |
+| Vercel – [Gesellschaft bestätigen] | Hosting der Anwendung | [bestätigen] | [bestätigen] |
+| Google – [Gesellschaft bestätigen] | Google Calendar (Termindaten) | [bestätigen] | [bestätigen] |
+| Resend – [Gesellschaft bestätigen] | E-Mail-Versand (u. a. Rechnungsversand der Verantwortlichen) | [bestätigen] | [bestätigen] |
+
+sevDesk ist nach derzeitigem Stand **kein** Unterauftragsverarbeiter im
+Sinne dieser Vereinbarung: Es wird für die eigene
+Service-Fee-Abrechnung von Poise (eigene Verantwortlichkeit)
+eingesetzt, nicht für die Honorarrechnungen der Verantwortlichen an
+ihre Klient:innen. **[F16: bestätigen; andernfalls in die Tabelle
+aufnehmen.]**
+
+---
+
+**Offen vor Versand:** anwaltliche Bestätigung der Rollenmatrix (inkl.
+Prüfung, ob für einzelne Vorgänge eine Vereinbarung nach Art. 26 DSGVO
+erforderlich ist); Bestätigung der Anlage-1-Maßnahmen durch die
+Betreiberin; Vervollständigung der Anlage 2 (F8); Bestätigung von
+Meldefrist, Audit-Modalitäten und sevDesk-Einordnung (F16);
+Exportfrist in § 10 Abs. 1.

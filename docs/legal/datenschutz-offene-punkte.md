@@ -1,6 +1,10 @@
 # Offene Punkte zur gemeinsamen Datenschutzerklärung
 
 **Freigabestatus: nicht veröffentlichungsreif. Stand: 6. Dezember 2026.**
+**Hinweis (7. Dezember 2026):** Die konsolidierte, zu beantwortende
+Fassung dieser Punkte ist der Fragenkatalog in der
+[Statusübersicht](./rechtsdokumente-status-uebersicht.md); dieses
+Dokument bleibt als ausführliche Begründung bestehen.
 Die Website-Erklärung vom
 19. Oktober 2026 und die Shopify-Erklärung vom 1. November 2026 wurden von
 der Betreiberin als Text bereitgestellt. Sie beschreiben frühere Angaben,
