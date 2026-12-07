@@ -1,7 +1,5 @@
 // app/lib/matchTeamMembers.js
 
-import { getQualificationBonus } from "./qualificationBonus";
-
 export function matchTeamMembers(anliegenText = "", team = []) {
   const text = anliegenText.toLowerCase().trim();
 
@@ -27,9 +25,6 @@ export function matchTeamMembers(anliegenText = "", team = []) {
           }
         });
       }
-
-      // 3️⃣ QUALIFIKATION (sanfter Bonus, explizites Mapping mit fachlicher Richtung)
-      score += getQualificationBonus(member.qualificationLevel);
 
       return {
         ...member,

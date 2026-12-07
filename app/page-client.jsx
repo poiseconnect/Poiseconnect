@@ -10,7 +10,6 @@ import StepIndicator from "./components/StepIndicator";
 import TeamCarousel from "./components/TeamCarousel";
 import { mergeFormTeamMembers } from "./lib/formTeamMembers";
 import { SELF_PAYMENT_NOTICE } from "./lib/coachingCosts";
-import { getWeightedQualificationBonus } from "./lib/qualificationBonus";
 import { MATCHING_TOPICS } from "./lib/matchingTopics";
 import { teamData } from "./lib/teamData";
 import {
@@ -330,6 +329,7 @@ const [form, setForm] = useState({
   leidensdruck: "",
   verlauf: "",
   diagnose: "",
+  existing_experiences: "",
   ziel: "",
   wunschtherapeut: "",
 
@@ -523,40 +523,6 @@ return [...teamMembers].sort((a, b) => {
 // MATCHING – Checkboxen + Freitext
 // -------------------------------------
 
-// Ableitung Ausbildung aus role (role = Ausbildung)
-const ROLE_TO_AUSBILDUNG = (role = "") => {
-const r = (role || "").toLowerCase();
-
-
-  if (r.includes("klinisch")) return "klinischer_psychologe";
-  if (r.includes("psychotherapeut")) return "psychotherapeut";
-  if (r.includes("heilpraktiker")) return "heilpraktiker_psychotherapie";
-  if (r.includes("coach")) return "coach";
-
-  return null;
-};
-
-const AUSBILDUNGS_BONUS = {
-  klinischer_psychologe: {
-    depressive_verstimmung: 2,
-    angst_panik: 2,
-    krankheit_psychosomatik: 2,
-  },
-  psychotherapeut: {
-    depressive_verstimmung: 2,
-    angst_panik: 2,
-  },
-  heilpraktiker_psychotherapie: {
-    angst_panik: 1,
-    stress: 1,
-  },
-  coach: {
-    beruf_ziele_orientierung: 2,
-    selbstwert_selbstliebe: 2,
-    partnerschaft_beziehung: 1,
-  },
-};
-
 const matchedTeam = useMemo(() => {
   let baseTeam = [...teamMembers];
 
@@ -569,8 +535,6 @@ const matchedTeam = useMemo(() => {
   return baseTeam
     .map((m) => {
       let themeScore = 0;
-      let roleBonus = 0;
-
       const dbScores = dbMatchingScores[String(m.id)] || {};
       const fallbackScores = m.scores || {};
 
@@ -578,37 +542,17 @@ const matchedTeam = useMemo(() => {
         const basisScore = dbScores[t] ?? fallbackScores[t] ?? 0;
         themeScore += Number(basisScore) || 0;
 
-        const ausbildung = ROLE_TO_AUSBILDUNG(m.role);
-        roleBonus += AUSBILDUNGS_BONUS?.[ausbildung]?.[t] ?? 0;
       });
-
-      const qualificationBonus = getWeightedQualificationBonus({
-        qualificationLevel: m.qualificationLevel,
-        leidensdruck: form.leidensdruck,
-        diagnose: form.diagnose,
-      });
-      const finalScore = themeScore + roleBonus + qualificationBonus;
 
       return {
         ...m,
         _themeScore: themeScore,
-        _roleBonus: roleBonus,
-        _qualificationBonus: qualificationBonus,
-        _score: finalScore,
+        _score: themeScore,
       };
-    })
-    .filter((m) => {
-      if (form.themen.length > 0) {
-        return m._themeScore > 0;
-      }
-
-      return true;
     })
     .sort((a, b) => b._score - a._score);
 }, [
   form.themen,
-  form.leidensdruck,
-  form.diagnose,
   form.coaching_typ,
   dbMatchingScores,
   teamMembers,
@@ -1679,7 +1623,12 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
 
     <div className="footer-buttons">
       <button
-        disabled={form.themen.length === 0 && !form.anliegen}
+        type="button"
+        onClick={() => setStep(8)}
+      >
+        Fachperson direkt auswählen
+      </button>
+      <button
         onClick={next}
       >
         Weiter
@@ -1692,14 +1641,17 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
       {/* STEP 1 – Leidensdruck */}
       {step === 1 && (
         <div className="step-container">
-          <h2>Wie hoch ist dein Leidensdruck?</h2>
+          <h2>Wie sehr belastet dich deine aktuelle Situation?</h2>
+          <p style={{ opacity: 0.7 }}>
+            Diese Angabe ist freiwillig und wird nur deiner ausgewählten Fachperson mitgeteilt.
+          </p>
           <select
             value={form.leidensdruck}
             onChange={(e) =>
               setForm({ ...form, leidensdruck: e.target.value })
             }
           >
-            <option value="">Bitte auswählen…</option>
+            <option value="">Keine Angabe</option>
             <option>niedrig</option>
             <option>mittel</option>
             <option>hoch</option>
@@ -1707,7 +1659,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
           </select>
           <div className="footer-buttons">
             <button onClick={back}>Zurück</button>
-            <button disabled={!form.leidensdruck} onClick={next}>
+            <button onClick={next}>
               Weiter
             </button>
           </div>
@@ -1733,23 +1685,20 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
         </div>
       )}
 
-      {/* STEP 3 – Diagnose */}
+      {/* STEP 3 – Erfahrungen */}
       {step === 3 && (
         <div className="step-container">
-          <h2>Gibt es eine Diagnose?</h2>
-          <select
-            value={form.diagnose}
+          <h2>Hast du bereits Erfahrungen mit psychologischer Beratung oder anderer Unterstützung gemacht?</h2>
+          <textarea
+            value={form.existing_experiences || ""}
             onChange={(e) =>
-              setForm({ ...form, diagnose: e.target.value })
+              setForm({ ...form, existing_experiences: e.target.value })
             }
-          >
-            <option value="">Bitte auswählen…</option>
-            <option>Ja</option>
-            <option>Nein</option>
-          </select>
+            placeholder="Optional"
+          />
           <div className="footer-buttons">
             <button onClick={back}>Zurück</button>
-            <button disabled={!form.diagnose} onClick={next}>
+            <button onClick={next}>
               Weiter
             </button>
           </div>
@@ -2626,7 +2575,6 @@ ${SELF_PAYMENT_NOTICE}`,
       <p><strong>Anliegen:</strong> {form.anliegen}</p>
       <p><strong>Leidensdruck:</strong> {form.leidensdruck}</p>
       <p><strong>Verlauf:</strong> {form.verlauf}</p>
-      <p><strong>Diagnose (optional):</strong> {form.diagnose || "—"}</p>
       <p><strong>Ziel:</strong> {form.ziel}</p>
       <p><strong>Beschäftigungsgrad:</strong> {form.beschaeftigungsgrad}</p>
       <hr style={{ margin: "12px 0" }} />
