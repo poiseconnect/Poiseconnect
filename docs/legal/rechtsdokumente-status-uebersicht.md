@@ -137,10 +137,11 @@ Wiederbuchung); Kontroll-Läufe Februar/April.
 
 ### Verträge und Produkt
 
-- **F12 – Stichtage:** Gewünschtes Geltungsdatum der neuen AGB und
-  einheitlicher Vertragsbeginn der Kooperationsverträge (Empfehlung:
-  derselbe Quartalsbeginn, z. B. 1. April 2027 oder 1. Juli 2027,
-  abhängig vom Abschluss von Arbeitspaket 4).
+- **F12 – Stichtage:** Geltungsdatum der neuen AGB und allgemeines
+  Inkrafttretensdatum der Kooperationsverträge. Das Datum der letzten
+  Unterzeichnung bleibt echt und darf nicht auf den 1. Oktober 2026
+  zurückdatiert werden. Vergütungsbeginn ab 1. Oktober 2026 nur über
+  Anlage C und ausdrückliche Zustimmung jeder Fachperson.
 - **F13 – Qualifikations-/Rollenbonus (Abweichung A2):** Soll die
   Reihenfolge künftig ausschließlich nach Themenübereinstimmung
   sortieren (Empfehlung; entspricht Ziel-Fassung) oder sollen
@@ -243,7 +244,25 @@ von Leidensdruck/Diagnose im bestehenden Formular aufheben.
   (Löschkonzept Abschnitte 3–4).
 - Endlöschroute und Draft-Purge.
 
-## 7. Empfohlene Reihenfolge
+## 7. Rechtliche Risiken der Vergütungsvereinbarung ab 1. Oktober 2026
+
+1. Die rückwirkende Vergütung ist nur mit ausdrücklicher Zustimmung der
+   Fachperson zu Stichtag, Leistungszeitraum und gewähltem Modell wirksam.
+   Schweigen ersetzt die Zustimmung nicht.
+2. Das tatsächliche Unterzeichnungsdatum darf nicht rückdatiert werden.
+   Das allgemeine Inkrafttreten der Vertragsbestimmungen wird gesondert
+   festgelegt.
+3. Vergütungsansprüche dürfen nur für tatsächlich erbrachte
+   kostenpflichtige Plattform- und Servicetermine gelten. Noch nicht
+   vorhandene Funktionen dürfen nicht als erbrachte Leistungen dargestellt
+   werden.
+4. Bestehende Vertragsgrundlagen, zwingende gesetzliche Vorschriften,
+   bereits entstandene Ansprüche, Freigaben und Rechnungen sind gesondert
+   zu prüfen. Das Dokument geht von keiner rückwirkenden Heilung aus.
+5. Die Q4-Abrechnung kann Mitte Januar 2027 manuell durchgeführt werden.
+   Technische Abrechnungsautomatisierung ist zurückgestellt.
+
+## 8. Empfohlene Reihenfolge
 
 1. Fragenkatalog (Abschnitt 3) beantworten – überwiegend Ablesen aus
    WordPress-, Shopify- und Anbieter-Dashboards plus vier

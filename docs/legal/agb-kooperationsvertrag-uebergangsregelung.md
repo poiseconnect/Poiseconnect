@@ -109,23 +109,20 @@ freigegebene Quartale, erstellte Rechnungen und sevDesk-Belege bleiben
 unverändert. Das deckt sich mit dem technischen Historienschutz
 (Umstellungsplan AP 4 Nr. 6).
 
-### 3.3 Unterschiedliche Vertragsbeginnzeitpunkte
+### 3.3 Vertragsabschluss, Inkrafttreten und Vergütungsbeginn
 
-Hauptrisiko: **gemischte Quartale** (altes Provisionsmodell und neue
-Anlage im selben Quartal) und ein langer Parallelbetrieb zweier
-Modelle. Empfehlung:
+Es sind drei Zeitpunkte zu unterscheiden:
 
-- **Einheitlicher Vertragsbeginn für alle Fachpersonen zu einem
-  Quartalsbeginn** (z. B. 1. April 2027 oder 1. Juli 2027, abhängig vom
-  Abschluss von Arbeitspaket 4 – Entscheidung F12).
-- Falls individuelle Termine unvermeidbar sind: Klausel „Vertragsbeginn
-  ist jeweils der Beginn des auf die Unterzeichnung folgenden
-  Abrechnungsquartals“ (Änderungsvorschlag 5.2 a). Dann bleibt jedes
-  Quartal je Fachperson eindeutig einem Modell zugeordnet.
-- Technisch muss die Abrechnung die je Leistungsdatum gültige
-  Vergütungsanlage auflösen (geplante Vertragskonditionstabelle,
-  Umstellungsplan AP 4 Nr. 1); vor dem jeweiligen Vertragsbeginn gilt
-  unverändert die bisherige Logik.
+- das tatsächliche Datum der letzten Unterzeichnung;
+- das gesonderte allgemeine Inkrafttretensdatum;
+- der Vergütungsbeginn ab dem 1. Oktober 2026 nur bei ausdrücklicher
+  Zustimmung über Anlage C.
+
+Das Unterzeichnungsdatum darf nicht rückdatiert werden. Vergütungspflichtig
+sind nur tatsächlich erbrachte kostenpflichtige Plattform- und
+Servicetermine ab dem 1. Oktober 2026. Die Q4-Abrechnung kann Mitte Januar
+2027 manuell erfolgen. Bestehende Freigaben, Rechnungen und sevDesk-Belege
+bleiben unverändert.
 
 ### 3.4 Neue Service-Fee-Modelle (Anlagen A/B)
 
@@ -197,21 +194,17 @@ anwaltlichen Prüfung – nicht in das Vertragsdokument eingearbeitet:**
 
 > **Übergangsbestimmungen**
 >
-> 1. Dieser Vertrag tritt am **[Vertragsbeginn, F12]** in Kraft
->    („Vertragsbeginn“). Der Vertragsbeginn fällt auf den Beginn eines
->    Abrechnungsquartals.
-> 2. Bis zum Vertragsbeginn gilt die bisherige vertragliche Grundlage
->    der Zusammenarbeit unverändert fort.
-> 3. Die Vergütungsanlage dieses Vertrages gilt für kostenpflichtige
->    Beratungstermine, die **ab dem Vertragsbeginn tatsächlich
->    durchgeführt** werden (maßgeblich ist das Leistungsdatum).
->    Leistungszeiträume vor dem Vertragsbeginn werden ausschließlich
->    nach der bisherigen Vereinbarung abgerechnet. Bereits erteilte
->    Quartalsfreigaben, erstellte Abrechnungen und Rechnungen bleiben
->    unverändert.
-> 4. Der zum Vertragsbeginn vereinbarte Kooperationsstatus entspricht
->    dem zuletzt dokumentierten Status, sofern im Vertragsformular
->    nichts anderes vereinbart ist.
+> 1. Das Datum der letzten Unterzeichnung ist das tatsächliche
+>    Vertragsabschlussdatum. Es wird nicht zurückdatiert.
+> 2. Der Vertrag tritt zu dem gesondert vereinbarten allgemeinen
+>    Inkrafttretensdatum in Kraft.
+> 3. Soweit die Fachperson Anlage C ausdrücklich unterzeichnet, gilt die
+>    gewählte Vergütungsanlage ab dem 1. Oktober 2026 nur für tatsächlich
+>    erbrachte kostenpflichtige Plattform- und Servicetermine.
+> 4. Kostenlose Erstgespräche, unentgeltliche Einheiten, abgesagte und
+>    nicht durchgeführte Termine bleiben gebührenfrei.
+> 5. Bereits erstellte oder freigegebene Abrechnungen, Rechnungen und
+>    Vergütungsunterlagen bleiben unverändert.
 > 5. Soweit einzelne Abrechnungsfunktionen für die vereinbarte
 >    Vergütungsanlage in Poise Connect noch nicht bereitstehen, erfolgt
 >    die Abrechnung übergangsweise auf Grundlage der in Poise Connect

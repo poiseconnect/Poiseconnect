@@ -188,7 +188,20 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 11. Rechnungen sind innerhalb von 14 Tagen nach Zugang zur Zahlung fällig.
 
-12. Änderungen der vereinbarten Service Fee bedürfen der Zustimmung beider Vertragsparteien und gelten ausschließlich für zukünftige Leistungszeiträume.
+12. Änderungen der vereinbarten Service Fee bedürfen der Zustimmung beider Vertragsparteien.
+    Die Vergütungsregelung dieses Vertrages kann auf Grundlage einer
+    gesonderten einvernehmlichen Vereinbarung auch für den Leistungszeitraum
+    ab dem 1. Oktober 2026 gelten. Das tatsächliche Unterzeichnungsdatum
+    wird nicht zurückdatiert.
+13. Maßgeblich ist ausschließlich ein tatsächlich erbrachter
+    kostenpflichtiger Beratungstermin unter Inanspruchnahme der vereinbarten
+    Plattform- und Serviceleistungen. Kostenlose Erstgespräche,
+    unentgeltliche Einheiten sowie abgesagte oder nicht durchgeführte
+    Termine bleiben gebührenfrei.
+14. Bereits entstandene Vergütungsansprüche werden nur insoweit verändert,
+    als die Fachperson dem konkreten Vergütungsbeginn und Modell ausdrücklich
+    zugestimmt hat. Schweigen oder bloßer Vertragsabschluss ersetzen diese
+    Zustimmung nicht.
 
 **§ 6 Selbstständigkeit und fachliche Verantwortung**
 
@@ -270,7 +283,27 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 5.  Sollte eine Bestimmung dieses Vertrages unwirksam sein oder werden, richtet sich die Wirksamkeit der übrigen Bestimmungen nach den anwendbaren gesetzlichen Vorschriften.
 
-6.  Dieser Vertrag ersetzt ab seinem Inkrafttreten die bisherige vertragliche Grundlage der zukünftigen Zusammenarbeit zwischen Poise und der Fachperson. Bereits entstandene Rechte und Ansprüche bleiben unberührt.
+6. Dieser Vertrag ersetzt ab seinem allgemeinen Inkrafttreten die bisherige
+   vertragliche Grundlage der zukünftigen Zusammenarbeit. Bereits
+   entstandene Rechte und Ansprüche bleiben unberührt.
+
+**§ 11 Vertragsabschluss, allgemeines Inkrafttreten und Vergütungsbeginn**
+
+1. Das Datum der letzten Unterzeichnung ist das tatsächliche
+   Vertragsabschlussdatum und wird nicht zurückdatiert.
+2. Das allgemeine Inkrafttretensdatum der neuen Vertragsbestimmungen wird
+   gesondert vereinbart.
+3. Der Vergütungsbeginn ab dem 1. Oktober 2026 gilt nur, soweit die
+   Fachperson dies über Anlage C für die gewählte Vergütungsanlage
+   ausdrücklich bestätigt.
+4. Vergütungsansprüche entstehen nur für tatsächlich erbrachte
+   kostenpflichtige Plattform- und Servicetermine. Nicht vorhandene
+   technische Funktionen werden nicht als erbrachte Leistungen dargestellt.
+5. Die manuelle Abrechnung des vierten Quartals 2026 kann Mitte Januar
+   2027 erfolgen. Technische Abrechnungsautomatisierungen sind nicht
+   Gegenstand dieses Vertrags.
+6. Diese Vereinbarung ändert die AGB gegenüber Klient:innen nicht
+   rückwirkend.
 
 **  
 **
@@ -290,6 +323,10 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 ☐ Anlage B – Österreich
 
 **Vertragsbeginn:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+**Allgemeines Inkrafttretensdatum:** ______________________________
+
+**Datum der letzten Unterzeichnung:** _____________________________
 
 **Ort, Datum:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
@@ -374,3 +411,35 @@ Kostenlose Erstgespräche, unentgeltliche Beratungseinheiten sowie abgesagte ode
 **4. Abrechnung**
 
 Die Abrechnung erfolgt quartalsweise gemäß § 5 des Kooperations- und Plattformdienstleistungsvertrages zuzüglich der gegebenenfalls gesetzlich anfallenden Umsatzsteuer.
+
+**Anlage C – Einvernehmliche Vergütungsregelung ab 1. Oktober 2026**
+
+**Datum der letzten Unterzeichnung:** ____________________________
+
+**Allgemeines Inkrafttretensdatum:** ______________________________
+
+**Einvernehmlicher Vergütungsbeginn:** 1. Oktober 2026
+
+Die Fachperson stimmt ausdrücklich zu, dass die gewählte Vergütungsanlage
+Anlage A oder Anlage B für tatsächlich erbrachte kostenpflichtige
+Plattform- und Servicetermine ab dem 1. Oktober 2026 gilt.
+
+Diese Anlage ist keine rückdatierte Unterschrift und ersetzt keine
+ausdrückliche Zustimmung zu einem konkreten Vergütungsmodell und
+Leistungszeitraum. Bereits erstellte oder freigegebene Abrechnungen,
+Rechnungen und Vergütungsunterlagen werden nicht verändert.
+
+Kostenlose Erstgespräche, unentgeltliche Einheiten sowie abgesagte oder
+nicht durchgeführte Termine bleiben gebührenfrei.
+
+Die Abrechnung des vierten Quartals 2026 kann Mitte Januar 2027 manuell
+durchgeführt werden.
+
+☐ Ich stimme der Anwendung der gewählten Vergütungsanlage ab dem
+1. Oktober 2026 ausdrücklich zu.
+
+**Ort, Datum:** ________________________________________________
+
+**Unterschrift Fachperson:** ____________________________________
+
+**Unterschrift Poise:** _________________________________________

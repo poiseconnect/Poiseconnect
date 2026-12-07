@@ -1,6 +1,7 @@
 **Allgemeine Geschäftsbedingungen (AGB) für die Nutzung der Poise-Plattform**
 
-Fassung: \[Dezember/2026\]
+Fassung: Dezember 2026
+Geltungsbeginn: [____________________]
 
 **1. Anbieterin und Gegenstand der Plattform**
 
@@ -96,6 +97,7 @@ Hierzu können die von den interessierten Personen selbst ausgewählten Themenge
 Die thematische Übereinstimmung stellt keine diagnostische Beurteilung, fachliche Eignungsprüfung oder verbindliche Zuweisung dar.
 
 Die Auswahl der Fachperson erfolgt eigenständig und freiwillig durch die interessierte Person. Die Auswahl ist nicht auf die durch die Orientierungsfunktion angezeigten Fachpersonen beschränkt.
+Eine direkte Auswahl ohne vorherige Themenauswahl ist möglich.
 
 Die Kontaktaufnahme erfolgt über die auf der Plattform bereitgestellten digitalen Kontakt- und Buchungsmöglichkeiten.
 
