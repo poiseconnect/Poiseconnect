@@ -1,0 +1,4 @@
+{
+  "type": "commonjs",
+  "description": "WordPress-Plugin-Quellcode (CJS-Scope für Plugin-Tests; nicht Teil des Next.js-Builds)"
+}

@@ -13,6 +13,7 @@ function normalizePrice(value, fallback = null) {
 export function toFormTeamMember(member = {}) {
   return {
     id: member.id,
+    available_for_intake: member.available_for_intake === true,
     name: member.profile_name?.trim() || null,
     role: member.profile_role?.trim() || null,
     calendar_mode: member.profile_calendar_mode?.trim() || null,
@@ -38,7 +39,7 @@ export function mergeFormTeamMembers(team = [], overrides = []) {
       .map((member) => [String(member.id), member])
   );
 
-  return team.map((member) => {
+  const merged = team.map((member) => {
     const override = overridesById.get(String(member.id));
 
     if (!override) {
@@ -52,4 +53,10 @@ export function mergeFormTeamMembers(team = [], overrides = []) {
       ),
     };
   });
+
+  const knownIds = new Set(team.map((member) => String(member.id)));
+  return [
+    ...merged,
+    ...overrides.filter((member) => !knownIds.has(String(member.id))),
+  ];
 }

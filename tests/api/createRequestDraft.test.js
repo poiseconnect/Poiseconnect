@@ -1,14 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  HEALTH_DATA_CONSENT_VERSION,
-  hashHealthDataConsentToken,
-} from "../../app/lib/healthDataConsent.js";
 
 const mocks = vi.hoisted(() => ({
   current: null,
-  consent: null,
   client: {
     from: (table) => mocks.current.from(table),
+    rpc: (...args) => mocks.current.rpc(...args),
   },
 }));
 
@@ -26,50 +22,38 @@ function createSupabase(initialRequest) {
   const state = { ...initialRequest };
   const updates = [];
   const deletions = [];
-  const consent = mocks.consent;
-
   const context = {
     state,
     updates,
     deletions,
     beforeUpdate: null,
     deleted: false,
-    from(table) {
-      if (table === "anfrage_health_data_consents") {
-        let operation = "select";
-        let payload;
-        const filters = [];
-        const chain = {
-          select() {
-            return chain;
-          },
-          update(value) {
-            operation = "update";
-            payload = value;
-            return chain;
-          },
-          eq(field, value) {
-            filters.push([field, value]);
-            return chain;
-          },
-          is(field, value) {
-            filters.push([field, value]);
-            return chain;
-          },
-          maybeSingle: async () => {
-            const matches = filters.every(([field, value]) => consent[field] === value);
-            if (!matches) return { data: null, error: null };
-            if (operation === "update") {
-              if (consent.linkFails && payload.request_id) {
-                return { data: null, error: null };
-              }
-              Object.assign(consent, payload);
-            }
-            return { data: { ...consent }, error: null };
-          },
-        };
-        return chain;
+    saveFails: false,
+    rpc: vi.fn(async (name, args) => {
+      expect(name).toBe("privacy_save_intake");
+      expect(args.p_draft).toBe(true);
+      if (context.beforeUpdate) {
+        context.beforeUpdate();
+        context.beforeUpdate = null;
       }
+      if (args.p_request_id && args.p_booking_token !== state.booking_token) {
+        return { data: null, error: { message: "REQUEST_NOT_FOUND" } };
+      }
+      if (args.p_request_id && state.status !== "draft") {
+        return { data: null, error: { message: "REQUEST_ALREADY_FINALIZED" } };
+      }
+      if (context.saveFails) return { data: null, error: { message: "DRAFT_SAVE_UNAVAILABLE" } };
+      updates.push({ payload: args.p_payload, filters: [
+        ["status", "draft"], ["booking_token", args.p_booking_token],
+      ] });
+      Object.assign(state, args.p_payload);
+      if (!args.p_request_id) {
+        Object.assign(state, { id: "new-draft", booking_token: crypto.randomUUID() });
+      }
+      return { data: { id: state.id, booking_token: state.booking_token,
+        assigned_therapist_id: state.assigned_therapist_id, care_version: 0 }, error: null };
+    }),
+    from(table) {
       if (table !== "anfragen") throw new Error(`Unexpected table: ${table}`);
 
       let operation = "select";
@@ -166,7 +150,6 @@ function createSupabase(initialRequest) {
 }
 
 function request(body) {
-  mocks.consent.request_id = body.anfrageId || null;
   return new Request("https://app.example.invalid/api/create-request-draft", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -180,7 +163,6 @@ function draftBody(overrides = {}) {
     booking_token: "synthetic-token",
     assigned_therapist_id: COACH_ID,
     wunschtherapeut: "Testcoach",
-    intakeConsentToken: CONSENT_TOKEN,
     vorname: "Test",
     email: "test@example.invalid",
     ...overrides,
@@ -189,14 +171,6 @@ function draftBody(overrides = {}) {
 
 describe("POST /api/create-request-draft", () => {
   beforeEach(() => {
-    mocks.consent = {
-      id: "consent-test-id",
-      request_id: REQUEST_ID,
-      token_hash: hashHealthDataConsentToken(CONSENT_TOKEN),
-      text_version: HEALTH_DATA_CONSENT_VERSION,
-      granted_at: "2026-10-16T10:00:00.000Z",
-      revoked_at: null,
-    };
     mocks.current = createSupabase({
       id: REQUEST_ID,
       status: "draft",
@@ -225,39 +199,39 @@ describe("POST /api/create-request-draft", () => {
     expect(mocks.current.updates[0].filters).toContainEqual(["booking_token", "synthetic-token"]);
   });
 
-  it("preserves public draft creation without any existing credential", async () => {
+  it("preserves public draft creation without any existing credential or health consent", async () => {
     const response = await POST(request(draftBody({ anfrageId: null, booking_token: null })));
     expect(response.status).toBe(200);
     const data = await response.json();
     expect(data.id).toBe("new-draft");
     expect(data.booking_token).toMatch(/^[a-f0-9-]{36}$/);
     expect(mocks.current.state.status).toBe("draft");
-    expect(mocks.consent.request_id).toBe("new-draft");
+    expect(mocks.current.updates[0].payload).not.toHaveProperty("anliegen");
+    expect(mocks.current.updates[0].payload).not.toHaveProperty("themen");
   });
 
-  it("rolls back a newly created draft if its consent cannot be linked", async () => {
-    mocks.consent.request_id = null;
-    mocks.consent.linkFails = true;
+  it("propagates a scoped database save failure without a separate destructive rollback", async () => {
+    mocks.current.saveFails = true;
 
     const response = await POST(
       request(draftBody({ anfrageId: null, booking_token: null }))
     );
 
     expect(response.status).toBe(503);
-    expect(mocks.current.deleted).toBe(true);
-    expect(mocks.current.deletions).toHaveLength(1);
+    expect(mocks.current.deleted).toBe(false);
+    expect(mocks.current.deletions).toHaveLength(0);
+    expect(mocks.current.rpc).toHaveBeenCalledOnce();
   });
 
-  it("rejects draft writes without an active server-side health-data consent", async () => {
-    const before = { ...mocks.current.state };
-    const response = await POST(request(draftBody({ intakeConsentToken: null })));
-
-    expect(response.status).toBe(403);
-    expect(await response.json()).toEqual({
-      error: "HEALTH_DATA_CONSENT_REQUIRED",
-    });
-    expect(mocks.current.state).toEqual(before);
-    expect(mocks.current.updates).toHaveLength(0);
+  it("stores only neutral contact and coach metadata in a draft without health consent", async () => {
+    const response = await POST(request(draftBody({
+      themen: ["stress"], anliegen: "must not be persisted in a draft",
+    })));
+    expect(response.status).toBe(200);
+    const savedPayload = mocks.current.updates[0].payload;
+    expect(savedPayload).not.toHaveProperty("themen");
+    expect(savedPayload).not.toHaveProperty("anliegen");
+    expect(savedPayload).toHaveProperty("email", "test@example.invalid");
   });
 
   it.each([null, "", "wrong-token"])("cannot replace the recipient without the current token (%s)", async (booking_token) => {
@@ -320,7 +294,7 @@ describe("POST /api/create-request-draft", () => {
     }
   );
 
-  it("does not overwrite a request finalized after the initial status check", async () => {
+  it("propagates the RPC conflict if finalization happened after the initial check", async () => {
     const before = { ...mocks.current.state };
     mocks.current.beforeUpdate = () => {
       mocks.current.state.status = "neu";
@@ -340,6 +314,6 @@ describe("POST /api/create-request-draft", () => {
       status: "neu",
       match_state: "pending",
     });
-    expect(mocks.current.updates).toHaveLength(1);
+    expect(mocks.current.updates).toHaveLength(0);
   });
 });

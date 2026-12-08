@@ -256,6 +256,7 @@ describe("draft recovery integration boundaries", () => {
     expect(formSource).toContain("!form.check_datenschutz ||");
     expect(formSource).not.toContain("!form.draft_recovery_consent ||");
     expect(formSource).not.toContain("newsletter_consent");
+    expect(formSource).toContain("!form.check_agb ||");
   });
 
   it("does not add recovery-mail sending to the draft route or final submit", () => {

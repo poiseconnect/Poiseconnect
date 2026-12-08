@@ -3,13 +3,16 @@ export const dynamic = "force-dynamic";
 import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { teamData } from "../../lib/teamData";
-import { ensureOpenConversation } from "../../lib/messaging/conversations";
 import { loadPublishedCoachingCosts } from "../../lib/loadPublishedCoachingCosts";
 import {
-  attachHealthDataConsent,
-  findActiveHealthDataConsent,
-  removeRequestAfterConsentLinkFailure,
+  findActiveScopedConsent,
 } from "../../lib/healthDataConsent.js";
+import {
+  AGB_VERSION,
+  PRIVACY_NOTICE_VERSION,
+  SITUATION_CONSENT_SCOPE,
+  TOPIC_CONSENT_SCOPE,
+} from "../../lib/healthDataConsentShared.js";
 
 function JSONResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -79,13 +82,32 @@ const requestId = body.rid || body.anfrageId || null;
       if (!existing) return JSONResponse({ error: "REQUEST_NOT_FOUND" }, 404);
     }
 
-    const consent = await findActiveHealthDataConsent(
-      supabase,
-      body.intakeConsentToken,
-      requestId ? { requestId } : { requestId: null }
-    );
-    if (!consent) {
-      return JSONResponse({ error: "HEALTH_DATA_CONSENT_REQUIRED" }, 403);
+    if (body.agbAccepted !== true || body.agbVersion !== AGB_VERSION ||
+        body.privacyNoticeAcknowledged !== true ||
+        body.privacyNoticeVersion !== PRIVACY_NOTICE_VERSION) {
+      return JSONResponse({ error: "DOCUMENT_ACCEPTANCE_REQUIRED" }, 400);
+    }
+    const consentRequest = requestId ? { requestId } : { requestId: null };
+    const [topicConsent, situationConsent] = await Promise.all([
+      findActiveScopedConsent(supabase, body.topicConsentToken, {
+        ...consentRequest, scope: TOPIC_CONSENT_SCOPE,
+      }),
+      findActiveScopedConsent(supabase, body.situationConsentToken, {
+        ...consentRequest, scope: SITUATION_CONSENT_SCOPE,
+      }),
+    ]);
+    const topics = Array.isArray(body.themen) ? body.themen : [];
+    if (topics.length > 0 && !topicConsent) {
+      return JSONResponse({ error: "TOPIC_CONSENT_REQUIRED" }, 403);
+    }
+    const situationFields = ["anliegen", "leidensdruck", "verlauf", "diagnose",
+      "ziel", "check_gesundheit", "check_suizid", "terminwunsch_text"];
+    const hasSituationData = situationFields.some((field) => {
+      const value = body[field];
+      return typeof value === "string" ? value.trim().length > 0 : value === true;
+    });
+    if (hasSituationData && !situationConsent) {
+      return JSONResponse({ error: "SITUATION_CONSENT_REQUIRED" }, 403);
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -141,15 +163,15 @@ const requestId = body.rid || body.anfrageId || null;
       ? new Date(startAt.getTime() + 60 * 60000)
       : null;
 
-    // Anliegen zusammenbauen wie früher (Checkbox + Freitext)
+    // Themes and personal narrative stay separate in persistent storage.
     let anliegenText = "";
-    if (Array.isArray(body.themen) && body.themen.length) {
+    if (topics.length) {
       anliegenText += "Ausgewählte Themen:\n";
-      body.themen.forEach((t) => {
+      topics.forEach((t) => {
         anliegenText += `• ${t}\n`;
       });
     }
-    if (body.anliegen?.trim()) {
+    if (situationConsent && body.anliegen?.trim()) {
       anliegenText +=
         (anliegenText ? "\n\n" : "") +
         "Freitext:\n" +
@@ -167,15 +189,15 @@ const requestId = body.rid || body.anfrageId || null;
       geburtsdatum: body.geburtsdatum || null,
       beschaeftigungsgrad: body.beschaeftigungsgrad || null,
 
-      leidensdruck: body.leidensdruck || null,
-      verlauf: body.verlauf || null,
-      ziel: body.ziel || null,
-      diagnose: body.diagnose || null,
-
-      anliegen: anliegenText || null,
+      themen: topicConsent ? topics : [],
+      leidensdruck: situationConsent ? body.leidensdruck || null : null,
+      verlauf: situationConsent ? body.verlauf || null : null,
+      ziel: situationConsent ? body.ziel || null : null,
+      diagnose: situationConsent ? body.diagnose || null : null,
+      anliegen: situationConsent ? body.anliegen?.trim() || null : null,
 
       bevorzugte_zeit: terminISO,
-      terminwunsch_text: body.terminwunsch_text || null,
+      terminwunsch_text: situationConsent ? body.terminwunsch_text || null : null,
 
       // Optionale grobe Zeitpräferenz vor der Coach-Auswahl (Version 1).
       // Fehlt sie (alte Anfragen), bleibt der bestehende Flow unverändert.
@@ -189,79 +211,43 @@ assigned_therapist_id: assignedTherapistId,
 coaching_typ:
   body.coaching_typ === "paar" ? "paar" : "einzel",
 
-check_datenschutz: Boolean(body.check_datenschutz),
+  check_datenschutz: true,
       check_online_setting: Boolean(body.check_online_setting),
-      check_suizid: Boolean(
-        body.check_suizid ?? body.check_gesundheit
-      ),
+      check_suizid: situationConsent
+        ? Boolean(body.check_suizid ?? body.check_gesundheit)
+        : null,
 
       status: "neu",
       match_state: body.match_state || "pending",
     };
 
-    let finalRequestId = requestId;
-
-    if (requestId) {
-      const { data: updated, error: updateError } = await supabase
-        .from("anfragen")
-        .update({
-          ...payload,
-          admin_therapeuten: [],
-        })
-        .eq("id", requestId)
-        .eq("booking_token", body.booking_token)
-        .select("id")
-        .maybeSingle();
-
-      if (updateError) {
-        console.error("UPDATE ERROR:", { code: updateError?.code || null });
-        return JSONResponse({ error: "REQUEST_UPDATE_FAILED" }, 500);
-      }
-      if (!updated) return JSONResponse({ error: "REQUEST_NOT_FOUND" }, 404);
-    } else {
-      const { data: inserted, error: insertError } = await supabase
-        .from("anfragen")
-        .insert({
-          ...payload,
-          booking_token: crypto.randomUUID(),
-        })
-        .select("id")
-        .single();
-
-      if (insertError) {
-        console.error("INSERT ERROR:", { code: insertError?.code || null });
-        return JSONResponse({ error: "REQUEST_INSERT_FAILED" }, 500);
-      }
-
-      finalRequestId = inserted.id;
-    }
-
-    if (!requestId) {
-      try {
-        const linked = await attachHealthDataConsent(
-          supabase,
-          consent,
-          finalRequestId
-        );
-        if (!linked) {
-          throw new Error("HEALTH_DATA_CONSENT_LINK_FAILED");
-        }
-      } catch {
-        console.error("HEALTH_DATA_CONSENT_LINK_FAILED");
-        try {
-          await removeRequestAfterConsentLinkFailure(supabase, finalRequestId);
-        } catch {
-          console.error("HEALTH_DATA_CONSENT_ROLLBACK_FAILED");
-        }
-        return JSONResponse({ error: "CONSENT_UNAVAILABLE" }, 503);
-      }
-    }
-
-    await ensureOpenConversation({
-      supabase,
-      anfrageId: finalRequestId,
-      therapistId: assignedTherapistId,
+    const { data: saved, error: saveError } = await supabase.rpc("privacy_save_intake", {
+      p_request_id: requestId,
+      p_booking_token: body.booking_token || null,
+      p_consent_id: situationConsent?.id || null,
+      p_payload: {
+        ...payload,
+        admin_therapeuten: [],
+        __topic_consent_id: topicConsent?.id || null,
+        __agb_version: AGB_VERSION,
+        __privacy_notice_version: PRIVACY_NOTICE_VERSION,
+      },
     });
+    if (saveError || !saved?.id) {
+      console.error("INTAKE_SAVE_UNAVAILABLE");
+      const code = saveError?.message;
+      if (code === "REQUEST_NOT_FOUND") return JSONResponse({ error: code }, 404);
+      if (["HEALTH_DATA_CONSENT_REQUIRED", "TOPIC_CONSENT_REQUIRED",
+        "SITUATION_CONSENT_REQUIRED", "DOCUMENT_ACCEPTANCE_REQUIRED",
+        "RECIPIENT_CONSENT_REQUIRED"].includes(code)) {
+        return JSONResponse({ error: code }, 403);
+      }
+      if (code === "INTAKE_RECIPIENT_CHANGE_REQUIRES_APPROVAL") {
+        return JSONResponse({ error: code }, 409);
+      }
+      return JSONResponse({ error: "INTAKE_SAVE_UNAVAILABLE" }, 503);
+    }
+    const finalRequestId = saved.id;
 
     // Mail (optional – darf DB nicht killen)
     try {
@@ -427,7 +413,7 @@ if (coachEmail) {
       console.warn("MAIL FAILED (but DB ok)");
     }
 
-    return JSONResponse({ ok: true, id: finalRequestId });
+    return JSONResponse({ ok: true, id: finalRequestId, conversationPendingConsent: true });
     } catch (err) {
     console.error("SERVER ERROR");
     return JSONResponse(
