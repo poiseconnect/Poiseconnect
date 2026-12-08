@@ -555,8 +555,9 @@ Testprofil-Erkennung aus `publicCoachDirectory` an.
 Der Response ist explizit auf folgende Felder begrenzt:
 
 ```text
-id, name, role, educationCategories, short, image, video, topics,
+members: id, name, role, educationCategories, short, image, video, topics,
 topicRelevance, requestUrl
+topicLabels: { topicKey: öffentliche Themenbezeichnung }
 ```
 
 `requestUrl` ist eine absolute URL zu `https://app.mypoise.de/` mit der
@@ -572,6 +573,16 @@ auf `teamData.scores` zurück. Das Feld dient ausschließlich dem sanften
 öffentlichen Themenranking; es enthält keine Qualification-, Diagnose-,
 Leidensdruck- oder Gesamtscores und wird nicht als Qualitätsrangliste
 dargestellt.
+
+`topicLabels` ist eine additive Vertragserweiterung: das vollständige
+öffentliche Themenwörterbuch (interner Themenschlüssel → freigegebene
+öffentliche Bezeichnung), direkt abgeleitet aus `app/lib/matchingTopics.js`
+(`MATCHING_TOPIC_LABELS`). Es enthält ausschließlich die 13 Schlüssel/Labels
+und keine personenbezogenen Daten, Scores oder Gewichtungen. Bestehende
+Verbraucher, die nur `members` lesen, bleiben unverändert funktionsfähig;
+das WordPress-Plugin `poise-team` nutzt `topicLabels` ab v1.3.0 als primäre
+Quelle der Filter- und Überschriftenbeschriftungen (lokale Fallback-Map im
+Plugin).
 
 ### Formularverträge
 

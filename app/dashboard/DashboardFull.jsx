@@ -3443,7 +3443,7 @@ return (
   )}
   {isAdmin && (
     <DashboardTab
-      label="Matching"
+      label="Thematische Orientierung"
       value="matching"
       active={filter === "matching"}
       onClick={setFilter}
