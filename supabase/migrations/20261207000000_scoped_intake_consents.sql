@@ -33,17 +33,19 @@ alter table public.anfrage_health_data_consents
   add constraint anfrage_health_data_consents_scope_check
   check (consent_scope in ('legacy_combined','topics','situation'));
 
-alter table public.anfragen
-  add column if not exists themen jsonb not null default '[]'::jsonb;
 do $$
+declare
+  themes_data_type text;
+  themes_udt_name text;
 begin
-  if not exists (
-    select 1 from pg_constraint
-    where conrelid='public.anfragen'::regclass
-      and conname='anfragen_themen_array_check'
-  ) then
-    alter table public.anfragen add constraint anfragen_themen_array_check
-      check (jsonb_typeof(themen) = 'array');
+  select data_type, udt_name into themes_data_type, themes_udt_name
+  from information_schema.columns
+  where table_schema='public' and table_name='anfragen' and column_name='themen';
+  if themes_data_type is null then
+    alter table public.anfragen
+      add column themen text[] not null default array[]::text[];
+  elsif themes_data_type <> 'ARRAY' or themes_udt_name <> '_text' then
+    raise exception 'public.anfragen.themen must be text[] when present';
   end if;
 end;
 $$;

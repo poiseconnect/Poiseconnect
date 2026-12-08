@@ -2,6 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mergeFormTeamMembers, toFormTeamMember } from "../../app/lib/formTeamMembers.js";
 import { SELF_PAYMENT_NOTICE } from "../../app/lib/coachingCosts.js";
 import { hashHealthDataConsentToken } from "../../app/lib/healthDataConsent.js";
+import {
+  AGB_VERSION,
+  PRIVACY_NOTICE_VERSION,
+  SITUATION_CONSENT_SCOPE,
+  SITUATION_CONSENT_VERSION,
+} from "../../app/lib/healthDataConsentShared.js";
 
 const CONSENT_TOKEN = "d".repeat(64);
 
@@ -83,7 +89,8 @@ function buildSupabase({ coachId, coachingType = "einzel", profile = {}, profile
             id: "consent-test-id",
             request_id: "request-1",
             token_hash: hashHealthDataConsentToken(CONSENT_TOKEN),
-            text_version: "2026-10-16-v1",
+            consent_scope: SITUATION_CONSENT_SCOPE,
+            text_version: SITUATION_CONSENT_VERSION,
             granted_at: "2026-10-16T10:00:00.000Z",
             revoked_at: null,
             superseded_at: null,
@@ -131,7 +138,7 @@ async function runMode(mode, options = {}) {
   mocks.sb = state.sb;
   const body = mode === "booking"
     ? { token: "synthetic-booking-token", start: START, bookingType: "erstgespraech", durationMin: 30, ...options.body }
-    : { anfrageId: "request-1", booking_token: "synthetic-booking-token", intakeConsentToken: CONSENT_TOKEN, vorname: "Testperson", email: CLIENT_EMAIL, wunschtherapeut: "Testcoach", assigned_therapist_id: coachId, coaching_typ: options.coachingType || "einzel", ...options.body };
+    : { anfrageId: "request-1", booking_token: "synthetic-booking-token", situationConsentToken: CONSENT_TOKEN, agbAccepted: true, agbVersion: AGB_VERSION, privacyNoticeAcknowledged: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION, vorname: "Testperson", email: CLIENT_EMAIL, wunschtherapeut: "Testcoach", assigned_therapist_id: coachId, coaching_typ: options.coachingType || "einzel", ...options.body };
   const response = await (mode === "booking" ? book : submit)(request(body));
   return { ...state, response, clientMail: mocks.send.mock.calls.map(([mail]) => mail).find((mail) => mail.to === CLIENT_EMAIL) };
 }

@@ -16,8 +16,15 @@ import {
   DRAFT_RECOVERY_CONSENT_TEXT,
 } from "./lib/draftRecovery";
 import {
-  HEALTH_DATA_CONSENT_TEXT,
+  AGB_VERSION,
   HEALTH_DATA_RECIPIENT_NOTICE_VERSION,
+  PRIVACY_NOTICE_VERSION,
+  SITUATION_CONSENT_SCOPE,
+  SITUATION_CONSENT_TEXT,
+  SITUATION_CONSENT_VERSION,
+  TOPIC_CONSENT_SCOPE,
+  TOPIC_CONSENT_TEXT,
+  TOPIC_CONSENT_VERSION,
   healthDataRecipientNotice,
 } from "./lib/healthDataConsentShared";
 import {
@@ -64,33 +71,6 @@ const THEMEN = MATCHING_TOPICS;
 
 const isRedFlag = (t) =>
   t && RED_FLAGS.some((x) => t.toLowerCase().includes(x));
-
-// Matching-Gewichte
-const TAG_WEIGHTS = {
-  trauma: 5,
-  ptbs: 5,
-  essstörung: 5,
-  essstoerung: 5,
-  anorexie: 5,
-  bulimie: 5,
-  bulimia: 5,
-
-  binge: 4,
-  zwang: 4,
-  panik: 3,
-  angst: 3,
-  depression: 3,
-
-  selbstwert: 2,
-  burnout: 2,
-  erschöpfung: 2,
-
-  beziehung: 1,
-  partnerschaft: 1,
-  stress: 1,
-  arbeit: 1,
-  studium: 0.5,
-};
 
 // ---- Format ----
 const formatDate = (d) =>
@@ -316,7 +296,7 @@ const [situationConsentToken, setSituationConsentToken] = useState("");
 const [topicConsentGranted, setTopicConsentGranted] = useState(false);
 const [situationConsentGranted, setSituationConsentGranted] = useState(false);
 const [directSelectionMode, setDirectSelectionMode] = useState(false);
-const consentGateComplete = topicConsentGranted || directSelectionMode;
+const [consentGateComplete, setConsentGateComplete] = useState(false);
 const [healthDataConsentBusy, setHealthDataConsentBusy] = useState(false);
 const [healthDataConsentError, setHealthDataConsentError] = useState("");
 const displayStep = !welcomeCompleted ? 0 : !consentGateComplete ? 1 : step + 2;
@@ -353,7 +333,6 @@ const [form, setForm] = useState({
   check_agb: false,
   check_online_setting: false,
   check_gesundheit: false,
-  newsletter_consent: false,
   draft_recovery_consent: false,
   website: "",
   terminISO: "",
@@ -437,9 +416,7 @@ const isAdminResume =
 // Validierungs-Fehler für Step "Kontaktdaten"
 const [errors, setErrors] = useState({});
 
-// STEP 8 – Verfügbarkeit
-const [availableTherapists, setAvailableTherapists] = useState([]);
-const [loadingAvailability, setLoadingAvailability] = useState(false);
+const [loadingMatchingScores, setLoadingMatchingScores] = useState(false);
 
 // STEP 10 – Termine
 const [slots, setSlots] = useState([]);
@@ -480,28 +457,6 @@ useEffect(() => {
   // -------------------------------------
   // Matching – Team-Sortierung nach Tags
   // -------------------------------------
-  const sortedTeam = useMemo(() => {
-if (!form.anliegen) return teamMembers || [];
-   
-    const words = form.anliegen
-      .toLowerCase()
-      .split(/[\s,.;!?]+/)
-      .filter(Boolean);
-
-return [...teamMembers].sort((a, b) => {
- const score = (member) =>
-        member.tags?.reduce((sum, tag) => {
-          tag = tag.toLowerCase();
-          const matches = words.some((w) => tag.includes(w));
-          if (!matches) return sum;
-          const weight = TAG_WEIGHTS[tag] ?? 1;
-          return sum + weight;
-        }, 0) || 0;
-
-      return score(b) - score(a);
-    });
-}, [form.anliegen, teamMembers]);
- 
   // Volljährigkeit
   const isAdult = (d) => {
     const birth = new Date(d);
@@ -510,10 +465,17 @@ return [...teamMembers].sort((a, b) => {
     return age > 18 || (age === 18 && m >= 0);
   };
 
-  const next = () => setStep((s) => s === 0 && !situationConsentGranted ? 5 : s + 1);
-  const back = () => setStep((s) => s === 5 && !situationConsentGranted
-    ? (topicConsentGranted ? 0 : 5)
-    : s - 1);
+  const next = () => setStep((current) =>
+    current === 0 && !situationConsentGranted ? 5 : current + 1
+  );
+  const back = () => {
+    if (step === 5 && !situationConsentGranted) {
+      if (topicConsentGranted && !directSelectionMode) setStep(0);
+      else setConsentGateComplete(false);
+      return;
+    }
+    setStep((current) => current - 1);
+  };
 
   // Coachwechsel: nur coachabhängige Felder zurücksetzen, restliche
   // Formulardaten (Anliegen, Kontaktdaten, frühe Zeitpräferenz) bleiben erhalten.
@@ -528,40 +490,6 @@ return [...teamMembers].sort((a, b) => {
 // -------------------------------------
 // MATCHING – Checkboxen + Freitext
 // -------------------------------------
-
-// Ableitung Ausbildung aus role (role = Ausbildung)
-const ROLE_TO_AUSBILDUNG = (role = "") => {
-const r = (role || "").toLowerCase();
-
-
-  if (r.includes("klinisch")) return "klinischer_psychologe";
-  if (r.includes("psychotherapeut")) return "psychotherapeut";
-  if (r.includes("heilpraktiker")) return "heilpraktiker_psychotherapie";
-  if (r.includes("coach")) return "coach";
-
-  return null;
-};
-
-const AUSBILDUNGS_BONUS = {
-  klinischer_psychologe: {
-    depressive_verstimmung: 2,
-    angst_panik: 2,
-    krankheit_psychosomatik: 2,
-  },
-  psychotherapeut: {
-    depressive_verstimmung: 2,
-    angst_panik: 2,
-  },
-  heilpraktiker_psychotherapie: {
-    angst_panik: 1,
-    stress: 1,
-  },
-  coach: {
-    beruf_ziele_orientierung: 2,
-    selbstwert_selbstliebe: 2,
-    partnerschaft_beziehung: 1,
-  },
-};
 
 const matchedTeam = useMemo(() => {
   let baseTeam = [...teamMembers];
@@ -602,8 +530,7 @@ const matchedTeam = useMemo(() => {
   // -------------------------------------
 // -------------------------------------
 const step8Members = useMemo(() => {
-  // ⛔️ Solange Verfügbarkeiten noch laden → KEINE LISTE
-  if (loadingAvailability) {
+  if (loadingMatchingScores) {
     return [];
   }
 
@@ -637,29 +564,18 @@ const step8Members = useMemo(() => {
     );
   }
 
-  // ✅ NUR THERAPEUT:INNEN MIT VERFÜGBARKEIT
-const filtered = base.filter((m) => {
-  const ok = m.id && availableTherapists.includes(m.id);
-
-  console.log("🧪 STEP 8 CHECK:", {
-    name: m.name,
-    id: m.id,
-    inAvailable: availableTherapists.includes(m.id),
+  const adminCoachIds = Array.isArray(form.admin_therapeuten)
+    ? form.admin_therapeuten.map((value) => String(value).trim())
+    : [];
+  const filtered = base.filter((member) => {
+    if (member.available_for_intake === true) return true;
+    return isAdminResume && adminCoachIds.some((value) =>
+      value === String(member.id).trim() || value === String(member.name).trim());
   });
 
-  return ok;
-});
-
-console.log(
-  "🧪 STEP 8 FINAL MEMBERS:",
-  filtered.map((m) => m.name)
-);
-
-return filtered.sort((a, b) => (b._score ?? 0) - (a._score ?? 0));
+  return filtered.sort((a, b) => (b._score ?? 0) - (a._score ?? 0));
 }, [
   matchedTeam,
-  availableTherapists,
-  loadingAvailability,
   form.admin_therapeuten,
   form.excluded_therapeuten,
   isAdminResume,
@@ -1121,16 +1037,16 @@ const slotsByMonth = useMemo(() => {
   return Array.from(map.entries());
 }, [groupedSlots]);
 
-async function approveHealthRecipient(selectedMember, {
-  consentToken = healthDataConsentToken,
+async function approveHealthRecipient(selectedMember, consentToken, {
   requestId = draftRequestId || anfrageId || null,
-  token = bookingToken || null,
+  token = bookingToken || tokenFromUrl || null,
   version = form.care_version,
+  confirm = true,
 } = {}) {
   if (!selectedMember?.id || !selectedMember?.name) {
     throw new Error("RECIPIENT_IDENTITY_UNAVAILABLE");
   }
-  if (!window.confirm(healthDataRecipientNotice(selectedMember.name))) return false;
+  if (confirm && !window.confirm(healthDataRecipientNotice(selectedMember.name))) return false;
   const response = await fetch("/api/intake-consent", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -1147,12 +1063,10 @@ async function approveHealthRecipient(selectedMember, {
 async function createOrUpdateDraft(selectedMember) {
   if (requestFinalizedRef.current) return false;
   if (recoveryNeeded || loadingExisting) return false;
-  if (!healthDataConsentToken) return false;
 
   setSavingDraft(true);
 
   try {
-    if (!(await approveHealthRecipient(selectedMember))) return false;
     const requestId = draftRequestId || anfrageId || null;
     if (requestId) {
       const currentResponse = await fetch(
@@ -1191,7 +1105,6 @@ body: JSON.stringify({
 
   structured_time_preference: form.structured_time_preference || [],
 
-  intakeConsentToken: healthDataConsentToken,
   draft_recovery_consent: form.draft_recovery_consent === true,
   draft_current_step: step,
 
@@ -1229,8 +1142,21 @@ setAssignedTherapistId(
   // -------------------------------------
 const send = async () => {
   if (submitting) return;
-  if (!healthDataConsentToken || !healthDataConsentGranted) {
-    setHealthDataConsentError("Bitte stimme der Verarbeitung deiner Angaben ausdrücklich zu.");
+  if (!form.check_agb || !form.check_datenschutz) {
+    alert("Bitte bestätige die AGB und die Kenntnisnahme der Datenschutzerklärung.");
+    return;
+  }
+  if (form.themen.length > 0 && !topicConsentToken) {
+    alert("Für die Themenorientierung ist eine eigene Einwilligung erforderlich.");
+    return;
+  }
+  const hasSituationData = Boolean(
+    form.anliegen?.trim() || form.leidensdruck || form.verlauf?.trim() ||
+    form.diagnose || form.ziel?.trim() || form.check_gesundheit ||
+    form.preferred_times?.trim()
+  );
+  if (hasSituationData && !situationConsentToken) {
+    alert("Für persönliche Angaben ist eine eigene Einwilligung erforderlich.");
     return;
   }
   setSubmitting(true);
@@ -1242,6 +1168,28 @@ const send = async () => {
   }
 
   try {
+    const recipient = selectedTherapist || teamMembers.find((member) =>
+      String(member.id) === String(assignedTherapistId)
+    );
+    const recipientConsents = [
+      form.themen.length > 0 ? topicConsentToken : null,
+      hasSituationData ? situationConsentToken : null,
+    ].filter(Boolean);
+    if (recipientConsents.length > 0) {
+      if (!window.confirm(healthDataRecipientNotice(recipient?.name))) {
+        setSubmitting(false);
+        return;
+      }
+      for (const consentToken of recipientConsents) {
+        const authorized = await approveHealthRecipient(recipient, consentToken, {
+          requestId: draftRequestId || anfrageId || null,
+          token: bookingToken || tokenFromUrl || null,
+          version: form.care_version,
+          confirm: false,
+        });
+        if (!authorized) throw new Error("RECIPIENT_CONSENT_UNAVAILABLE");
+      }
+    }
     // 1) Bei booking: echten Termin zuerst buchen
     if (calendarMode === "booking") {
 if (!bookingToken || !form.terminISO) {
@@ -1291,7 +1239,12 @@ if (bookingData?.error === "slot_taken") {
       headers: { "Content-Type": "application/json" },
 body: JSON.stringify({
   ...form,
-  intakeConsentToken: healthDataConsentToken,
+  topicConsentToken: form.themen.length > 0 ? topicConsentToken : null,
+  situationConsentToken: hasSituationData ? situationConsentToken : null,
+  agbAccepted: form.check_agb === true,
+  agbVersion: AGB_VERSION,
+  privacyNoticeAcknowledged: form.check_datenschutz === true,
+  privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
   formStartedAt,
   anfrageId: draftRequestId || anfrageId || null,
   booking_token: bookingToken || null,
@@ -1316,22 +1269,6 @@ if (!res.ok) {
 
 requestFinalizedRef.current = true;
 
-if (form.newsletter_consent) {
-  fetch("/api/klaviyo/subscribe", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      email: form.email,
-      firstName: form.vorname,
-      lastName: form.nachname,
-      consent: form.newsletter_consent,
-      source: "poise_app_form",
-    }),
-  }).catch((err) => console.error("Klaviyo signup failed:", err));
-}
-
 alert("Danke – deine Anfrage wurde erfolgreich gesendet 🤍");
 } catch (err) {
   console.error("Client Fehler:", err);
@@ -1340,12 +1277,14 @@ alert("Danke – deine Anfrage wurde erfolgreich gesendet 🤍");
 }
 };
 
-async function grantHealthDataConsent() {
+async function grantScopedConsent(scope) {
   if (healthDataConsentBusy) return;
   setHealthDataConsentBusy(true);
   setHealthDataConsentError("");
 
   try {
+    const isTopic = scope === TOPIC_CONSENT_SCOPE;
+    const version = isTopic ? TOPIC_CONSENT_VERSION : SITUATION_CONSENT_VERSION;
     const requestId = draftRequestId || anfrageId || null;
     const bookingTokenForRequest = bookingToken || tokenFromUrl || null;
     const grantResponse = await fetch("/api/intake-consent", {
@@ -1353,6 +1292,9 @@ async function grantHealthDataConsent() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "grant",
+        scope,
+        version,
+        accepted: true,
         requestId,
         booking_token: bookingTokenForRequest,
       }),
@@ -1367,7 +1309,9 @@ async function grantHealthDataConsent() {
         `/api/public-request?id=${encodeURIComponent(requestId)}&token=${encodeURIComponent(bookingTokenForRequest || "")}`,
         {
           cache: "no-store",
-          headers: { "x-health-data-consent": grantData.consentToken },
+          headers: isTopic
+            ? { "x-topic-consent": grantData.consentToken }
+            : { "x-situation-consent": grantData.consentToken },
         }
       );
       const requestData = await requestResponse.json();
@@ -1386,38 +1330,30 @@ async function grantHealthDataConsent() {
       }
 
       const data = requestData.request;
-      if (data.assigned_therapist_id) {
-        const recipient = teamMembers.find((member) =>
-          String(member.id) === String(data.assigned_therapist_id));
-        if (!(await approveHealthRecipient(recipient, {
-          consentToken: grantData.consentToken, requestId,
-          token: bookingTokenForRequest, version: data.care_version,
-        }))) {
-          const revoked = await fetch("/api/intake-consent", {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "revoke", requestId,
-              booking_token: bookingTokenForRequest, consentToken: grantData.consentToken }),
-          });
-          if (!revoked.ok) throw new Error("CONSENT_REVOKE_UNCONFIRMED");
-          throw new Error("RECIPIENT_CONSENT_DECLINED");
-        }
-      }
       setForm((prev) => ({
         ...prev,
         care_version: data.care_version,
-        themen: Array.isArray(data.themen) ? data.themen : [],
-        anliegen: data.anliegen || "",
-        leidensdruck: data.leidensdruck || "",
-        verlauf: data.verlauf || "",
-        diagnose: data.diagnose || "",
-        ziel: data.ziel || "",
-        check_gesundheit: Boolean(data.check_suizid),
-        preferred_times: data.terminwunsch_text || "",
+        ...(isTopic ? {
+          themen: Array.isArray(data.themen) ? data.themen : [],
+        } : {
+          anliegen: data.anliegen || "",
+          leidensdruck: data.leidensdruck || "",
+          verlauf: data.verlauf || "",
+          diagnose: data.diagnose || "",
+          ziel: data.ziel || "",
+          check_gesundheit: Boolean(data.check_suizid),
+          preferred_times: data.terminwunsch_text || "",
+        }),
       }));
     }
 
-    setHealthDataConsentToken(grantData.consentToken);
-    setHealthDataConsentGranted(true);
+    if (isTopic) {
+      setTopicConsentToken(grantData.consentToken);
+      setTopicConsentGranted(true);
+    } else {
+      setSituationConsentToken(grantData.consentToken);
+      setSituationConsentGranted(true);
+    }
   } catch {
     setHealthDataConsentError(
       "Die Einwilligung konnte nicht sicher gespeichert werden. Bitte versuche es erneut."
@@ -1427,8 +1363,10 @@ async function grantHealthDataConsent() {
   }
 }
 
-async function revokeHealthDataConsent() {
-  if (healthDataConsentBusy || !healthDataConsentToken) return;
+async function revokeScopedConsent(scope) {
+  const consentToken = scope === TOPIC_CONSENT_SCOPE
+    ? topicConsentToken : situationConsentToken;
+  if (healthDataConsentBusy || !consentToken) return;
   setHealthDataConsentBusy(true);
   setHealthDataConsentError("");
 
@@ -1441,24 +1379,26 @@ async function revokeHealthDataConsent() {
         action: "revoke",
         requestId,
         booking_token: bookingToken || tokenFromUrl || null,
-        consentToken: healthDataConsentToken,
+        consentToken,
+        scope,
       }),
     });
     if (!response.ok) throw new Error("CONSENT_REVOKE_FAILED");
 
-    setHealthDataConsentToken("");
-    setHealthDataConsentGranted(false);
-    setForm((prev) => ({
-      ...prev,
-      themen: [],
-      anliegen: "",
-      leidensdruck: "",
-      verlauf: "",
-      diagnose: "",
-      ziel: "",
-      check_gesundheit: false,
-      preferred_times: "",
-    }));
+    if (scope === TOPIC_CONSENT_SCOPE) {
+      setTopicConsentToken("");
+      setTopicConsentGranted(false);
+      setDirectSelectionMode(true);
+      setForm((prev) => ({ ...prev, themen: [] }));
+    } else {
+      setSituationConsentToken("");
+      setSituationConsentGranted(false);
+      setForm((prev) => ({
+        ...prev, anliegen: "", leidensdruck: "", verlauf: "",
+        diagnose: "", ziel: "", check_gesundheit: false, preferred_times: "",
+      }));
+    }
+    setConsentGateComplete(false);
   } catch {
     setHealthDataConsentError(
       "Der Widerruf konnte nicht bestätigt werden. Bitte versuche es erneut oder kontaktiere Poise."
@@ -1558,37 +1498,68 @@ async function revokeHealthDataConsent() {
   autoComplete="off"
   tabIndex={-1}
 />
-      {!healthDataConsentGranted ? (
-        <section aria-labelledby="health-data-consent-heading">
-          <h1 id="health-data-consent-heading">Einwilligung zur Verarbeitung deiner Angaben</h1>
-          <p>{HEALTH_DATA_CONSENT_TEXT}</p>
+      {!consentGateComplete ? (
+        <section aria-labelledby="intake-consent-heading">
+          <h1 id="intake-consent-heading">Deine Auswahl und Angaben</h1>
           <p>
-            <a
-              href="https://mypoise.de/privacy-policy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            Die Themenauswahl und persönliche Angaben sind freiwillig. Du kannst
+            auch ohne Themen direkt eine Fachperson auswählen.
+          </p>
+          <p>
+            <a href="https://mypoise.de/privacy-policy/" target="_blank" rel="noopener noreferrer">
               Datenschutzerklärung
             </a>
           </p>
           <label className="checkbox">
             <input
               type="checkbox"
-              checked={healthDataConsentGranted}
+              checked={topicConsentGranted}
               disabled={healthDataConsentBusy}
-              onChange={grantHealthDataConsent}
+              onChange={(event) => event.target.checked
+                ? grantScopedConsent(TOPIC_CONSENT_SCOPE)
+                : revokeScopedConsent(TOPIC_CONSENT_SCOPE)}
             />
-            Ich willige ausdrücklich ein.
+            {TOPIC_CONSENT_TEXT}
+          </label>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={situationConsentGranted}
+              disabled={healthDataConsentBusy}
+              onChange={(event) => event.target.checked
+                ? grantScopedConsent(SITUATION_CONSENT_SCOPE)
+                : revokeScopedConsent(SITUATION_CONSENT_SCOPE)}
+            />
+            {SITUATION_CONSENT_TEXT}
           </label>
           {healthDataConsentBusy && <p role="status">Einwilligung wird sicher gespeichert …</p>}
           {healthDataConsentError && <p role="alert">{healthDataConsentError}</p>}
           <div className="footer-buttons">
+            <button type="button" onClick={() => setWelcomeCompleted(false)}>
+              Zurück
+            </button>
+            <button
+              type="button"
+              disabled={!topicConsentGranted || healthDataConsentBusy}
+              onClick={() => {
+                setDirectSelectionMode(false);
+                setStep(0);
+                setConsentGateComplete(true);
+              }}
+            >
+              Themen auswählen
+            </button>
             <button
               type="button"
               disabled={healthDataConsentBusy}
-              onClick={() => setWelcomeCompleted(false)}
+              onClick={() => {
+                setDirectSelectionMode(true);
+                setForm((prev) => ({ ...prev, themen: [] }));
+                setStep(situationConsentGranted ? 1 : 5);
+                setConsentGateComplete(true);
+              }}
             >
-              Zurück
+              Ohne Themen direkt auswählen
             </button>
           </div>
         </section>
@@ -1597,18 +1568,19 @@ async function revokeHealthDataConsent() {
       <div style={{ marginBottom: 16 }}>
         <button
           type="button"
-          onClick={revokeHealthDataConsent}
+          onClick={() => setConsentGateComplete(false)}
           disabled={healthDataConsentBusy}
         >
-          Einwilligung widerrufen
+          Einwilligungen ändern
         </button>
         {healthDataConsentError && <p role="alert">{healthDataConsentError}</p>}
       </div>
-{step === 0 && (
+{step === 0 && topicConsentGranted && !directSelectionMode && (
   <div className="step-container">
     <h2>Was ist dein aktuelles Anliegen?</h2>
     <p style={{ opacity: 0.7 }}>
-      Du kannst mehrere Themen auswählen und dein Anliegen beschreiben.
+      Wähle freiwillig Themen für die thematische Orientierung oder fahre ohne
+      Themen fort.
     </p>
 
     <div style={{ display: "grid", gap: 12, marginTop: 16 }}>
@@ -1647,25 +1619,8 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
       })}
     </div>
 
-    {/* 🧠 FREITEXT-ANLIEGEN */}
-    <textarea
-      placeholder="Beschreibe dein Anliegen gerne in eigenen Worten…"
-      value={form.anliegen}
-      onChange={(e) =>
-        setForm({ ...form, anliegen: e.target.value })
-      }
-      style={{
-        marginTop: 16,
-        width: "100%",
-        minHeight: 120,
-      }}
-    />
-
     <div className="footer-buttons">
-      <button
-        disabled={form.themen.length === 0 && !form.anliegen}
-        onClick={next}
-      >
+      <button onClick={next}>
         Weiter
       </button>
     </div>
@@ -1673,17 +1628,17 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
 )}
 
 
-      {/* STEP 1 – Leidensdruck */}
+      {/* STEP 1 – freiwillige persönliche Angaben */}
       {step === 1 && (
         <div className="step-container">
-          <h2>Wie hoch ist dein Leidensdruck?</h2>
+          <h2>Wie erlebst du deine aktuelle Situation? (optional)</h2>
           <select
             value={form.leidensdruck}
             onChange={(e) =>
               setForm({ ...form, leidensdruck: e.target.value })
             }
           >
-            <option value="">Bitte auswählen…</option>
+            <option value="">Keine Angabe</option>
             <option>niedrig</option>
             <option>mittel</option>
             <option>hoch</option>
@@ -1691,7 +1646,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
           </select>
           <div className="footer-buttons">
             <button onClick={back}>Zurück</button>
-            <button disabled={!form.leidensdruck} onClick={next}>
+            <button onClick={next}>
               Weiter
             </button>
           </div>
@@ -1710,30 +1665,30 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
           />
           <div className="footer-buttons">
             <button onClick={back}>Zurück</button>
-            <button disabled={!form.verlauf} onClick={next}>
+            <button onClick={next}>
               Weiter
             </button>
           </div>
         </div>
       )}
 
-      {/* STEP 3 – Diagnose */}
+      {/* STEP 3 – optionale Diagnoseangabe */}
       {step === 3 && (
         <div className="step-container">
-          <h2>Gibt es eine Diagnose?</h2>
+          <h2>Möchtest du eine Diagnose angeben? (optional)</h2>
           <select
             value={form.diagnose}
             onChange={(e) =>
               setForm({ ...form, diagnose: e.target.value })
             }
           >
-            <option value="">Bitte auswählen…</option>
+            <option value="">Keine Angabe</option>
             <option>Ja</option>
             <option>Nein</option>
           </select>
           <div className="footer-buttons">
             <button onClick={back}>Zurück</button>
-            <button disabled={!form.diagnose} onClick={next}>
+            <button onClick={next}>
               Weiter
             </button>
           </div>
@@ -1743,7 +1698,14 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
       {/* STEP 4 – Ziel */}
 {step === 4 && (
   <div className="step-container">
-    <h2>Was ist dein Ziel?</h2>
+    <h2>Möchtest du noch etwas zu deiner Situation oder deinem Ziel mitteilen? (optional)</h2>
+
+    <textarea
+      value={form.anliegen}
+      onChange={(event) => setForm({ ...form, anliegen: event.target.value })}
+      placeholder="Deine Angaben sind freiwillig."
+      style={{ width: "100%", minHeight: 100 }}
+    />
 
     <textarea
       value={form.ziel}
@@ -1755,7 +1717,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
 
     <div className="footer-buttons">
       <button onClick={back}>Zurück</button>
-      <button disabled={!form.ziel} onClick={next}>
+      <button onClick={next}>
         Weiter
       </button>
     </div>
@@ -2107,7 +2069,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
               }
             />
 <span>
-  Ich akzeptiere die{" "}
+  Ich bestätige, dass ich die{" "}
   <a
     href="https://mypoise.de/privacy-policy/"
     target="_blank"
@@ -2119,10 +2081,22 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
       fontWeight: 600,
     }}
   >
-    Datenschutzerklärung
+    Datenschutzerklärung zur Kenntnis genommen habe
   </a>
   .
 </span>
+          </label>
+
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={form.check_agb}
+              onChange={() => setForm({ ...form, check_agb: !form.check_agb })}
+            />
+            Ich akzeptiere die{" "}
+            <a href="https://mypoise.de/agb/" target="_blank" rel="noopener noreferrer">
+              AGB
+            </a>.
           </label>
 
           <label className="checkbox">
@@ -2141,7 +2115,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
             Umgebung.
           </label>
 
-          <label className="checkbox">
+          {situationConsentGranted && <label className="checkbox">
             <input
               type="checkbox"
               checked={form.check_gesundheit}
@@ -2154,7 +2128,7 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
             />
             Ich habe keine akuten Suizidgedanken /
             akute Selbstgefährdung.
-          </label>
+          </label>}
                   <label className="checkbox">
                     <input
                       type="checkbox"
@@ -2168,20 +2142,6 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
                     />
                     {DRAFT_RECOVERY_CONSENT_TEXT}
                   </label>
-<label className="checkbox">
-  <input
-    type="checkbox"
-    checked={form.newsletter_consent || false}
-    onChange={() =>
-      setForm({
-        ...form,
-        newsletter_consent: !form.newsletter_consent,
-      })
-    }
-  />
-  Ich möchte gelegentlich Impulse, Angebote und Neuigkeiten von Poise per E-Mail erhalten.
-  Ich kann mich jederzeit wieder abmelden.
-</label>
           <div className="footer-buttons">
 <button
   onClick={() => {
@@ -2197,8 +2157,9 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
 </button>            <button
               disabled={
                 !form.check_datenschutz ||
+                !form.check_agb ||
                 !form.check_online_setting ||
-                !form.check_gesundheit
+                (situationConsentGranted && !form.check_gesundheit)
               }
               onClick={next}
             >
@@ -2210,14 +2171,12 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
 
 {step === 8 && (
   <div className="step-container">
-    {loadingAvailability ? (
-      <p>Verfügbarkeiten werden geprüft…</p>
-    ) : step8Members.length === 0 ? (
+    {step8Members.length === 0 ? (
       <>
-        <h2>Aktuell keine freien Termine</h2>
+        <h2>Aktuell keine Fachpersonen verfügbar</h2>
         <p>
-          Im Moment hat leider niemand aus unserem Team freie Termine im Kalender.
-          Bitte versuche es später erneut oder kontaktiere uns direkt.
+          Im Moment nimmt niemand aus unserem Team neue Klient:innen an.
+          Bitte kontaktiere uns direkt oder versuche es später erneut.
         </p>
         <div className="footer-buttons">
           <button onClick={back}>Zurück</button>
@@ -2232,8 +2191,8 @@ color: "#000", // ✅ FIX: Text IMMER schwarz
         </h2>
 
         <p style={{ marginBottom: 24 }}>
-          Es werden ausschließlich Therapeut:innen angezeigt,
-          die aktuell freie Termine haben.
+          Die Liste zeigt Fachpersonen, die aktuell neue Klient:innen annehmen.
+          Verfügbare Termine werden nach deiner Auswahl geprüft.
         </p>
 <TeamCarousel
   members={step8Members.map((m) => {
@@ -2606,12 +2565,15 @@ ${SELF_PAYMENT_NOTICE}`,
       <p><strong>Telefon:</strong> {form.telefon}</p>
 <p><strong>Adresse:</strong> {form.strasse_hausnr}, {form.plz_ort}</p>
       <p><strong>Geburtsdatum:</strong> {form.geburtsdatum}</p>
-      <hr style={{ margin: "12px 0" }} />
-      <p><strong>Anliegen:</strong> {form.anliegen}</p>
-      <p><strong>Leidensdruck:</strong> {form.leidensdruck}</p>
-      <p><strong>Verlauf:</strong> {form.verlauf}</p>
-      <p><strong>Diagnose (optional):</strong> {form.diagnose || "—"}</p>
-      <p><strong>Ziel:</strong> {form.ziel}</p>
+      {form.themen.length > 0 && <p><strong>Ausgewählte Themen:</strong> {form.themen.join(", ")}</p>}
+      {situationConsentGranted && <>
+        <hr style={{ margin: "12px 0" }} />
+        <p><strong>Anliegen:</strong> {form.anliegen || "—"}</p>
+        <p><strong>Belastung:</strong> {form.leidensdruck || "—"}</p>
+        <p><strong>Verlauf:</strong> {form.verlauf || "—"}</p>
+        <p><strong>Diagnose:</strong> {form.diagnose || "—"}</p>
+        <p><strong>Ziel:</strong> {form.ziel || "—"}</p>
+      </>}
       <p><strong>Beschäftigungsgrad:</strong> {form.beschaeftigungsgrad}</p>
       <hr style={{ margin: "12px 0" }} />
       <p><strong>Wunschtherapeut:in:</strong> {form.wunschtherapeut || "—"}</p>

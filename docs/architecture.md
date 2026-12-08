@@ -99,39 +99,38 @@ zusätzlich den Draft-Status ein, damit ein paralleler Final-Submit nicht durch
 einen verspäteten Draft-Save zurückgesetzt werden kann. Der Formularclient
 blockiert Draft-Saves außerdem nach erfolgreichem Final-Submit.
 
-## Ausdrückliche Einwilligung für Gesundheitsangaben
+## Getrennte Intake-Einwilligungen
 
-Der Einstieg besteht aus einer eigenständigen Willkommensseite mit vorhandenem
-Poise-Logo, der Einwilligungsseite und anschließend den bisherigen zwölf
-Formularschritten. „Fragebogen starten“ öffnet ausschließlich die Einwilligung;
-von dort führt „Zurück“ zur Begrüßung. Die Fortschrittsanzeige zählt alle
-14 Ansichten. Interne Schrittwerte, Resume-Links und gespeicherte Draft-Schritte
-bleiben unverändert (0–11). Der Willkommenszustand ist nur im Arbeitsspeicher:
-Nach Neuladen erscheint die Begrüßung erneut, auch beim Wiederaufnehmen nach
-der bestehenden Linkprüfung. Das vorhandene Resume-Ziel wird erst nach der
-Einwilligung angezeigt.
+Vor Themenauswahl und persönlichen Situationsangaben zeigt die App zwei
+unabhängige, nicht vorausgewählte Einwilligungen. Die Themen-Einwilligung
+erlaubt Speicherung und Scoreberechnung der ausgewählten Themen; ohne sie ist
+eine Direktauswahl der Fachperson ohne Themen möglich. Die separate
+Situations-Einwilligung ist erforderlich, bevor Freitext, Belastung, Verlauf,
+Diagnose oder Ziele erfasst werden. Diese persönlichen Angaben beeinflussen
+nicht die Reihenfolge der Fachpersonen.
 
-Vor dem Anfrageformular zeigt die App eine separate, nicht vorausgewählte
-Einwilligung für potenziell gesundheitsbezogene Angaben. Bis eine
-serverseitige Einwilligung erfolgreich protokolliert ist, bleiben Formular,
-Matching und Zusammenfassung gesperrt. Anliegen, Leidensdruck, Diagnose und
-andere sensible Angaben werden nicht in Draft-Requests aufgenommen.
+`POST /api/intake-consent` erwartet für jede Einwilligung `accepted`, den
+Scope und die passende Textversion. Der Server stellt jeweils einen zufälligen
+Token aus; in `anfrage_health_data_consents` werden Token-Hash, Scope,
+Textversion, Erteilungszeitpunkt und Anfragebezug gespeichert. Draft-Saves
+enthalten weiterhin ausschließlich Kontakt-, Coach- und Organisationsdaten.
+Der finale Submit verlangt zusätzlich getrennte AGB- und
+Datenschutzhinweis-Versionen; sie werden in `anfrage_document_acceptances`
+pro Anfrage und Dokumenttyp nachgewiesen.
 
-`POST /api/intake-consent` erzeugt einen zufälligen Beleg und speichert in
-`anfrage_health_data_consents` nur dessen Hash, Textversion, Erteilungszeitpunkt
-und Anfragebezug. Die geschützten Formular-/Lese-Routen prüfen den aktiven
-Beleg. Bei Wiederherstellung werden bestehende sensible Felder erst nach einer
-neuen ausdrücklichen Einwilligung geladen. Ein Widerruf setzt den
-Widerrufszeitpunkt, verhindert spätere belegpflichtige Verarbeitung und löscht
-keine bestehenden Anfrageinhalte. Die Anfragetabellen werden durch die
-Migration nicht verändert; Bestandsdaten erhalten keinen automatisch gesetzten
-Consent. Klaviyo wird ausschließlich mit Newsletter-Adresse, Consent und
-freigegebenen Attribution-Feldern angesprochen.
+Öffentliche Wiederaufnahme, Staff-Leseprojektion und `privacy_save_intake`
+prüfen Topics und persönliche Daten getrennt. Bestehende kombinierte
+Einwilligungen werden als `legacy_combined` geführt und nicht rückwirkend in
+die neuen Scopes übertragen. Widerruf ist scope-spezifisch und löscht keine
+bestehenden Inhalte.
 
-Die Migration
-`supabase/migrations/20261017000000_anfrage_health_data_consent.sql` ist
-additiv und muss vor Produktivaktivierung separat freigegeben und kontrolliert
-angewendet werden. Sie wurde durch die Anwendung nicht ausgeführt.
+Die additive Migration
+`supabase/migrations/20261207000000_scoped_intake_consents.sql` ergänzt
+`anfragen.themen` als `text[]`, wenn die Spalte fehlt, und erweitert die
+Consent-Tabellen sowie P0-RPCs. Sie setzt die P0-Access-RPCs voraus. Die
+Migration wurde ausschließlich gegen eine synthetische, netzwerklose,
+wegwerfbare PostgreSQL-15-Instanz ausgeführt; sie wurde nicht auf Produktion
+angewendet. P0-Phase-1 ist laut Referenz kein bestätigter Produktionsstand.
 
 ## Klaviyo
 

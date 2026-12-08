@@ -93,26 +93,10 @@ describe("klaviyo subscribe route", () => {
     expect(profile).not.toHaveProperty("properties");
   });
 
-  it("does not send health-related intake fields from the form or to Klaviyo", async () => {
+  it("keeps newsletter signup disabled in the Poise Connect intake form", () => {
     const clientCode = readFileSync("app/page-client.jsx", "utf8");
-    const newsletterCall = clientCode.match(
-      /fetch\("\/api\/klaviyo\/subscribe"[\s\S]*?body: JSON\.stringify\(\{([\s\S]*?)\}\),/
-    )?.[1];
-    expect(newsletterCall).toBeTruthy();
-    expect(newsletterCall).not.toMatch(/anliegen|leidensdruck|diagnose|verlauf|ziel|themen/);
-
-    await POST(
-      request({
-        email: "test@example.invalid",
-        consent: true,
-        anliegen: "synthetic sensitive content",
-        leidensdruck: "hoch",
-      })
-    );
-
-    const sentBody = JSON.stringify(sentKlaviyoBody());
-    expect(sentBody).not.toContain("synthetic sensitive content");
-    expect(sentBody).not.toContain("leidensdruck");
+    expect(clientCode).not.toContain("/api/klaviyo/subscribe");
+    expect(clientCode).not.toContain("newsletter_consent");
   });
 
   it("passes validated social attribution and utm fields to Klaviyo profile properties", async () => {

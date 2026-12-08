@@ -105,9 +105,15 @@ Das `00`-Präfix erzwingt, dass der Link-Guard vor den übrigen Guards läuft.
   `coach_quarter_snapshot`
 - `process_client_link_recovery_queue` → `issue_client_link_recovery`
 - P0: `privacy_read_request_health` / `privacy_messaging_context` /
-  `privacy_coach_can_read` → `privacy_consent_allows` (→
-  `request_health_authorizations`, `request_care_assignments`);
-  `privacy_read_request_health` → `privacy_health_payload`;
+- P0: `privacy_read_request_health` → `privacy_consent_allows`
+  (Situation) und `privacy_topic_consent_allows` (Topics), jeweils mit
+  aktueller Empfängerautorisierung über `request_health_authorizations`
+  und `request_care_assignments`; persönliche Projektion über
+  `privacy_health_payload`.
+  `privacy_messaging_context` / `privacy_coach_can_read` prüfen weiterhin
+  persönliche Daten-/Messaging-Freigaben über `privacy_consent_allows`.
+  `privacy_read_public_health` liefert je Consent-Token nur den passenden
+  Scope.
   `privacy_authorize_recipient` / `privacy_handover_request` →
   `privacy_check_transfer_conflicts`; `privacy_message_write_guard` /
   `privacy_conversation_guard` → `privacy_messaging_context`;
@@ -133,7 +139,7 @@ Das `00`-Präfix erzwingt, dass der Link-Guard vor den übrigen Guards läuft.
 | `enqueue_client_link_recovery` | `app/api/client-link-recovery/request/route.js` |
 | `claim/process/finish/retry_client_link_recovery_queue` | `app/api/cron/client-link-recovery/route.js` |
 | `consume_client_link_recovery` | `app/api/client-link-recovery/consume/route.js` |
-| `privacy_grant_intake_consent`, `privacy_revoke_intake_consent`, `privacy_authorize_recipient` | `app/api/intake-consent/route.js` |
+| `privacy_grant_scoped_intake_consent`, `privacy_revoke_intake_consent`, `privacy_authorize_recipient` | `app/api/intake-consent/route.js` |
 | `privacy_save_intake` | `app/api/form-submit/route.js`, `app/api/create-request-draft/route.js` |
 | `privacy_read_public_health` | `app/api/public-request/route.js` |
 | `privacy_read_request_health`, `privacy_messaging_context`, `privacy_handover_request` | `app/lib/intakeAccess.js` (genutzt u. a. von `app/api/coach-handover/route.js`, `app/api/dashboard/requests/route.js`, `app/api/forward-request/route.js`) |

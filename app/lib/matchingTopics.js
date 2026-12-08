@@ -1,39 +1,39 @@
 export const MATCHING_TOPICS = [
   {
     key: "partnerschaft_beziehung",
-    label: "Partnerschaft & Beziehung",
+    label: "Beziehung & Kommunikation",
     description:
-      "Trennung, Kinderwunsch, toxische Beziehungen, Konflikte, Freundschaften",
+      "Konflikte, Trennung, Nähe, Kommunikation und Freundschaften",
   },
   {
     key: "beruf_ziele_orientierung",
-    label: "Beruf, Ziele & Orientierung",
+    label: "Beruf & persönliche Orientierung",
     description:
-      "Jobwechsel, Beförderung, Umzug, Orientierungslosigkeit",
+      "Berufliche Entscheidungen, Ziele und Veränderungen",
   },
   {
     key: "emotionales_essen",
-    label: "Emotionales Essen",
+    label: "Essen & Selbstfürsorge",
     description:
-      "Fressanfälle, kontrolliertes Essen, Emotionsregulation",
+      "Essgewohnheiten, Gefühle und ein achtsamer Umgang mit sich selbst",
   },
   {
     key: "depressive_verstimmung",
-    label: "Depressive Verstimmung",
+    label: "Stimmung & Alltag",
     description:
-      "Erschöpfung, Antriebslosigkeit, Schlafstörungen, innere Leere",
+      "Stimmung, Antrieb, Erholung und alltägliche Veränderungen",
   },
   {
     key: "stress",
-    label: "Stress",
+    label: "Belastung & Ausgleich",
     description:
-      "Schlafprobleme, körperliche Beschwerden, Gedankenkreisen",
+      "Belastende Situationen, Gedankenkreisen und persönliche Balance",
   },
   {
     key: "burnout",
-    label: "Burnout",
+    label: "Arbeitsbelastung & Erholung",
     description:
-      "Überforderung, Leistungsabfall, Erschöpfung",
+      "Hohe Anforderungen, Grenzen setzen und Erholung im Alltag",
   },
   {
     key: "selbstwert_selbstliebe",
@@ -43,15 +43,15 @@ export const MATCHING_TOPICS = [
   },
   {
     key: "angst_panik",
-    label: "Angst & Panikattacken",
+    label: "Umgang mit Ängsten",
     description:
-      "Herzrasen, Atemnot, Prüfungsangst, Panik",
+      "Unsicherheit und belastende Situationen im Alltag",
   },
   {
     key: "krankheit_psychosomatik",
-    label: "Krankheit & Psychosomatik",
+    label: "Wohlbefinden & Lebensveränderungen",
     description:
-      "Umgang mit Diagnosen, Körper & Psyche stärken",
+      "Umgang mit persönlichen Veränderungen und dem eigenen Wohlbefinden",
   },
   {
     key: "angehoerige",
@@ -61,9 +61,9 @@ export const MATCHING_TOPICS = [
   },
   {
     key: "sexualitaet",
-    label: "Sexualität",
+    label: "Nähe & Sexualität",
     description:
-      "Lustlosigkeit, Libido, Schmerzen, Orientierung",
+      "Nähe, Kommunikation und persönliche Fragen zu Sexualität",
   },
   {
     key: "trauer",
@@ -73,9 +73,9 @@ export const MATCHING_TOPICS = [
   },
   {
     key: "mutterschaft",
-    label: "Mutterschaft",
+    label: "Kinderwunsch & Elternschaft",
     description:
-      "Kinderwunsch, Elternschaft, Mutterschaft, Geburtstrauma",
+      "Kinderwunsch, Elternschaft und Veränderungen im Familienleben",
   },
 ];
 

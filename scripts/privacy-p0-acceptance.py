@@ -33,6 +33,8 @@ FILES = [
     "supabase/migrations/20261028010000_privacy_delete_request.sql",
     "tests/postgres/privacy-p0-acceptance.sql",
     "tests/postgres/privacy-p0-delete-acceptance.sql",
+    "supabase/migrations/20261207000000_scoped_intake_consents.sql",
+    "tests/postgres/privacy-scoped-consents-acceptance.sql",
 ]
 
 
@@ -326,13 +328,18 @@ def main(argv=None):
     db = IsolatedPostgres()
     try:
         db.start()
+        concurrency_ran = False
         for name in FILES:
+            if name == "supabase/migrations/20261207000000_scoped_intake_consents.sql":
+                concurrency_tests(db)
+                concurrency_ran = True
             print("Executing ONLY inside owned tmpfs database: " + name, flush=True)
             text = (ROOT / name).read_text()
             if name.endswith("20261028000000_privacy_phase1_access.sql"):
                 migration_rollback_test(db, text)
             db.sql(text)
-        concurrency_tests(db)
+        if not concurrency_ran:
+            concurrency_tests(db)
         print("ISOLATED ACCEPTANCE PASSED; not a production schema/rollout approval.", flush=True)
     except subprocess.CalledProcessError as error:
         print("ISOLATED ACCEPTANCE FAILED:", (error.stderr or "").strip(), flush=True)

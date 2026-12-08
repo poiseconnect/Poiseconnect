@@ -25,6 +25,9 @@ describe("health-data consent migration", () => {
     );
 
     expect(scopedSql).toContain("default 'legacy_combined'");
+    expect(scopedSql).toContain("add column themen text[] not null default array[]::text[]");
+    expect(scopedSql).toContain("themes_udt_name <> '_text'");
+    expect(scopedSql).not.toContain("themen jsonb");
     expect(scopedSql).toContain("consent_scope = 'topics'");
     expect(scopedSql).toContain("2026-12-07-topics-v1");
     expect(scopedSql).toContain("consent_scope = 'situation'");

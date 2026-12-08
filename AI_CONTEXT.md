@@ -121,12 +121,21 @@ Fortsetzungs-Erinnerung speichern. Der Versand ist derzeit nicht aktiviert.
 Bestehende Drafts erhalten keinen impliziten Consent und bleiben effektiv
 nicht recovery-berechtigt.
 
-Die separate ausdrückliche Einwilligung für sensible Intake-Daten wird in
-`anfrage_health_data_consents` mit Anfragebezug, gehashtem Consent-Token,
-Textversion, Erteilungszeitpunkt und optionalem Widerrufszeitpunkt protokolliert.
-Sie ist unabhängig von Draft-Recovery-, Newsletter- und allgemeinem
-Datenschutz-Consent. Bestandsanfragen werden nicht automatisch als eingewilligt
-markiert.
+Themenorientierung und persönliche Situationsangaben benötigen getrennte,
+versionierte Einwilligungen in `anfrage_health_data_consents` (`consent_scope`
+`topics` bzw. `situation`). Tokens werden gehasht gespeichert; Version,
+Erteilungszeit und Anfragebezug werden protokolliert. AGB- und
+Datenschutzhinweis-Versionen werden separat in `anfrage_document_acceptances`
+nachgewiesen. Diese Nachweise sind unabhängig von Draft-Recovery und
+Newsletter-Consent. Alte kombinierte Consent-Zeilen bleiben
+`legacy_combined` und werden nicht in neue Scopes umgedeutet.
+
+Die additive Migration `20261207000000_scoped_intake_consents.sql` ergänzt
+`anfragen.themen` als `text[]`, falls die Spalte fehlt. Der Stand ist nur im
+P0-Feature-Branch und wurde ausschließlich in einem wegwerfbaren lokalen
+PostgreSQL-Test validiert; kein Produktionsrollout ist bestätigt. Die
+Direktauswahl ohne Themen bleibt möglich; persönliche Situationsfelder werden
+nur nach der getrennten Situations-Einwilligung übertragen.
 
 Lokale P0-Erweiterung auf `fix/privacy-p0-phase1` (nicht ausgerollt):
 Der vorbereitete Entwurf `20261028000000_privacy_phase1_access.sql` verbindet

@@ -5,11 +5,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { useSearchParams } from "next/navigation";
 import PageClient from "../../app/page-client.jsx";
 import {
-  HEALTH_DATA_CONSENT_TEXT,
-  HEALTH_DATA_CONSENT_VERSION,
+  AGB_VERSION,
+  PRIVACY_NOTICE_VERSION,
   SITUATION_CONSENT_SCOPE,
+  SITUATION_CONSENT_TEXT,
   SITUATION_CONSENT_VERSION,
   TOPIC_CONSENT_SCOPE,
+  TOPIC_CONSENT_TEXT,
   TOPIC_CONSENT_VERSION,
 } from "../../app/lib/healthDataConsentShared.js";
 
@@ -48,7 +50,8 @@ describe("intake welcome screen", () => {
     expect(markup).toContain("Im nächsten Schritt erklären wir dir, wie wir deine Angaben vertraulich");
     expect(markup).toContain("Schritt 1 von 14");
     expect(markup).not.toMatch(/<input|<textarea|<select/);
-    expect(markup).not.toContain(HEALTH_DATA_CONSENT_TEXT);
+    expect(markup).not.toContain(TOPIC_CONSENT_TEXT);
+    expect(markup).not.toContain(SITUATION_CONSENT_TEXT);
     expect(markup).not.toContain("Anfrage senden");
   });
 
@@ -67,7 +70,7 @@ describe("intake welcome screen", () => {
   it("advances only the welcome state and offers a return from consent", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
     const welcomeIndex = source.indexOf("{!welcomeCompleted ? (");
-    const consentIndex = source.indexOf("{!healthDataConsentGranted ? (");
+    const consentIndex = source.indexOf("{!consentGateComplete ? (");
     const welcome = source.slice(welcomeIndex, consentIndex);
 
     expect(welcomeIndex).toBeGreaterThan(-1);
@@ -81,7 +84,7 @@ describe("intake welcome screen", () => {
   it("offsets visible progress without renumbering persisted or resumed questionnaire steps", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
 
-    expect(source).toContain("!welcomeCompleted ? 0 : !healthDataConsentGranted ? 1 : step + 2");
+    expect(source).toContain("!welcomeCompleted ? 0 : !consentGateComplete ? 1 : step + 2");
     expect(source).toContain("<StepIndicator step={displayStep} total={totalSteps} />");
     expect(source).toContain("aria-valuenow={displayStep + 1}");
     expect(source).toContain("draft_current_step: step");
@@ -93,41 +96,51 @@ describe("intake welcome screen", () => {
 });
 
 describe("health-data consent form gate", () => {
-  it("keeps topic and personal-situation consent scopes separately versioned", () => {
+  it("keeps topic, personal-situation, AGB and privacy versions distinct", () => {
     expect(TOPIC_CONSENT_SCOPE).toBe("topics");
     expect(SITUATION_CONSENT_SCOPE).toBe("situation");
     expect(TOPIC_CONSENT_VERSION).not.toBe(SITUATION_CONSENT_VERSION);
-    expect(TOPIC_CONSENT_VERSION).not.toBe(HEALTH_DATA_CONSENT_VERSION);
-    expect(SITUATION_CONSENT_VERSION).not.toBe(HEALTH_DATA_CONSENT_VERSION);
+    expect(AGB_VERSION).toBeTruthy();
+    expect(PRIVACY_NOTICE_VERSION).toBeTruthy();
+    expect(TOPIC_CONSENT_TEXT).toContain("Themen");
+    expect(SITUATION_CONSENT_TEXT).toContain("freiwilligen Angaben");
   });
 
-  it("uses a separate, versioned consent and a privacy-policy link", () => {
+  it("renders separate consent controls and a privacy-policy link", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
 
-    expect(HEALTH_DATA_CONSENT_VERSION).toBe("2026-10-16-v1");
-    expect(HEALTH_DATA_CONSENT_TEXT).toContain("Ich willige ausdrücklich ein");
-    expect(source).toContain("healthDataConsentGranted");
-    expect(source).toContain("checked={healthDataConsentGranted}");
+    expect(source).toContain("checked={topicConsentGranted}");
+    expect(source).toContain("checked={situationConsentGranted}");
+    expect(source).toContain("TOPIC_CONSENT_TEXT");
+    expect(source).toContain("SITUATION_CONSENT_TEXT");
     expect(source).toContain("https://mypoise.de/privacy-policy/");
     expect(source).toContain('fetch("/api/intake-consent"');
+    expect(source).toContain("Ohne Themen direkt auswählen");
   });
 
-  it("gates the entire step flow before health-related fields can be entered", () => {
+  it("gates topic and personal fields before their respective consent scopes", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
-    const gateIndex = source.indexOf("{!healthDataConsentGranted ? (");
-    const firstSensitiveFieldIndex = source.indexOf('placeholder="Beschreibe dein Anliegen');
+    const gateIndex = source.indexOf("{!consentGateComplete ? (");
+    const topicGateIndex = source.indexOf("{step === 0 && topicConsentGranted");
+    const personalFieldsIndex = source.indexOf("{/* STEP 1 – freiwillige persönliche Angaben */}");
     const closeGateIndex = source.lastIndexOf("</>");
 
     expect(gateIndex).toBeGreaterThan(-1);
-    expect(gateIndex).toBeLessThan(firstSensitiveFieldIndex);
-    expect(closeGateIndex).toBeGreaterThan(firstSensitiveFieldIndex);
+    expect(gateIndex).toBeLessThan(topicGateIndex);
+    expect(topicGateIndex).toBeLessThan(personalFieldsIndex);
+    expect(closeGateIndex).toBeGreaterThan(personalFieldsIndex);
     expect(source).not.toMatch(/localStorage|sessionStorage/);
   });
 
-  it("includes the server-issued consent ticket in draft and final submit requests", () => {
+  it("keeps draft data neutral and sends scoped tokens plus document versions on final submit", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
-    expect(source.match(/intakeConsentToken: healthDataConsentToken/g)).toHaveLength(2);
-    expect(source).toContain("onClick={revokeHealthDataConsent}");
+    expect(source).not.toContain("intakeConsentToken:");
+    expect(source).toContain("topicConsentToken,");
+    expect(source).toContain("situationConsentToken,");
+    expect(source).toContain("agbVersion: AGB_VERSION");
+    expect(source).toContain("privacyNoticeVersion: PRIVACY_NOTICE_VERSION");
+    expect(source).toContain("onClick={() => setConsentGateComplete(false)}");
     expect(source).toContain('action: "revoke"');
+    expect(source).not.toContain("/api/klaviyo/subscribe");
   });
 });

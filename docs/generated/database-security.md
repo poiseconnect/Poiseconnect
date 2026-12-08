@@ -48,6 +48,7 @@ Policy/kein Grant für Browserrollen (Zugriff nur über Server-APIs).
 | `coach_invoice_sevdesk_claims` | — | nur SELECT-Grant; INSERT nur innerhalb des SECURITY-DEFINER-Triggers `guard_coach_invoice_link` | keine |
 | `client_link_recovery`, `…_limits`, `…_queue` | — | SELECT/INSERT/UPDATE/DELETE + Sequence-Grant; je eine FOR-ALL-Policy | FOR ALL to service_role |
 | `anfrage_health_data_consents` | — | SELECT/INSERT/UPDATE + FOR-ALL-Policy; kein DELETE | FOR ALL to service_role |
+| `anfrage_document_acceptances` (`20261207…`, REPO only) | — | SELECT/INSERT; FOR-ALL-Policy | RLS enabled; not production-confirmed |
 | `coach_invoice_admin_decisions` | — (auch service_role nur SELECT) | nur SELECT; INSERT nur innerhalb SECURITY-DEFINER-RPC `reserve_coach_invoice_creation(5)` | SELECT to service_role |
 | `request_care_assignments`, `request_care_transfers`, `request_health_authorizations`, `request_care_operations` (P0) | — | GRANT ALL | keine (RLS an) |
 
@@ -133,22 +134,27 @@ vergeben. Trigger-Funktionen benötigen kein EXECUTE für Aufrufer.
 ### Effektive Zugriffslogik der zentralen P0-Funktionen (REPO)
 
 - `privacy_health_payload(anfragen)`: extrahiert ausschließlich die acht
-  Gesundheitsfelder als JSONB-Whitelist.
-- `privacy_consent_allows(anfragen, coach_id)`: aktiver, nicht
-  revozierter/supersedeter Consent der Textversion `2026-10-16-v1`; für
-  Coaches zusätzlich Empfängerfreigabe (`purpose='intake'`,
-  `notice_version='2026-10-28-recipient-v1'`) in der **aktuellen**
-  Betreuungsperiode (`care_episode_id`-Gleichheit, `ended_at is null`).
-  Admin-Lesezugriff (`coach_id = null`) hängt nur am aktiven Consent –
-  keine Widerrufsausnahme.
+  persönlichen Situationsfelder als JSONB-Whitelist; `themen` wird separat
+  projektiert.
+- `privacy_consent_allows(anfragen, coach_id)`: nur aktiver, nicht
+  revozierter/supersedeter Situations-Consent der Version
+  `2026-12-07-situation-v1`; Coaches benötigen zusätzlich die aktuelle
+  Empfängerfreigabe (`purpose='intake'`,
+  `notice_version='2026-10-28-recipient-v1'`).
+- `privacy_topic_consent_allows(anfragen, coach_id)`: unabhängig davon
+  aktiver Topic-Consent der Version `2026-12-07-topics-v1`; Coaches
+  benötigen ihre eigene aktuelle Empfängerfreigabe. Alte kombinierte
+  Consents haben Scope `legacy_combined` und erfüllen keinen neuen Scope.
 - `privacy_read_request_health(uuid[], actor)`: Staff-Lesepfad; Admin sieht
-  alle, Coach nur zugewiesene Anfragen; Gesundheitsdaten nur bei
-  `privacy_consent_allows`.
+  alle, Coach nur zugewiesene Anfragen; Themen und persönliche Felder
+  werden pro Scope getrennt gefiltert.
 - `privacy_read_public_health(request, booking_token, consent_hash)`:
-  Klientenpfad; verlangt Booking-Token **und** Consent-Token-Hash.
+  Klientenpfad; verlangt Booking-Token **und** Scope-passenden
+  Consent-Token-Hash und liefert nur das jeweilige Feldset.
 - `privacy_save_intake(…)`: strikte Spalten-Whitelist (Draft vs. final),
-  Consent- und Empfängerfreigabe-Pflicht; Empfängerwechsel ohne Freigabe →
-  `INTAKE_RECIPIENT_CHANGE_REQUIRES_APPROVAL`.
+  Topic- und Situations-Consent getrennt; Topics optional für direkte
+  Coachwahl. Finaler Submit erfordert zusätzlich AGB- und
+  Datenschutzhinweis-Versionen in `anfrage_document_acceptances`.
 - `privacy_handover_request(…)`: idempotent über `operation_id`;
   optimistisch über `care_version`; Coach darf nur eigene Anfragen ohne
   Zielcoach abgeben, nur Admin wählt Zielcoach; schließt offene
@@ -173,7 +179,8 @@ vergeben. Trigger-Funktionen benötigen kein EXECUTE für Aufrufer.
    `invoices`, `blocked_slots`, `appointment_proposals`,
    `request_message_events` oder Gesundheits-/Consent-/Care-Tabellen.
 4. Gesundheitsfelder nur über die `privacy_*`-Whitelists; keine neuen
-   Pfade an `privacy_consent_allows` vorbei.
+  Pfade an `privacy_consent_allows` oder `privacy_topic_consent_allows`
+  vorbei.
 5. Message-Bodies niemals loggen; Inhalts-Messaging bleibt bis zur
    gesonderten Freigabe pausiert.
 6. Die produktive Sessions-INSERT-Sperre darf durch keine Migration oder

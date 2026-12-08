@@ -37,7 +37,7 @@ class RunnerSafetyTests(unittest.TestCase):
 
     def test_manifest_contains_real_candidate_and_no_env_or_dump(self):
         manifest = runner.manifest()
-        self.assertEqual(len(manifest), 12)
+        self.assertEqual(len(manifest), 14)
         self.assertTrue(any("20261028000000_privacy_phase1_access.sql" in x["path"] for x in manifest))
         self.assertTrue(any("20261028010000_privacy_delete_request.sql" in x["path"] for x in manifest))
         paths = [item["path"] for item in manifest]
@@ -46,6 +46,11 @@ class RunnerSafetyTests(unittest.TestCase):
         access = "supabase/migrations/20261028000000_privacy_phase1_access.sql"
         self.assertLess(paths.index(lockdown), paths.index(checks))
         self.assertLess(paths.index(checks), paths.index(access))
+        scoped = "supabase/migrations/20261207000000_scoped_intake_consents.sql"
+        scoped_checks = "tests/postgres/privacy-scoped-consents-acceptance.sql"
+        self.assertLess(paths.index("tests/postgres/privacy-p0-delete-acceptance.sql"),
+                paths.index(scoped))
+        self.assertLess(paths.index(scoped), paths.index(scoped_checks))
         for item in manifest:
             self.assertRegex(item["sha256"], r"^[a-f0-9]{64}$")
             self.assertTrue(item["path"].endswith(".sql"))

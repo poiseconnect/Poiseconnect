@@ -118,12 +118,13 @@ Führende Tabelle für Klientenanfragen, Matching und Status.
   `meeting_link_override`
 - Gesundheitsfelder (nur über P0-Payload-Whitelist zugreifbar nach Rollout):
   `anliegen`, `leidensdruck`, `verlauf`, `diagnose`, `ziel`,
-  `check_suizid`, `terminwunsch_text`. Die Whitelist von
-  `privacy_health_payload` nennt zusätzlich `themen`; diese Spalte
-  **existiert produktiv nicht** (PROD, Preflight 31.10.2026). Das Formular
-  faltet Themen in den `anliegen`-Freitext; `privacy_health_payload`
-  toleriert die fehlende Spalte (JSONB-Key-Filter), kein Code macht einen
-  direkten Spalten-Select auf `themen`.
+  `check_suizid`, `terminwunsch_text`. Migration
+  `20261207000000_scoped_intake_consents.sql` ergänzt `themen text[]`
+  im Repository, falls die Spalte fehlt. Laut Produktions-Preflight vom
+  31.10.2026 existiert sie in PROD nicht; der Produktionsstand nach dieser
+  Baseline ist nicht erneut verifiziert. Die neue Migration ist nicht
+  ausgerollt. Themen bleiben getrennt von `anliegen` und werden nur mit
+  Topic-Consent gespeichert.
 - Migrationszusätze (REPO):
   - `20260910…`: `draft_recovery_consent boolean not null default false`,
     `draft_recovery_consent_at timestamptz`,
@@ -135,6 +136,8 @@ Führende Tabelle für Klientenanfragen, Matching und Status.
     default 0`, `care_episode_id uuid`,
     `admin_coach_selection_version bigint`,
     `meeting_link_care_version bigint not null default 0`
+  - `20261207000000…` (Feature-Branch, nicht produktiv bestätigt):
+    `themen text[]` falls nicht vorhanden.
 
 ### `team_members`
 
@@ -326,7 +329,7 @@ Anfrage), Indizes auf `(therapist_id, status, created_at desc)` und
   `expires_at` default now()+15min, `consumed_at`. Kurzlebige Challenges,
   Aufräumen nach 1 Tag.
 
-### `anfrage_health_data_consents` (`20261017…`)
+### `anfrage_health_data_consents` (`20261017…`, `20261207…`)
 
 - `id uuid` PK; `request_id uuid` (nullable – Consent kann vor der Anfrage
   existieren, **kein FK**); `token_hash text` NOT NULL UNIQUE CHECK
@@ -334,8 +337,24 @@ Anfrage), Indizes auf `(therapist_id, status, created_at desc)` und
   `granted_at` default now(); `revoked_at`
 - Zusätze `20261028000000…` (nicht produktiv): `coach_id uuid`,
   `superseded_at timestamptz`
-- Index `(request_id, granted_at desc)`. Gültige Textversion im Code und in
-  den P0-Funktionen: `2026-10-16-v1`.
+- `consent_scope text` gemäß `20261207000000…`, Default
+  `legacy_combined`; zulässige Werte `legacy_combined`, `topics`,
+  `situation`. Bestehende Consent-Zeilen werden nicht in Topics- oder
+  Situations-Consent umgedeutet.
+- Index `(request_id, granted_at desc)`. Gültige neue Textversionen:
+  `2026-12-07-topics-v1` und `2026-12-07-situation-v1`; die frühere
+  Version `2026-10-16-v1` bleibt historisch und autorisiert keinen neuen
+  Scope.
+
+### `anfrage_document_acceptances` (`20261207…`, Feature-Branch)
+
+- `id uuid` PK; `request_id uuid` NOT NULL FK → `anfragen(id)` ON DELETE
+  CASCADE; `document_type` CHECK (`agb`,`privacy_notice`), `text_version`
+  und `accepted_at`; UNIQUE je Anfrage/Dokument/Version.
+- RLS aktiviert, keine Browserrechte; serverseitiger Nachweis für
+  getrennte AGB- und Datenschutzhinweis-Versionen.
+- Nicht produktiv bestätigt; Migration setzt die P0-Access-RPC-Basis
+  voraus.
 
 ### `coach_invoice_admin_decisions` (`20261022…` – nur Arbeitsbaum, uncommitted)
 
