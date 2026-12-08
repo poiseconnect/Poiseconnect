@@ -150,7 +150,49 @@ const topicCssSource = readFileSync(`${__dirname}/../assets/poise-team.css`, "ut
 const pluginPhp = readFileSync(`${__dirname}/../poise-team.php`, "utf8");
 
 // Version muss sich ändern, damit WordPress/Browser die neue CSS-Datei laden (Cache-Busting via ?ver=).
-assert.ok(pluginPhp.includes("POISE_TEAM_VERSION', '1.2.1'"));
+assert.ok(pluginPhp.includes("POISE_TEAM_VERSION', '1.3.0'"));
+
+// v1.3.0: topicLabels der API sind die primäre Labelquelle.
+const approvedLabels = {
+  partnerschaft_beziehung: "Partnerschaft & Beziehung",
+  beruf_ziele_orientierung: "Beruf, Ziele & Orientierung",
+  emotionales_essen: "Essverhalten & Emotionen",
+  depressive_verstimmung: "Innere Leere & Selbstzweifel",
+  stress: "Stress & Überforderung",
+  burnout: "Erschöpfung & Dauerbelastung",
+  selbstwert_selbstliebe: "Selbstwert & Selbstliebe",
+  angst_panik: "Ängste & innere Unruhe",
+  krankheit_psychosomatik: "Körperliches & seelisches Wohlbefinden",
+  angehoerige: "Angehörige",
+  sexualitaet: "Sexualität",
+  trauer: "Trauer & Verlust",
+  mutterschaft: "Mutterschaft",
+};
+assert.deepEqual(fixture.topicLabels, approvedLabels);
+assert.deepEqual([...allowedTopics].sort(), Object.keys(approvedLabels).sort());
+
+// Lokale Fallback-Map enthält exakt die freigegebenen Bezeichnungen …
+Object.values(approvedLabels).forEach((label) => {
+  assert.ok(shortcodePhp.includes(`'${label}'`), `Fallback-Label fehlt: ${label}`);
+});
+// … und keine alten krankheitsbezogenen Bezeichnungen mehr.
+[
+  "Depressive Verstimmung",
+  "Angst & Panikattacken",
+  "Krankheit & Psychosomatik",
+  "Emotionales Essen",
+  "'Stress'",
+  "'Burnout'",
+  "'Trauer'",
+].forEach((old) => assert.ok(!shortcodePhp.includes(old), `Altes Label vorhanden: ${old}`));
+
+// Dynamische Labelquelle und validierte API-Verarbeitung.
+assert.ok(shortcodePhp.includes("effective_topic_labels"));
+const apiPhp = readFileSync(`${__dirname}/../includes/class-poise-team-api.php`, "utf8");
+assert.ok(apiPhp.includes("validate_topic_labels"));
+assert.ok(apiPhp.includes("poise_team_cache_v2"));
+assert.ok(apiPhp.includes("normalize_payload"));
+assert.ok(apiPhp.includes("sanitize_text_field"));
 
 // Fester quadratischer Avatar-Wrapper als primäre Begrenzung (Root-Cause-Fix).
 assert.ok(topicCssSource.includes(".poise-topic-coaches .poise-topic-coaches__avatar-item .poise-topic-coaches__avatar-wrap"));

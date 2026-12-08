@@ -4,19 +4,26 @@ defined( 'ABSPATH' ) || exit;
 
 class Poise_Team_Shortcode {
 	private $api;
+
+	/**
+	 * Lokale Fallback-Labels (freigegebene Fassung Dezember 2026).
+	 * Primäre Quelle ist das validierte topicLabels-Wörterbuch der
+	 * Poise-Connect-API; diese Map greift bei fehlenden oder
+	 * unvollständigen API-Daten je Themenschlüssel.
+	 */
 	private $topics = array(
 		'partnerschaft_beziehung'  => 'Partnerschaft & Beziehung',
 		'beruf_ziele_orientierung' => 'Beruf, Ziele & Orientierung',
-		'emotionales_essen'        => 'Emotionales Essen',
-		'depressive_verstimmung'   => 'Depressive Verstimmung',
-		'stress'                   => 'Stress',
-		'burnout'                  => 'Burnout',
+		'emotionales_essen'        => 'Essverhalten & Emotionen',
+		'depressive_verstimmung'   => 'Innere Leere & Selbstzweifel',
+		'stress'                   => 'Stress & Überforderung',
+		'burnout'                  => 'Erschöpfung & Dauerbelastung',
 		'selbstwert_selbstliebe'   => 'Selbstwert & Selbstliebe',
-		'angst_panik'              => 'Angst & Panikattacken',
-		'krankheit_psychosomatik'  => 'Krankheit & Psychosomatik',
+		'angst_panik'              => 'Ängste & innere Unruhe',
+		'krankheit_psychosomatik'  => 'Körperliches & seelisches Wohlbefinden',
 		'angehoerige'              => 'Angehörige',
 		'sexualitaet'              => 'Sexualität',
-		'trauer'                   => 'Trauer',
+		'trauer'                   => 'Trauer & Verlust',
 		'mutterschaft'             => 'Mutterschaft',
 	);
 
@@ -45,12 +52,17 @@ class Poise_Team_Shortcode {
 		);
 
 		$topic = sanitize_key( $atts['topic'] );
-		if ( ! isset( $this->topics[ $topic ] ) ) {
+		if ( '' === $topic ) {
 			return '';
 		}
 
 		$result = $this->api->get_members();
 		if ( $result['error'] ) {
+			return '';
+		}
+
+		$topic_labels = $this->effective_topic_labels( $result );
+		if ( ! isset( $topic_labels[ $topic ] ) ) {
 			return '';
 		}
 
@@ -60,11 +72,13 @@ class Poise_Team_Shortcode {
 			return '';
 		}
 
+		// Redaktionell gesetztes label-Attribut hat bewusst Vorrang;
+		// ohne Attribut gilt die zentrale Bezeichnung aus Poise Connect.
 		$label = sanitize_text_field( $atts['label'] );
-		$label = '' !== $label ? $label : $this->topics[ $topic ];
+		$label = '' !== $label ? $label : $topic_labels[ $topic ];
 		$shown_members = array_slice( $members, 0, 4 );
 		$remaining     = max( 0, $count - count( $shown_members ) );
-		$heading       = sprintf( __( 'Passende Coaches für %s', 'poise-team' ), $label );
+		$heading       = sprintf( __( 'Coaches zum Thema %s', 'poise-team' ), $label );
 		$description   = 1 === $count
 			? sprintf( __( 'Dieser Poise Coach begleitet aktuell neue Klient:innen bei %s.', 'poise-team' ), $label )
 			: sprintf( __( 'Diese Poise Coaches begleiten aktuell neue Klient:innen bei %s.', 'poise-team' ), $label );
@@ -76,7 +90,7 @@ class Poise_Team_Shortcode {
 		?>
 		<section class="poise-topic-coaches" aria-label="<?php echo esc_attr( $heading ); ?>">
 			<h2 class="poise-topic-coaches__heading"><?php echo esc_html( $heading ); ?></h2>
-			<div class="poise-topic-coaches__avatars" aria-label="<?php esc_attr_e( 'Passende Coaches', 'poise-team' ); ?>">
+			<div class="poise-topic-coaches__avatars" aria-label="<?php esc_attr_e( 'Coaches zu diesem Thema', 'poise-team' ); ?>">
 				<?php foreach ( $shown_members as $member ) : ?>
 					<?php $this->render_topic_avatar( $member ); ?>
 				<?php endforeach; ?>
@@ -90,7 +104,7 @@ class Poise_Team_Shortcode {
 			<p class="poise-topic-coaches__description"><?php echo esc_html( $description ); ?></p>
 			<?php if ( $cta_url ) : ?>
 				<a class="poise-topic-coaches__cta" href="<?php echo esc_url( $cta_url ); ?>">
-					<?php esc_html_e( 'Passende Coaches ansehen', 'poise-team' ); ?> <span aria-hidden="true">→</span>
+					<?php esc_html_e( 'Alle Coaches ansehen', 'poise-team' ); ?> <span aria-hidden="true">→</span>
 				</a>
 			<?php endif; ?>
 		</section>
@@ -180,7 +194,7 @@ class Poise_Team_Shortcode {
 			return '<section class="poise-team poise-team--error"><p>' . esc_html__( 'Unser Team wird gerade aktualisiert. Bitte versuche es in Kürze erneut.', 'poise-team' ) . '</p></section>';
 		}
 
-		$topic_options     = $this->available_topics( $members );
+		$topic_options     = $this->available_topics( $members, $this->effective_topic_labels( $result ) );
 		$education_options = $this->available_educations( $members );
 		$profile_urls      = $this->get_profile_urls( $members );
 		$instance_id       = wp_unique_id( 'poise-team-' );
@@ -285,17 +299,33 @@ class Poise_Team_Shortcode {
 		<?php
 	}
 
-	private function available_topics( $members ) {
+	/**
+	 * Wirksame Themenbezeichnungen: validierte API-Labels (topicLabels aus
+	 * Poise Connect) haben Vorrang, die lokale Map dient je Schlüssel als
+	 * Fallback. Neue, von der API gelieferte Schlüssel werden angehängt.
+	 */
+	private function effective_topic_labels( $result ) {
+		$labels     = $this->topics;
+		$api_labels = ( isset( $result['topic_labels'] ) && is_array( $result['topic_labels'] ) ) ? $result['topic_labels'] : array();
+
+		foreach ( $api_labels as $key => $label ) {
+			$labels[ $key ] = $label;
+		}
+
+		return $labels;
+	}
+
+	private function available_topics( $members, $topic_labels ) {
 		$available = array();
 		foreach ( $members as $member ) {
 			foreach ( $member['topics'] as $topic ) {
-				if ( isset( $this->topics[ $topic ] ) ) {
-					$available[ $topic ] = $this->topics[ $topic ];
+				if ( isset( $topic_labels[ $topic ] ) ) {
+					$available[ $topic ] = $topic_labels[ $topic ];
 				}
 			}
 		}
 
-		return array_intersect_key( $this->topics, $available );
+		return array_intersect_key( $topic_labels, $available );
 	}
 
 	private function available_educations( $members ) {

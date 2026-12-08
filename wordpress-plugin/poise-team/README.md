@@ -1,10 +1,14 @@
 # Poise Team
 
-Version 1.2.0 ergänzt ein kompaktes, wiederverwendbares Topic-Coach-Element auf
-Basis des bestehenden öffentlichen Themenrankings. Version 1.1.0 ergänzt ein
-unauffälliges öffentliches Themenranking anhand von
-`topicRelevance`. Die bestehende Filterlogik und alle übrigen Funktionen bleiben
-erhalten; interne Matching-Signale werden nicht verwendet.
+Version 1.3.0 bezieht die öffentlichen Themenbezeichnungen primär dynamisch
+aus dem `topicLabels`-Wörterbuch der Poise-Connect-API; eine lokale
+Fallback-Map mit den freigegebenen beratungsorientierten Bezeichnungen
+(Dezember 2026) greift je Themenschlüssel bei fehlenden oder ungültigen
+API-Daten. Version 1.2.0 ergänzte ein kompaktes, wiederverwendbares
+Topic-Coach-Element auf Basis des bestehenden öffentlichen Themenrankings.
+Version 1.1.0 ergänzte ein unauffälliges öffentliches Themenranking anhand
+von `topicRelevance`. Die bestehende Filterlogik und alle übrigen Funktionen
+bleiben erhalten; interne Matching-Signale werden nicht verwendet.
 
 `poise-team` rendert das dynamische öffentliche Poise-Teamverzeichnis in WordPress/Elementor.
 
@@ -30,27 +34,36 @@ Die API entscheidet bereits, welche Coaches sichtbar sind. Das Plugin pflegt kei
 
 Das Plugin baut kein eigenes Elementor-Widget und überschreibt keine globalen Elementor-Styles.
 
-## Passende Coaches pro Thema
+## Coaches pro Thema
 
-Der neue Shortcode ist strikt Single-Topic und verwendet ausschließlich die
+Der Shortcode ist strikt Single-Topic und verwendet ausschließlich die
 öffentlichen Topic-Keys der API:
 
 ```text
-[poise_topic_coaches topic="angst_panik" label="Angst & Panik"]
+[poise_topic_coaches topic="angst_panik"]
 ```
 
-`topic` steuert Eligibility und Sortierung. `label` ist ausschließlich der
-sichtbare redaktionelle Text und wird escaped.
+`topic` steuert Eligibility und Sortierung. Ohne `label`-Attribut wird seit
+v1.3.0 automatisch die zentrale öffentliche Themenbezeichnung verwendet
+(primär `topicLabels` der API, sonst lokale Fallback-Map). Ein gesetztes
+`label` bleibt als bewusst abweichende redaktionelle Überschrift maßgeblich
+und wird escaped.
 
-Geeignete Beispiele:
+Empfohlen ab v1.3.0 (automatisch konsistent mit Poise Connect):
 
 ```text
-[poise_topic_coaches topic="partnerschaft_beziehung" label="Beziehungsthemen"]
-[poise_topic_coaches topic="selbstwert_selbstliebe" label="Selbstwert & persönliche Muster"]
-[poise_topic_coaches topic="stress" label="Stress & Überforderung"]
-[poise_topic_coaches topic="depressive_verstimmung" label="depressive Verstimmung"]
-[poise_topic_coaches topic="emotionales_essen" label="emotionales Essen"]
+[poise_topic_coaches topic="partnerschaft_beziehung"]
+[poise_topic_coaches topic="selbstwert_selbstliebe"]
+[poise_topic_coaches topic="stress"]
+[poise_topic_coaches topic="depressive_verstimmung"]
+[poise_topic_coaches topic="emotionales_essen"]
 ```
+
+Bestehende `label`-Attribute mit alten Bezeichnungen (z. B.
+`label="depressive Verstimmung"`, `label="Angst & Panik"`,
+`label="emotionales Essen"`) überschreiben weiterhin die zentrale
+Bezeichnung und müssen redaktionell entfernt oder aktualisiert werden,
+damit die neuen Bezeichnungen erscheinen.
 
 Ungültige Topic-Keys blenden das Widget vollständig aus. Coaches werden nur
 berücksichtigt, wenn die API sie bereits als öffentlich verfügbar liefert und
@@ -89,6 +102,14 @@ Die API-Antwort wird zehn Minuten als WordPress-Transient gespeichert.
 - API vorübergehend nicht erreichbar: letzter erfolgreicher Datensatz wird angezeigt.
 - Kein Cache verfügbar: Besucher:innen sehen einen freundlichen Aktualisierungshinweis.
 
+v1.3.0 verwendet den versionierten Transient-Schlüssel `poise_team_cache_v2`,
+weil das Cache-Format jetzt `topicLabels` enthält. Ein noch vorhandenes
+v1.2.x-Transient wird ignoriert und läuft innerhalb der TTL aus; die manuelle
+Cache-Leerung entfernt zusätzlich das Altformat. Ein
+Last-known-good-Datensatz im v1.2.x-Altformat (reine Memberliste) wird
+weiterhin gelesen; die Themenbezeichnungen stammen dann aus der neuen
+lokalen Fallback-Map.
+
 Administratives Leeren:
 
 ```text
@@ -114,7 +135,16 @@ add_filter( 'poise_team_cache_ttl', function() {
 - Themen plus Ausbildungen: AND zwischen Gruppen
 - Kein Filter: alle durch die API gelieferten Coaches
 
-Themenlabels sind im Plugin als versionierte V1-Map hinterlegt, weil die aktuelle API Topic-Keys, aber keine Labels liefert. Die Keys entsprechen dem freigegebenen Poise-Connect-Vertrag. `educationCategories` kommt direkt aus der API; WordPress parst `role` nicht erneut.
+Themenlabels kommen primär aus dem validierten `topicLabels`-Wörterbuch der
+API (interner Schlüssel → öffentliche Bezeichnung, zentrale Quelle
+`app/lib/matchingTopics.js` in Poise Connect). Die im Plugin hinterlegte Map
+ist seit v1.3.0 nur noch ein Fallback je Schlüssel mit den freigegebenen
+neuen Bezeichnungen; auch bei API-Ausfall oder altem Cache erscheinen keine
+früheren krankheitsbezogenen Bezeichnungen mehr. Unbekannte oder ungültige
+`topicLabels`-Schlüssel werden verworfen, Labels werden bereinigt und beim
+Rendern escaped. Die Keys entsprechen dem freigegebenen
+Poise-Connect-Vertrag. `educationCategories` kommt direkt aus der API;
+WordPress parst `role` nicht erneut.
 
 ## Video
 
@@ -136,9 +166,37 @@ Ohne Video erscheint kein Video-Button. Nicht unterstützte Video-URLs werden ni
 find . -name '*.php' -print0 | xargs -0 -n1 php -l
 node --check assets/poise-team.js
 node tests/verify-fixture.js
+php tests/run-plugin-checks.php
 ```
 
-Die Fixture enthält ausschließlich künstliche Beispielprofile und prüft Public-Contract, Filterlogik sowie YouTube-Embed-Parsing.
+Die Fixture enthält ausschließlich künstliche Beispielprofile und prüft Public-Contract, Filterlogik sowie YouTube-Embed-Parsing. `run-plugin-checks.php` prüft ohne WordPress-Installation beide Übergangsszenarien (v1.3.0 mit und ohne `topicLabels`), die Validierung manipulierter Labels, Legacy-Cache-Normalisierung und Cache-Invalidierung.
+
+## Changelog
+
+### 1.3.0
+
+- Themenbezeichnungen primär dynamisch aus `topicLabels` der Poise-Connect-API (zentrale Pflege in `app/lib/matchingTopics.js`).
+- Lokale Fallback-Map auf die freigegebenen beratungsorientierten Bezeichnungen (Dezember 2026) aktualisiert; alte krankheitsbezogene Labels erscheinen auch bei API-Ausfall oder altem Cache nicht mehr.
+- Validierung und Escaping der API-Labels (Schlüsselprüfung, `sanitize_text_field`, Längenlimit).
+- Versionierter Cache-Schlüssel `poise_team_cache_v2` inkl. Bereinigung des v1.2.x-Transients und Kompatibilität mit dem alten Last-known-good-Format.
+- `[poise_topic_coaches]`: zentrale Bezeichnung als Standard, redaktionelles `label`-Attribut behält Vorrang; Überschrift neutral als „Coaches zum Thema …“.
+- Abwärtskompatibel in beide Richtungen: v1.2.1 ignoriert `topicLabels`; v1.3.0 funktioniert mit API-Antworten ohne `topicLabels`.
+
+### 1.2.1
+
+- Fixierte Avatar-Maße und CSS-Härtung des Topic-Coach-Elements gegen Theme-/Elementor-Overrides.
+
+### 1.2.0
+
+- Neuer Shortcode `[poise_topic_coaches topic="…" label="…"]` für kompakte Themen-Coach-Gruppen mit öffentlichem Themenranking.
+
+### 1.1.0
+
+- Unaufdringliches öffentliches Themenranking anhand von `topicRelevance`.
+
+### 1.0.0
+
+- Teamverzeichnis `[poise_team]` mit Themen-/Ausbildungsfiltern, Video-Modal, Caching und `poise_coach_id`-Verknüpfung.
 
 ## QA-Checkliste vor Livegang
 
