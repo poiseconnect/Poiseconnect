@@ -2,6 +2,10 @@ export const dynamic = "force-dynamic";
 
 import { createClient } from "@supabase/supabase-js";
 import { findActiveHealthDataConsent } from "../../lib/healthDataConsent.js";
+import {
+  SITUATION_CONSENT_VERSION,
+  TOPIC_CONSENT_VERSION,
+} from "../../lib/healthDataConsentShared.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -20,6 +24,7 @@ function getSupabase() {
 
 export const PUBLIC_REQUEST_BASE_SELECT_FIELDS = [
   "id",
+  "status",
   "vorname",
   "nachname",
   "email",
@@ -36,8 +41,9 @@ export const PUBLIC_REQUEST_BASE_SELECT_FIELDS = [
   "bevorzugte_zeit",
 ].join(", ");
 
-export const PUBLIC_REQUEST_HEALTH_DATA_SELECT_FIELDS = [
-  "themen",
+// Persönliche Situationsangaben (bestehende Spalten; Themen werden ohne
+// eigene Spalte nicht strukturiert gespeichert und daher nicht rekonstruiert).
+export const PUBLIC_REQUEST_SITUATION_SELECT_FIELDS = [
   "anliegen",
   "leidensdruck",
   "verlauf",
@@ -45,11 +51,6 @@ export const PUBLIC_REQUEST_HEALTH_DATA_SELECT_FIELDS = [
   "ziel",
   "check_suizid",
   "terminwunsch_text",
-].join(", ");
-
-export const PUBLIC_REQUEST_SELECT_FIELDS = [
-  PUBLIC_REQUEST_BASE_SELECT_FIELDS,
-  PUBLIC_REQUEST_HEALTH_DATA_SELECT_FIELDS,
 ].join(", ");
 
 export async function GET(req) {
@@ -70,15 +71,24 @@ export async function GET(req) {
       return json({ error: "SUPABASE_NOT_CONFIGURED" }, 500);
     }
 
-    const consentToken = req.headers.get("x-health-data-consent");
-    const consent = consentToken
-      ? await findActiveHealthDataConsent(supabase, consentToken, {
+    const topicToken = req.headers.get("x-topic-consent");
+    const situationToken = req.headers.get("x-situation-consent");
+
+    const topicConsent = topicToken
+      ? await findActiveHealthDataConsent(supabase, topicToken, {
           requestId: id,
+          expectedVersion: TOPIC_CONSENT_VERSION,
+        })
+      : null;
+    const situationConsent = situationToken
+      ? await findActiveHealthDataConsent(supabase, situationToken, {
+          requestId: id,
+          expectedVersion: SITUATION_CONSENT_VERSION,
         })
       : null;
 
-    const fields = consent
-      ? PUBLIC_REQUEST_SELECT_FIELDS
+    const fields = situationConsent
+      ? `${PUBLIC_REQUEST_BASE_SELECT_FIELDS}, ${PUBLIC_REQUEST_SITUATION_SELECT_FIELDS}`
       : PUBLIC_REQUEST_BASE_SELECT_FIELDS;
     const { data, error } = await supabase
       .from("anfragen")
@@ -91,9 +101,13 @@ export async function GET(req) {
       return json({ error: "REQUEST_NOT_FOUND" }, 404);
     }
 
+    const request = topicConsent
+      ? { ...data, themen: [] }
+      : data;
+
     return json({
-      request: data,
-      sensitiveDataConsentRequired: !consent,
+      request,
+      sensitiveDataConsentRequired: !situationConsent,
     });
   } catch (err) {
     console.error("PUBLIC REQUEST ERROR");

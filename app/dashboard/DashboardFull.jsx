@@ -29,6 +29,7 @@ import { autoTable } from "jspdf-autotable";
 import ActionMenu from "../components/ActionMenu";
 import CoachOnboardingTour from "../components/CoachOnboardingTour";
 import MatchingOverview from "./MatchingOverview";
+import { MATCHING_TOPICS } from "../lib/matchingTopics";
 import { addPersonalMessageAction, canUseMessagingForRequest, matchesCoachFilter } from "./coachFilter";
 
 import { supabase } from "../lib/supabase";
@@ -347,21 +348,8 @@ const STATUS_FILTER_MAP = {
 };
 
 const UNBEARBEITET = ["neu", "termin_neu"];
-const MATCHING_THEMEN = [
-  { key: "partnerschaft_beziehung", label: "Partnerschaft & Beziehung" },
-  { key: "beruf_ziele_orientierung", label: "Beruf, Ziele & Orientierung" },
-  { key: "emotionales_essen", label: "Emotionales Essen" },
-  { key: "depressive_verstimmung", label: "Depressive Verstimmung" },
-  { key: "stress", label: "Stress" },
-  { key: "burnout", label: "Burnout" },
-  { key: "selbstwert_selbstliebe", label: "Selbstwert & Selbstliebe" },
-  { key: "angst_panik", label: "Angst & Panikattacken" },
-  { key: "krankheit_psychosomatik", label: "Krankheit & Psychosomatik" },
-  { key: "angehoerige", label: "Angehörige" },
-  { key: "sexualitaet", label: "Sexualität" },
-  { key: "trauer", label: "Trauer" },
-  { key: "mutterschaft", label: "Mutterschaft" },
-];
+// Zentrale Themenquelle: app/lib/matchingTopics.js (keine lokale Duplikat-Liste)
+const MATCHING_THEMEN = MATCHING_TOPICS;
 // ================= CALENDAR MODE HELPER =================
 function getCalendarModeByTherapistId(id) {
   const t = teamData.find((x) => String(x.id) === String(id));
@@ -3451,7 +3439,7 @@ return (
   )}
   {isAdmin && (
     <DashboardTab
-      label="Matching"
+      label="Thematische Orientierung"
       value="matching"
       active={filter === "matching"}
       onClick={setFilter}

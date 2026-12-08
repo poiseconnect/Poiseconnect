@@ -3,80 +3,84 @@ export const MATCHING_TOPICS = [
     key: "partnerschaft_beziehung",
     label: "Partnerschaft & Beziehung",
     description:
-      "Trennung, Kinderwunsch, toxische Beziehungen, Konflikte, Freundschaften",
+      "Konflikte, Trennung, Nähe, Kommunikation und Freundschaften",
   },
   {
     key: "beruf_ziele_orientierung",
     label: "Beruf, Ziele & Orientierung",
     description:
-      "Jobwechsel, Beförderung, Umzug, Orientierungslosigkeit",
+      "Berufliche Entscheidungen, Ziele und persönliche Veränderungen",
   },
   {
     key: "emotionales_essen",
-    label: "Emotionales Essen",
+    label: "Essverhalten & Emotionen",
     description:
-      "Fressanfälle, kontrolliertes Essen, Emotionsregulation",
+      "Essgewohnheiten, Gefühle und ein achtsamer Umgang mit sich selbst",
   },
   {
     key: "depressive_verstimmung",
-    label: "Depressive Verstimmung",
+    label: "Innere Leere & Selbstzweifel",
     description:
-      "Erschöpfung, Antriebslosigkeit, Schlafstörungen, innere Leere",
+      "Gefühl von innerer Leere, Selbstzweifel und wenig Antrieb im Alltag",
   },
   {
     key: "stress",
-    label: "Stress",
+    label: "Stress & Überforderung",
     description:
-      "Schlafprobleme, körperliche Beschwerden, Gedankenkreisen",
+      "Belastende Situationen, Gedankenkreisen und persönliche Balance",
   },
   {
     key: "burnout",
-    label: "Burnout",
+    label: "Erschöpfung & Dauerbelastung",
     description:
-      "Überforderung, Leistungsabfall, Erschöpfung",
+      "Anhaltend hohe Anforderungen, Grenzen setzen und Erholung im Alltag",
   },
   {
     key: "selbstwert_selbstliebe",
     label: "Selbstwert & Selbstliebe",
     description:
-      "Selbstvertrauen, innere Kritiker, Gefühl nicht gut genug zu sein",
+      "Selbstvertrauen stärken, sich selbst annehmen und eigene Stärken entdecken",
   },
   {
     key: "angst_panik",
-    label: "Angst & Panikattacken",
+    label: "Ängste & innere Unruhe",
     description:
-      "Herzrasen, Atemnot, Prüfungsangst, Panik",
+      "Sorgen, Anspannung und Unsicherheit in alltäglichen Situationen",
   },
   {
     key: "krankheit_psychosomatik",
-    label: "Krankheit & Psychosomatik",
+    label: "Körperliches & seelisches Wohlbefinden",
     description:
-      "Umgang mit Diagnosen, Körper & Psyche stärken",
+      "Zusammenspiel von Körper und Psyche und Umgang mit Lebensveränderungen",
   },
   {
     key: "angehoerige",
     label: "Angehörige",
     description:
-      "Grenzen setzen, Selbstfürsorge",
+      "Grenzen setzen und Selbstfürsorge im Umgang mit nahestehenden Menschen",
   },
   {
     key: "sexualitaet",
     label: "Sexualität",
     description:
-      "Lustlosigkeit, Libido, Schmerzen, Orientierung",
+      "Nähe, Kommunikation und persönliche Fragen zu Sexualität",
   },
   {
     key: "trauer",
-    label: "Trauer",
+    label: "Trauer & Verlust",
     description:
-      "Verlust, Fehlgeburt, Abschied",
+      "Verlust, Abschied und Umgang mit einschneidenden Veränderungen",
   },
   {
     key: "mutterschaft",
     label: "Mutterschaft",
     description:
-      "Kinderwunsch, Elternschaft, Mutterschaft, Geburtstrauma",
+      "Kinderwunsch, Elternschaft und Veränderungen im Familienleben",
   },
 ];
 
 export const MATCHING_TOPIC_KEYS = MATCHING_TOPICS.map((topic) => topic.key);
+
+export const MATCHING_TOPIC_LABELS = Object.fromEntries(
+  MATCHING_TOPICS.map((topic) => [topic.key, topic.label])
+);

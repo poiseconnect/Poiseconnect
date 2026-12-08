@@ -232,32 +232,39 @@ describe("POST /api/create-request-draft", () => {
     expect(data.id).toBe("new-draft");
     expect(data.booking_token).toMatch(/^[a-f0-9-]{36}$/);
     expect(mocks.current.state.status).toBe("draft");
-    expect(mocks.consent.request_id).toBe("new-draft");
+    // Drafts enthalten nur Kontakt-/Organisationsdaten; es wird keine
+    // Einwilligung verknüpft (Einwilligungen gelten erst dem finalen Submit).
+    expect(mocks.consent.request_id).toBeNull();
   });
 
-  it("rolls back a newly created draft if its consent cannot be linked", async () => {
-    mocks.consent.request_id = null;
-    mocks.consent.linkFails = true;
+  it("creates and updates drafts without any consent token", async () => {
+    const updateResponse = await POST(request(draftBody({ intakeConsentToken: null })));
+    expect(updateResponse.status).toBe(200);
+    expect(mocks.current.state.status).toBe("draft");
 
+    const createResponse = await POST(
+      request(draftBody({ anfrageId: null, booking_token: null, intakeConsentToken: null }))
+    );
+    expect(createResponse.status).toBe(200);
+  });
+
+  it("never persists sensitive intake fields from a draft payload", async () => {
     const response = await POST(
-      request(draftBody({ anfrageId: null, booking_token: null }))
+      request(
+        draftBody({
+          anliegen: "sensibel",
+          leidensdruck: "hoch",
+          diagnose: "ja",
+          themen: ["stress"],
+        })
+      )
     );
 
-    expect(response.status).toBe(503);
-    expect(mocks.current.deleted).toBe(true);
-    expect(mocks.current.deletions).toHaveLength(1);
-  });
-
-  it("rejects draft writes without an active server-side health-data consent", async () => {
-    const before = { ...mocks.current.state };
-    const response = await POST(request(draftBody({ intakeConsentToken: null })));
-
-    expect(response.status).toBe(403);
-    expect(await response.json()).toEqual({
-      error: "HEALTH_DATA_CONSENT_REQUIRED",
-    });
-    expect(mocks.current.state).toEqual(before);
-    expect(mocks.current.updates).toHaveLength(0);
+    expect(response.status).toBe(200);
+    expect(mocks.current.state.anliegen).toBe("existing draft details");
+    expect(mocks.current.state.leidensdruck).toBeUndefined();
+    expect(mocks.current.state.diagnose).toBeUndefined();
+    expect(mocks.current.state.themen).toBeUndefined();
   });
 
   it.each([null, "", "wrong-token"])("cannot replace the recipient without the current token (%s)", async (booking_token) => {

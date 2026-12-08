@@ -29,7 +29,7 @@ export function hasHealthDataConsentToken(token) {
 export async function findActiveHealthDataConsent(
   supabase,
   token,
-  { requestId, allowUnlinked = false } = {}
+  { requestId, allowUnlinked = false, expectedVersion = HEALTH_DATA_CONSENT_VERSION } = {}
 ) {
   if (!hasHealthDataConsentToken(token)) return null;
 
@@ -41,7 +41,7 @@ export async function findActiveHealthDataConsent(
     .maybeSingle();
 
   if (error) throw new Error("HEALTH_DATA_CONSENT_LOOKUP_FAILED");
-  if (!data || data.text_version !== HEALTH_DATA_CONSENT_VERSION) return null;
+  if (!data || data.text_version !== expectedVersion) return null;
   if (requestId !== undefined) {
     if (requestId === null && data.request_id !== null) return null;
     if (
@@ -90,4 +90,19 @@ export async function removeRequestAfterConsentLinkFailure(supabase, requestId) 
     .eq("id", requestId);
 
   if (error) throw new Error("HEALTH_DATA_CONSENT_ROLLBACK_FAILED");
+}
+
+export async function recordServerEvidence(supabase, { requestId, textVersion }) {
+  // Serverseitiger, zeitgestempelter Nachweis (z. B. AGB-/Datenschutzhinweis-
+  // Bestätigung oder Empfängerfreigabe) in der bestehenden Nachweistabelle.
+  // Der Token wird serverseitig erzeugt und nicht herausgegeben.
+  const { error } = await supabase
+    .from("anfrage_health_data_consents")
+    .insert({
+      request_id: requestId ?? null,
+      token_hash: hashHealthDataConsentToken(newHealthDataConsentToken()),
+      text_version: textVersion,
+    });
+  if (error) throw new Error("CONSENT_EVIDENCE_WRITE_FAILED");
+  return true;
 }
