@@ -1,0 +1,28 @@
+{
+  "members": [
+    {
+      "id": "coach-amber",
+      "name": "Alex Beispiel",
+      "role": "Psychologin, Coach",
+      "educationCategories": ["Psycholog:in", "Coach"],
+      "short": "Begleitet Menschen bei Stress und Neuorientierung.",
+      "image": "https://images.example.invalid/alex.jpg",
+      "video": "https://youtu.be/dQw4w9WgXcQ",
+      "topics": ["stress", "beruf_ziele_orientierung"],
+      "topicRelevance": {"stress": 5, "beruf_ziele_orientierung": 2},
+      "requestUrl": "https://app.mypoise.de/?therapist=Alex+Beispiel"
+    },
+    {
+      "id": "coach-birch",
+      "name": "Sam Beispiel",
+      "role": "Psychotherapeut",
+      "educationCategories": ["Psychotherapeut:in"],
+      "short": "Begleitet Menschen bei Angst und Erschöpfung.",
+      "image": "",
+      "video": "",
+      "topics": ["angst_panik", "burnout"],
+      "topicRelevance": {"angst_panik": 1, "burnout": 3},
+      "requestUrl": "https://app.mypoise.de/?therapist=Sam+Beispiel"
+    }
+  ]
+}
