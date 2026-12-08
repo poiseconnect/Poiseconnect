@@ -632,8 +632,10 @@ as $$
   );
 $$;
 
-drop policy "coaches read own request conversations" on public.request_conversations;
-drop policy "coaches read own request messages" on public.request_messages;
+-- Minimal-V2 (produktiv seit 22.11.2026) hat diese beiden Policies bereits
+-- entfernt; "if exists" hält die Migration auf beiden Ausgangsständen gültig.
+drop policy if exists "coaches read own request conversations" on public.request_conversations;
+drop policy if exists "coaches read own request messages" on public.request_messages;
 create policy "coaches read current authorized conversations" on public.request_conversations
   for select to authenticated using (public.privacy_coach_can_read(id));
 create policy "coaches read current authorized messages" on public.request_messages
