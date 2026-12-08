@@ -46,44 +46,47 @@ betroffen ist.
 Erstgespräch (grundsätzlich 30 Minuten) mit einer Fachperson Ihrer Wahl
 anfragen. Der Ablauf:
 
-1. **Themenauswahl und Auswahl der Fachperson:** Sie wählen die Themen,
-   zu denen Sie Unterstützung suchen, und anschließend eigenständig eine
-   Fachperson aus der vollständigen Liste der verfügbaren Fachpersonen
-   (zur Reihenfolge siehe C.2).
+1. **Datenschutzinformationen und AGB:** Die Kenntnisnahme der
+   Datenschutzerklärung und die Zustimmung zu den AGB sind getrennte
+   Handlungen. Die AGB-Bestätigung wird mit Zeitpunkt und AGB-Version
+   gespeichert; sie ist keine datenschutzrechtliche Einwilligung.
 
-2. **Getrennte Bestätigungen vor weiteren Angaben:** Vor der Erhebung
-   weiterer Angaben erhalten Sie die Datenschutzinformationen und geben
-   getrennt ab: (1) die Zustimmung zu den AGB, (2) die Bestätigung der
-   Kenntnisnahme dieser Datenschutzerklärung, (3) eine ausdrückliche
-   Einwilligung für Ihre freiwilligen Angaben zur persönlichen
-   Situation und (4) optional eine Newsletter-Einwilligung. Zeitpunkt
-   und Textversion jeder Bestätigung werden zu Nachweiszwecken
-   gespeichert.
+2. **Optionale Themenorientierung:** Bevor Themen ausgewählt, gespeichert
+   oder für die Reihenfolge der Fachpersonen verwendet werden, können Sie
+   gesondert ausdrücklich in die Verarbeitung Ihrer ausgewählten Themen
+   zur thematischen Orientierung einwilligen. Ohne diese Einwilligung
+   können Sie die Themenauswahl überspringen und eine Fachperson direkt
+   aus der Liste auswählen. Die Einwilligung wird mit eigener Textversion
+   und Erteilungszeit dokumentiert und kann für die Zukunft widerrufen
+   werden.
 
-   Vorgesehener Einwilligungstext: *„Ich willige ausdrücklich ein, dass
-   die Poise by Linda Leinweber GmbH meine freiwilligen Angaben zu
-   meiner persönlichen Situation, einschließlich gegebenenfalls
-   enthaltener Gesundheitsdaten, zur Bearbeitung meiner Anfrage
-   verarbeitet und an die von mir ausgewählte Fachperson
-   [Name der Fachperson] zur Vorbereitung des Erstgesprächs übermittelt.
-   Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft
-   widerrufen; danach kann meine Anfrage in der Regel nicht
-   weiterbearbeitet werden. Einzelheiten enthält die
-   Datenschutzerklärung (Abschnitt C).“* **[Anwaltlich prüfen:
-   Bestimmtheit, Empfängerbenennung, Widerrufsfolgen, Nachweis.]**
+   Vorgesehener Text: *„Ich willige ausdrücklich ein, dass Poise die von
+   mir ausgewählten Themen als Angaben zu meinem Anliegen verarbeitet,
+   um mir eine thematische Orientierung und Sortierung der Fachpersonen
+   anzubieten und die Themenauswahl an die von mir ausgewählte
+   Fachperson zu übermitteln. Die Themenauswahl ist freiwillig. Ich kann
+   diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.“*
+   **[Anwaltlich prüfen: Art.-9-Einordnung einzelner Themen, Bestimmtheit,
+   Empfängerinformation und Widerrufsfolgen.]**
 
-3. **Freiwillige Angaben zur persönlichen Situation:** Sie können Ihre
-   Situation freiwillig beschreiben (aktuelles Anliegen, empfundene
-   Belastung, zeitlicher Verlauf, bisherige Erfahrungen, Ziel der
-   Begleitung, weitere Informationen). **Alle Angaben zur persönlichen
-   Situation sind freiwillig**; eine verpflichtende Diagnosefrage gibt
-   es nicht. Eine Kontaktaufnahme ist auch ohne diese Angaben möglich.
-   Freiwillige Angaben können Informationen über Ihre psychische oder
-   körperliche Gesundheit und damit besondere Kategorien
-   personenbezogener Daten nach Art. 9 DSGVO enthalten. Sie dienen
-   ausschließlich der Bearbeitung Ihrer Anfrage und der Vorbereitung
-   des Erstgesprächs durch die von Ihnen ausgewählte Fachperson; Poise
-   nimmt keine diagnostische Bewertung vor.
+3. **Separate optionale Angaben zur persönlichen Situation:** Vor der
+   Eingabe persönlicher Situationsangaben können Sie gesondert und
+   freiwillig ausdrücklich in deren Verarbeitung und zweckgebundene
+   Weitergabe an die von Ihnen ausgewählte Fachperson zur Bearbeitung der
+   Anfrage und Vorbereitung des Erstgesprächs einwilligen. Dies umfasst
+   gegebenenfalls Gesundheitsdaten. Diese Angaben fließen nicht in die
+   Reihenfolge der Fachpersonen ein. Ohne diese Einwilligung können Sie
+   das Formular mit den erforderlichen Kontaktdaten fortsetzen.
+
+   Vorgesehener Text: *„Ich willige ausdrücklich ein, dass Poise meine
+   freiwilligen Angaben zu meiner persönlichen Situation,
+   gegebenenfalls einschließlich Gesundheitsdaten, zur Bearbeitung
+   meiner Anfrage verarbeitet und an die von mir ausgewählte Fachperson
+   zur Vorbereitung des Erstgesprächs übermittelt. Diese Angaben werden
+   nicht zur Sortierung der Fachpersonen verwendet. Ich kann diese
+   Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.“*
+   **[Anwaltlich prüfen: Empfängerinformation, Widerrufsfolgen,
+   Zweckbindung und Versionierung.]**
 
 4. **Kontaktdaten und Terminwahl:** Sie geben die erforderlichen
    Kontaktdaten an und wählen einen verfügbaren Termin.
@@ -91,6 +94,11 @@ anfragen. Der Ablauf:
    Zielbild: Name, E-Mail, Telefonnummer, Bestätigung der
    Volljährigkeit; Anschrift und Beschäftigungsgrad erst, soweit für
    die Rechnungsstellung erforderlich.]**
+
+Erteilungszeitpunkt, Consent-Scope und Textversion jeder ausdrücklichen
+Einwilligung sowie AGB-Version und Bestätigungszeitpunkt werden getrennt
+und serverseitig nachgewiesen. Newsletter-Anmeldungen in Poise Connect
+bleiben deaktiviert.
 
 Poise ist kein Krisendienst; in akuten Krisen wenden Sie sich bitte an
 geeignete Notdienste (Notruf 144/112, Telefonseelsorge 142).
@@ -115,12 +123,14 @@ selbst ausgewählten Themengebiete automatisiert mit den hinterlegten und
 gewichteten Themenschwerpunkten der Fachpersonen abgeglichen. Die
 Reihenfolge der Ergebnisse richtet sich ausschließlich nach dem Grad
 der thematischen Übereinstimmung sowie nach den von Ihnen ausgewählten
-Suchkriterien (zum Beispiel Einzel- oder Paarberatung, Verfügbarkeit
-für neue Klient:innen). **Ihre Angaben zu Belastung, Verlauf, Zielen
-oder Diagnosen fließen nicht in die Reihenfolge ein.** Angezeigt wird
-die vollständige Liste der aktiven, für neue Klient:innen verfügbaren
+Suchkriterien, zum Beispiel Einzel- oder Paarberatung und Verfügbarkeit
+für neue Klient:innen. Qualifikationsmerkmale, Ausbildungsrollen,
+Diagnosen, Belastung, Freitext und sonstige Situationsangaben fließen
+nicht in die Reihenfolge ein. Die Themenauswahl ist optional und setzt
+die gesonderte Einwilligung nach C.1 voraus. Angezeigt wird die
+vollständige Liste der aktiven, für neue Klient:innen verfügbaren
 Fachpersonen; thematisch passende Fachpersonen werden zuerst angezeigt.
-Ihre Auswahl ist nicht auf bestimmte Fachpersonen beschränkt.
+Sie können Themen überspringen und direkt eine Fachperson auswählen.
 
 Die thematische Übereinstimmung stellt keine diagnostische Beurteilung,
 fachliche Eignungsprüfung oder verbindliche Zuweisung dar. Eine
@@ -197,11 +207,12 @@ abrechnungsrelevanten Angaben.
 
 ### C.6 Newsletter und technische Funktionen
 
-Im Anfrageformular können Sie optional in den Newsletter einwilligen
-(Art. 6 Abs. 1 lit. a DSGVO, § 174 TKG 2021); Versand über
-ActiveCampaign, Abmeldung jederzeit über den Abmeldelink. **[F3]**
-Im Übrigen inhaltsgleich mit der Ist-Fassung C.6 (notwendige
-Speicherungen, datensparsame Protokolle, Fristen **[F7]**).
+Newsletter-Anmeldungen über Poise Connect sind deaktiviert. Im Übrigen
+inhaltsgleich mit der Ist-Fassung C.6 (notwendige Speicherungen und
+technische Funktionen). Für Sicherheitslogs ist eine maximale
+Aufbewahrung von 90 Tagen angestrebt; die technische Umsetzung sowie
+Vercel-Log- und Supabase-Backup-Retention sind kontospezifisch noch
+nicht bestätigt (F7).
 
 ## D. Onlineshop shop.mypoise.de
 

@@ -10,8 +10,9 @@ vorbereiten, technische Umstellung danach.
 
 | Dokument | Zweck | Status | Versand-/veröffentlichungsbereit, sobald |
 |---|---|---|---|
-| [Datenschutzerklärung Ist-Fassung](./datenschutzerklaerung-ist-fassung.md) | beschreibt den gegenwärtigen tatsächlichen Stand inkl. produktiver Reihenfolgeberechnung | vollständig entworfen | F1–F11 beantwortet + anwaltliche Prüfung |
-| [Datenschutzerklärung Ziel-Fassung](./datenschutzerklaerung-ziel-fassung.md) | Fassung nach der technischen Umstellung | vollständig entworfen | wie oben + Abschluss Arbeitspakete 1–3; ersetzt die Ist-Fassung am Umstellungstag |
+| [Datenschutzerklärung Ist-Fassung](./datenschutzerklaerung-ist-fassung.md) | beschreibt den gegenwärtigen tatsächlichen Stand inkl. produktiver Reihenfolgeberechnung | aktualisierter Entwurf; F1–F11 teilweise noch kontospezifisch offen | verbleibende Tatsachen bestätigen + anwaltliche Prüfung |
+| [Datenschutzerklärung Ziel-Fassung](./datenschutzerklaerung-ziel-fassung.md) | Fassung nach der technischen Umstellung | Entwurf mit getrennter Themen- und Situations-Einwilligung | Technik Arbeitspakete 1–3, offene Tatsachen und anwaltliche Prüfung; ersetzt Ist-Fassung am Umstellungstag |
+| [Auftragsverarbeitungsvereinbarung](./auftragsverarbeitungsvereinbarung-entwurf.md) inkl. Anlagen 1/2 | Art.-28-Vereinbarung, Versand mit KoopV | aktualisierter Entwurf mit bestätigten Fristen; Providerwerte kontospezifisch offen | konkrete Rechtsträger/Regionen/Transfers + TOM-Bestätigung + anwaltliche Rollenprüfung (inkl. Art. 26) |
 | [AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) | neue Nutzungsbedingungen | Text fertig; direkte Auswahl ohne vorherige Themenauswahl ergänzt | anwaltliche Prüfung; Geltungsdatum F12 und AGB-Checkbox + A1/A3 vor Inkrafttreten (Abschnitt 5) |
 | [Kooperationsvertrag mit Anlagen A/B/C](./kooperationsvertrag-dezember-2026-aktualisiert.md) | neue Vertragsgrundlage Fachpersonen | Entwurf mit ausdrücklicher Anlage C für Vergütungsbeginn ab 01.10.2026 | anwaltliche Prüfung; allgemeines Inkrafttretensdatum F12 und Übergangsregelungen final abstimmen |
 | [Übergangsregelung AGB/KoopV](./agb-kooperationsvertrag-uebergangsregelung.md) | Inkrafttreten, Altfälle, Änderungsvorschläge | fertig | anwaltliche Prüfung |
@@ -65,75 +66,114 @@ Angezeigt werden nur Fachpersonen mit Themenwert > 0.
    bleibt zu prüfen (F19).
 
 **Fazit:** Die gegenwärtige Verarbeitung ist als dokumentierte,
-zeitlich begrenzte Übergangsphase vertretbar, **wenn** (a) die
-Ist-Fassung zeitnah veröffentlicht wird, (b) der Pflichtcharakter von
-Leidensdruck/Diagnose kurzfristig entfällt und (c) ein Anwalt Punkt 1–3
-bestätigt. Ohne (a) und (b) sollte die Matchingberechnung kurzfristig
-auf reine Themenwerte reduziert werden.
+**Fazit:** Die Geschäftsentscheidung legt für den Zielzustand eine
+ausschließlich thematische Orientierung fest. Die produktive
+Reihenfolgeberechnung verwendet derzeit weiterhin Belastungs-/Diagnose-
+und Coach-Merkmale; die Ist-Fassung beschreibt diesen Stand. Vor dem
+Inkrafttreten der neuen AGB müssen Score und Themenliste technisch
+umgestellt und die getrennten Einwilligungen versioniert nachgewiesen
+werden. Die rechtliche Bewertung der Übergangsphase und Altanfragen ist
+anwaltlich zu bestätigen.
 
-## 3. Fragenkatalog – noch zu bestätigende Angaben
+## 3. Dokumentierte Antworten und Teilantworten
 
-Bereits bestätigt und **nicht** erneut gefragt: Unternehmensdaten der
-GmbH; keine Sitzungsnotizen/Behandlungsdokumentation in Poise Connect;
-ActiveCampaign für Newsletter (Website + Shop); Zahlungsarten PayPal,
-Kreditkarte, Klarna, Shopify Payments; Billbee-Relevanz;
-Fulfillment-Dienstleister; Deaktivierung der Klaviyo-Neuanmeldungen in
-der App; Geschäftsentscheidung vom 03.12.2026 (keine dauerhafte
-Klient:innen-Sitzungs-Zuordnung, keine E-Mail-Aufbewahrung für
-Wiederbuchung); Kontroll-Läufe Februar/April.
+Die F-Nummern unten dienen der Nachvollziehbarkeit bereits bestätigter
+Teilinformationen und ihrer verbleibenden Details. Die einzige operative
+Freigabeliste steht in Abschnitt 8.
+
+Bereits bestätigt und **nicht erneut abzufragen**: Poise by Linda
+Leinweber GmbH, Anschrift und Datenschutzkontakt; Bearbeitung von
+Datenschutzanfragen durch die Geschäftsführung; keine therapeutischen
+Sitzungsnotizen oder Gesprächsaufzeichnungen in Poise Connect;
+ActiveCampaign als Newsletterdienst für Website und Shop, Master Contact
+List und Double-Opt-in; Newsletter in Poise Connect deaktiviert;
+Klaviyo-WordPress-Plugin deaktiviert; Shopify-Datenhosting bei letzter
+Prüfung in der EU und Shopify Network Intelligence aktiviert;
+Zahlungsarten PayPal, Kreditkarte, Klarna und Shopify Payments sowie
+Billbee-/Fulfillment-Relevanz; keine dauerhafte
+Klient:innen-Sitzungs-Zuordnung und keine E-Mail-Aufbewahrung für
+Wiederbuchung; Februar-/April-Kontrollläufe. Außerdem ist entschieden,
+dass die Orientierung ausschließlich thematisch erfolgt, eine direkte
+Fachpersonenauswahl möglich bleibt und weder Diagnostik noch fachliche
+Eignungsbewertung vorgenommen wird. Die Einzelheiten stehen unten nur
+dort erneut, wo ein Teilpunkt noch offen ist.
 
 ### Unternehmen und Rollen
 
-- **F1 – Verantwortlichkeit:** Ist die Poise by Linda Leinweber GmbH
-  für alle drei Bereiche (Website, App, Shop) allein verantwortlich?
-  Das Shop-Impressum nennt eine abweichende Bezeichnung/Anschrift –
-  was gilt? Gibt es eine:n Datenschutzbeauftragte:n (vermutlich nein –
-  bitte bestätigen)?
+- **F1 – Verantwortlichkeit:** Noch zu klären sind die alleinige oder
+   gemeinsame Verantwortlichkeit für Website, App und Shop, die
+   abweichende Angabe im Shop-Impressum sowie Bestellung/Kontakt einer
+   Datenschutzbeauftragten. GmbH, Anschrift, Kontaktadresse und
+   interne Bearbeitung durch die Geschäftsführung sind bereits
+   bestätigt.
 
 ### Website mypoise.de
 
-- **F2 – Aktive Website-Dienste:** Welche davon sind aktuell wirklich
-  aktiv: Complianz (Cookie-Banner), Burst Statistics, Google
-  Fonts/OMGF (lokal oder extern geladen?), WP Forms /
-  Elementor-Formulare, reCAPTCHA, eingebettete YouTube-/Instagram-/
-  TikTok-/Pinterest-Inhalte? (Im WordPress-Backend unter „Plugins“
-  ablesbar.)
-- **F3 – ActiveCampaign:** Welche Formulare/Listen laufen darüber?
-  Ist Double-Opt-in aktiv? Ist Öffnungs-/Klick-Tracking aktiv? Wie
-  funktioniert die Abmeldung?
-- **F4 – Klaviyo-Altbestand:** Existieren noch Kontakte in Klaviyo?
-  Sollen sie gelöscht, exportiert oder behalten werden?
-- **F5 – Weitere Dienste:** Sind ManyChat, OnePage, Zapier, ablefy,
-  WebinarJam oder Zoom derzeit aktiv im Einsatz (ja/nein je Dienst)?
+- **F2 – Website-Dienste (teilweise beantwortet):** Complianz Premium
+   und Burst Statistics sind aktiv; OMGF ist für lokale Google Fonts
+   installiert. In Complianz sind ActiveCampaign, Google Fonts,
+   reCAPTCHA, YouTube, Instagram, TikTok und Pinterest integriert;
+   Platzhalter sind für reCAPTCHA, YouTube, Instagram und TikTok
+   aktiviert. Die ausdrückliche reCAPTCHA-Blockierung vor Einwilligung
+   im Assistenten ist deaktiviert; tatsächliche Wirksamkeit ist zu
+   prüfen. Google Analytics wurde beim Scan erkannt,
+   hat aber keine Tracking-ID; Consent Mode V2 sowie Google-Ads- und
+   Floodlight-IDs sind deaktiviert/nicht hinterlegt. Elementor Forms und
+   WPForms werden nicht genutzt. **Offen:** reale Pixel-/Netzwerkanfragen,
+   externe Font-Abrufe und wirksame Blockierung vor Einwilligung
+   technisch nachweisen. Plugin-Integrationen allein belegen keine
+   Übermittlung.
+- **F3 – ActiveCampaign (teilweise beantwortet):** Master Contact List
+   und Double-Opt-in sind bestätigt. Offen sind die konkreten Formulare,
+   Öffnungs-/Klicktracking und der Abmelde-/Sperrlistenprozess.
+- **F4 – Klaviyo (teilweise beantwortet):** Klaviyo wurde abgelöst; das
+   WordPress-Plugin ist deaktiviert und App-Neuanmeldungen bleiben aus.
+   Die Shopify-App ist noch installiert. Altbestand und Automationen
+   sind zu prüfen; bis dahin keine Löschung oder Migration unterstellen.
+- **F5 – Weitere Dienste:** Aktive Nutzung von ManyChat, OnePage,
+  Zapier, ablefy, WebinarJam oder Zoom bleibt unbestätigt.
 
 ### Poise Connect
 
 - **F6 – Videodienst:** Über welchen Dienst finden Onlinegespräche
   statt (z. B. Google Meet, Zoom, individueller Link der Fachperson)?
-- **F7 – Technische Fristen:** Wie lange bewahren Vercel (Logs),
-  Supabase (Backups – Rotationsdauer) und Resend (Versanddaten) Daten
-  auf? (In den jeweiligen Dashboards/Verträgen ablesbar.)
-- **F8 – Vertragsgesellschaften und Regionen:** Für Supabase, Vercel,
-  Google und Resend: Vertragsgesellschaft, Serverregion (EU?) und
-  Transfermechanismus (in Konto-/Vertragseinstellungen und Data
-  Processing Agreements der Anbieter ablesbar). Benötigt für
-  Datenschutzerklärung A.3 und AVV-Anlage 2.
-- **F9 – Widerrufs-/Löschprozess:** Wer bearbeitet Anfragen an
-  hallo@mypoise.de, wer vertritt, und ist die Monatsfrist des Art. 12
-  DSGVO organisatorisch gesichert?
-- **F10 – Speicherfristen:** Bestätigung (oder Korrektur) der
-  Fristvorschläge im
-  [organisatorischen Löschkonzept](./loeschkonzept-organisatorisch.md),
-  Abschnitt 6 (Entwürfe 6 Monate, nicht vermittelte Anfragen 12 Monate,
-  Termindaten 12 Monate, Einwilligungsnachweise 3 Jahre usw.) –
-  anschließend anwaltlich prüfen lassen.
+- **F7 – Technische Fristen:** Sicherheitslogs: Zielwert maximal 90
+   Tage; tatsächliche Umsetzung noch nicht belegt. Supabase veröffentlicht
+   tägliche Backupfenster von 7 Tagen (Pro), 14 Tagen (Team) und bis zu
+   30 Tagen (Enterprise); Tarif, PITR und tatsächliche Rotation des
+   Projekts bleiben offen. Vercel erklärt die Runtime-Log-Retention als
+   abhängig von Tarif und Observability-Plus-Status; konkrete Limits sind
+   im Projektkonto zu prüfen. Für Resend wurde in der öffentlichen DPA
+   keine einheitliche Inhalts-/Metadatenfrist gefunden; Kontowert offen.
+- **F8 – Anbieter und Transfers:** Supabase-DPA ist laut Betreiberin
+   eingebunden; KI-Datennutzung ist laut Betreiberin deaktiviert, der
+   konkrete Dienst/Schalter ist noch zuzuordnen. Öffentliche Anbieter-
+   dokumentation: Supabase-DPA verweist auf anwendbare Transferregeln und
+   gewählte Projektregion; Vercel-DPA nennt Vercel Inc. und gilt laut
+   Text für Pro/Enterprise; Googles Workspace Data Processing Amendment
+   und Resends DPA (US-Hauptverarbeitung, EU-SCC) sind dokumentiert.
+   Shopify-DPA erlaubt Verarbeitung durch globale Affiliates und
+   Subprozessoren, darunter Singapore und Canada. **Offen:** tatsächlich
+   anwendbare Vertragsgesellschaft, Kontoregion und Transfergarantie je
+   Poise-Konto/Produkt. Die bei letzter Prüfung bestätigte Shopify-
+   EU-Datenregion ist keine Zusicherung ausschließlich europäischer
+   Verarbeitung.
+- **F9 – Widerrufs-/Löschprozess (teilweise beantwortet):** Eingang
+   über hallo@mypoise.de und Bearbeitung durch die Geschäftsführung sind
+   bestätigt. Eine feste Vertretung und der organisatorische Nachweis
+   der Monatsfrist bleiben offen.
+- **F10 – Speicherfristen:** Die fachlichen Vorschläge in Abschnitt 6
+   des [organisatorischen Löschkonzepts](./loeschkonzept-organisatorisch.md)
+   sind noch nicht als verbindliche Fristen freigegeben; Rechts- und
+   Steuerberatung sowie Umsetzbarkeit müssen sie bestätigen.
 
 ### Shop
 
-- **F11 – Shopify-Konfiguration:** Sind Kundenkonten aktiv? Wo gibt es
-  die Newsletter-Anmeldung im Shop? Sind personalisierte Werbung /
-  Shopify-Audiences / Analyse-Apps aktiviert? Wie sind Kreditkarte und
-  Klarna konkret angebunden (Shopify Payments)?
+- **F11 – Shopify-Konfiguration (teilweise beantwortet):** EU-Store-
+   Datenregion war bei letzter Prüfung gesetzt; Network Intelligence war
+   aktiviert. Zahlungsarten sind bestätigt. Offen sind Kundenkonten,
+   Newsletterformular/-listen, Werbe-/Analysefunktionen, tatsächliche
+   Kreditkarten-/Klarna-Anbindung und die jeweilige Datenübermittlung.
 
 ### Verträge und Produkt
 
@@ -143,22 +183,22 @@ Wiederbuchung); Kontroll-Läufe Februar/April.
    Fachperson vorgesehen; das tatsächliche Unterzeichnungsdatum wird
    nicht zurückdatiert. Noch offen sind das Geltungsdatum der AGB und
    das allgemeine Inkrafttretensdatum der Kooperationsverträge.
-- **F13 – Qualifikations-/Rollenbonus (Abweichung A2):** Soll die
-  Reihenfolge künftig ausschließlich nach Themenübereinstimmung
-  sortieren (Empfehlung; entspricht Ziel-Fassung) oder sollen
-  Qualifikationsmerkmal/Ausbildungsrolle als transparente,
-  nicht gesundheitsdatenbasierte Kriterien erhalten bleiben (dann
-  AGB-/Erklärungstexte erweitern)?
+- **F13 – Themenorientierung (entschieden):** ausschließlich
+   themenbezogene Orientierung; keine diagnose- oder belastungsbasierten
+   Faktoren und keine fachliche Eignungsbewertung. Die technischen
+   Anpassungen laufen separat auf dem Feature-Branch.
 - **F14 – Pflichtangaben:** Genügt künftig eine
   Volljährigkeitsbestätigung statt des Geburtsdatums? Dürfen Anschrift
   und Beschäftigungsgrad erst später (für die Rechnungsstellung)
   erhoben werden? (Abstimmung mit Arbeitspaket 4 nötig.)
 - **F15 – Supervision:** Verbindliche Regel, dass Fallbesprechungen nur
   anonymisiert erfolgen? Werden Teilnahmedaten erfasst?
-- **F16 – AVV-Konditionen:** 48-Stunden-Meldefrist bei
-  Datenschutzverletzungen ok? Audit-Modalitäten (14 Tage Ankündigung,
-  eigene Kosten) ok? Bestätigung, dass sevDesk **nicht** für
-  Honorarrechnungen der Fachpersonen an Klient:innen verwendet wird.
+- **F16 – AVV-Konditionen (entschieden):** unverzügliche Meldung,
+   spätestens 48 Stunden nach Bekanntwerden; reguläre Audits mit
+   14 Tagen Vorankündigung, dringende Fälle ausgenommen; strukturierter
+   sicherer Export binnen 30 Tagen als organisatorisches Ziel, sofern
+   umsetzbar. sevDesk dient ausschließlich Poise-eigenen Rechnungen,
+   nicht Klient:innen-Honorarrechnungen der Fachpersonen.
 - **F17 – Gruppenangebote:** Werden Gruppenangebote derzeit über die
   Plattform angeboten (vermutlich nein)?
 - **F18 – Erinnerungs-E-Mails:** Ist der tägliche
@@ -211,13 +251,17 @@ Versand):
 
 1. **AGB-Bestätigungs-Checkbox** im Anfrageformular mit versioniertem
    Nachweis (fehlt produktiv vollständig).
-2. **Score-Bereinigung A1** (Leidensdruck-/Diagnosefaktor entfernen)
-   und **A3** (vollständige Liste) – sonst widersprechen AGB § 5/§ 10
-   dem tatsächlichen Verhalten. Bei Entscheidung F13 „entfernen“ auch
-   A2.
-3. **Getrennte Einwilligungen** (AGB / Datenschutz / Art. 9 / optional
-   Newsletter) mit versionierter Nachweisspeicherung; neuer
-   Einwilligungstext der Ziel-Fassung C.1.
+2. **Rein thematische Orientierungslogik**: Belastungs-/Diagnosefaktoren,
+   Ausbildungsrollen-Bonus und internes Qualifikationsranking entfernen;
+   vollständige Liste verfügbarer Fachpersonen zeigen und direkte Auswahl
+   ohne Themenangabe ermöglichen; Themenbestand an das außerheilkundliche
+   Beratungsangebot der AGB anpassen.
+3. **Getrennte, versionierte Nachweise**: AGB-Bestätigung,
+   Datenschutzhinweis-Kenntnisnahme, ausdrückliche Einwilligung zur
+   Themenorientierung und separate freiwillige ausdrückliche Einwilligung
+   für persönliche Situationsangaben/Weitergabe. Die Themeneinwilligung
+   muss vor Speicherung und Scoreberechnung vorliegen; die
+   Situationseinwilligung vor Eingabe/Verarbeitung dieser Angaben.
 4. **Anlage-B-Abrechnungslogik** (AT, fix je Termin) inklusive
    fee-freier Einheiten und Vertragskonditionsauflösung je
    Leistungsdatum – spätestens vor der ersten Quartalsabrechnung unter
@@ -225,12 +269,12 @@ Versand):
    Übergangsabrechnung (Übergangsbestimmung Nr. 5).
 5. **Kooperationsstatus-Dokumentation in Poise Connect** (§ 3.3) –
    produktiv nehmen oder übergangsweise in Textform führen.
-6. **Veröffentlichung der Ist-Datenschutzerklärung** (sofort nach
-   F-Antworten + Anwaltsprüfung, unabhängig von allem anderen) und am
-   Umstellungstag Ersetzung durch die Ziel-Fassung.
+6. **Veröffentlichung der Ist-Datenschutzerklärung** nach Abschluss der
+   offenen Tatsachenprüfung und anwaltlicher Prüfung; am Umstellungstag
+   durch die Ziel-Fassung ersetzen.
 
-**Kurzfristig unabhängig empfohlen** (siehe Abschnitt 2): Pflichtcharakter
-von Leidensdruck/Diagnose im bestehenden Formular aufheben.
+Die Entfernung gesundheitsbezogener Rankingfaktoren ist entschieden und
+Teil der technischen Umsetzung, keine offene Produktentscheidung.
 
 ### Technische Änderungen – können **nach** Inkrafttreten erfolgen
 
@@ -263,17 +307,39 @@ von Leidensdruck/Diagnose im bestehenden Formular aufheben.
 5. Die Q4-Abrechnung kann Mitte Januar 2027 manuell durchgeführt werden.
    Technische Abrechnungsautomatisierung ist zurückgestellt.
 
-## 8. Empfohlene Reihenfolge
+## 8. Einzige operative Freigabeliste
 
-1. Fragenkatalog (Abschnitt 3) beantworten – überwiegend Ablesen aus
-   WordPress-, Shopify- und Anbieter-Dashboards plus vier
-   Produktentscheidungen (F12–F15).
-2. Paket an die Kanzlei: beide Datenschutzerklärungen, AGB, KoopV mit
-   Anlagen A/B, Übergangsbestimmungen, AVV mit Anlagen, Rollenmatrix,
-   Fristvorschläge, Bewertung Abschnitt 2; parallel Steuerfragen
-   (Abschnitt 5) an die Steuerberatung.
-3. Nach Freigaben: Ist-Datenschutzerklärung veröffentlichen;
-   Kooperationsvertrag + AVV mit Vertragsbeginn F12 versenden; AGB mit
-   Geltungsdatum F12 veröffentlichen.
-4. Mindestanpassung Formular (Pflichtcharakter Leidensdruck/Diagnose)
-   kurzfristig; übrige Technik gemäß Abschnitt 6 bis zum Stichtag F12.
+**Zwingend vor Versand oder Veröffentlichung:**
+
+- Betreiberin bestätigt F1 (Verantwortlichkeitsverteilung, Shop-Impressum,
+  Datenschutzbeauftragte:r) und F9 (Vertretung/Monatsfrist).
+- F2–F5 und F11: tatsächliche Website-/Shop-Transfers, Tracking,
+  ActiveCampaign-Abmeldung, Klaviyo-Restbestand/Automationen und aktive
+  weitere Dienste technisch bzw. in den Konten verifizieren; nur belegte
+  Vorgänge in die Datenschutzerklärung aufnehmen.
+- F6–F8: Videodienst, Vercel-/Supabase-/Resend-Retention, Kontotarife,
+  Vertragsgesellschaften, Regionen, Transfergrundlagen und
+  KI-Datennutzung anhand der konkreten Konten bestätigen.
+- F10: Lösch- und Aufbewahrungsfristen rechtlich/steuerlich freigeben.
+- F12: allgemeines Inkrafttretensdatum des Kooperationsvertrags und
+  Geltungsdatum der AGB festlegen; Anlage C erlaubt den Vergütungsbeginn
+  ab 1. Oktober 2026 nur mit individueller ausdrücklicher Zustimmung.
+- F14/F15/F17–F19 und die AVV-Rollenmatrix durch Betreiberin/Kanzlei
+  klären, soweit für die tatsächlich angebotenen Funktionen und den
+  Vertragsversand relevant.
+- Kanzlei prüft AGB, Ist-/Ziel-Datenschutzerklärung, KoopV, AVV,
+  Übergang, Einwilligungstexte, Art.-26-Rollen und Übergangsrisiko;
+  Steuerberatung bestätigt die in Abschnitt 5 genannten Fragen.
+
+**Zwingend vor Inkrafttreten der AGB bzw. Ziel-Fassung, nicht vor bloßem
+Versand:** AGB-Checkbox mit Zeit-/Versionsnachweis; getrennte Consent-
+Scopes; rein thematische Sortierung ohne Gesundheits-/Eignungsfaktoren;
+vollständige Coachliste und direkte Auswahl; neue Themenliste; technische
+und rechtliche Abnahme der Änderungen. Keine Migration wird automatisch
+angewendet.
+
+**Spätere Optimierungen:** automatisierter sicherer Export, clientreferenz-
+freie Quartalsaggregate, Löschautomatisierung und Administrationsbereich
+für Datenbereinigung. Der bis dahin zugesagte Export binnen 30 Tagen ist
+ein organisatorisches Ziel und vor Vertragsversand auf Umsetzbarkeit zu
+bestätigen.

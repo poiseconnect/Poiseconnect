@@ -35,8 +35,10 @@ Firmenbuchnummer: FN 591128 g
 
 **[F1: Alleinverantwortlichkeit für alle drei Bereiche bestätigen; das
 Shop-Impressum nennt eine abweichende Bezeichnung/Anschrift für die
-Inhaltsverantwortung. Bestätigen, dass kein:e Datenschutzbeauftragte:r
-bestellt ist beziehungsweise Kontaktdaten ergänzen.]**
+Inhaltsverantwortung. Die Bearbeitung von Datenschutzanfragen und
+Datenschutzmeldungen erfolgt über hallo@mypoise.de durch die
+Geschäftsführung; eine feste Vertretung ist noch nicht benannt.
+Bestätigen, ob ein:e Datenschutzbeauftragte:r bestellt ist.]**
 
 Poise stellt selbstständig tätigen Fachpersonen (psychologische
 Berater:innen und Coaches) digitale, technische, administrative,
@@ -74,18 +76,25 @@ insbesondere:
 
 | Dienstleister | Funktion |
 |---|---|
-| Supabase | Datenbank und Backend **[F8: Vertragseinheit und Serverregion bestätigen]** |
-| Vercel | Hosting der Anwendung **[F8]** |
-| Google (Google Calendar) | Kalenderintegration und Terminverwaltung **[F8]** |
-| Resend | E-Mail-Versand (Bestätigungen, Erinnerungen, Nachrichten) **[F8]** |
-| sevDesk | Rechnungssoftware für die eigene Abrechnung von Poise gegenüber den Fachpersonen |
+| Supabase | Datenbank und Backend; DPA laut Betreiberin eingebunden. Gewählte Projektregion und Vertragskonto prüfen **[F8]** |
+| Vercel | Hosting der Anwendung; Laufzeit-Log-Retention hängt laut Anbieter von Tarif und Observability-Plus-Status ab **[F7/F8]** |
+| Google (Google Calendar) | Kalenderintegration und Terminverwaltung; anwendbare Google-Vertragsbedingungen prüfen **[F8]** |
+| Resend | E-Mail-Versand; DPA nennt primäre Verarbeitung in den USA und EU-Standardvertragsklauseln **[F7/F8]** |
+| sevDesk | Rechnungssoftware ausschließlich für Poise-eigene Rechnungen, nicht für Klient:innen-Honorarrechnungen der Fachpersonen |
 
 Für Übermittlungen außerhalb des Europäischen Wirtschaftsraums benennen
 wir Empfängerländer und Transfergrundlage (Angemessenheitsbeschluss,
 Standardvertragsklauseln, gegebenenfalls ergänzende Maßnahmen); eine
 Kopie geeigneter Garantien kann über den Kontakt in Abschnitt 1
 angefordert werden. **[F8: je Anbieter Empfängerland und
-Transfermechanismus bestätigen; keine Garantie ungeprüft zusichern.]**
+Transfermechanismus anhand des tatsächlich anwendbaren Kontovertrags
+bestätigen; keine Garantie ungeprüft zusichern.]** Supabases DPA knüpft
+Transferpflichten an die anwendbaren Datenschutzgesetze und die
+gewählte Projektregion. Das öffentliche DPA von Vercel bezeichnet
+Vercel Inc. als Vertragspartei für Enterprise-/Pro-Kunden. Das
+Google-Workspace Data Processing Amendment gilt nur, soweit es für
+unser konkretes Google-Produkt und Konto anwendbar ist. Anbieter-
+Dokumentation ersetzt nicht die Prüfung der jeweiligen Kontoeinstellung.
 
 ### 4. Ihre Rechte
 
@@ -118,8 +127,14 @@ Beim Aufruf der Website werden insbesondere IP-Adresse, Zeitpunkt,
 aufgerufene Seite sowie Browser- und Geräteinformationen verarbeitet, um
 die Website bereitzustellen und sicher zu betreiben. Die Website basiert
 auf WordPress und Elementor; Hostingdienstleister ist Raidboxes.
-Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (zuverlässiger und sicherer
-Betrieb). Speicherdauer der Logdaten: **[F7]**.
+Complianz Premium und Burst Statistics sind laut Betreiberin aktiv;
+OMGF ist zur lokalen Bereitstellung von Google Fonts installiert und
+integriert. **[F2: tatsächliche lokale Bereitstellung und externe
+Netzwerkanfragen verifizieren.]** Rechtsgrundlage: Art. 6 Abs. 1 lit. f
+DSGVO (zuverlässiger und sicherer Betrieb). Für Sicherheitslogs ist
+eine maximale Aufbewahrung von 90 Tagen angestrebt; die technische
+Umsetzung und konkrete Hosting-Retention sind noch nicht bestätigt
+(F7).
 
 Bei Kontaktaufnahme per Formular, E-Mail oder Telefon verarbeiten wir
 Kontaktdaten und Nachrichteninhalt zur Bearbeitung. Rechtsgrundlage:
@@ -133,24 +148,39 @@ Für den Newsletter verarbeiten wir E-Mail-Adresse, gegebenenfalls Name
 sowie Einwilligungs- und Abmeldedaten über den Dienstleister
 **ActiveCampaign**. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1
 lit. a DSGVO, § 174 TKG 2021); Sie können sich jederzeit über den
-Abmeldelink abmelden. Speicherung: bis zum Widerruf und danach nur für
-Nachweis- und Sperrzwecke. **[F3: Formulare, Double-Opt-in, Tracking und
-Fristen bestätigen.]** Historische Newsletter-Kontakte aus dem früher
-eingesetzten Dienst Klaviyo: **[F4: Fortbestand, Löschung oder
-Migration bestätigen.]**
+Abmeldelink abmelden. Die Master Contact List und aktives Double-Opt-in
+sind bestätigt. Öffnungs- und Klicktracking, konkrete Formulare,
+Sperrlisten und Aufbewahrungsfristen sind noch zu verifizieren.
+Newsletter-Anmeldungen in Poise Connect sind deaktiviert. Klaviyo wurde
+abgelöst; das WordPress-Plugin ist deaktiviert, die Shopify-App ist
+jedoch noch installiert. Ob dort noch Kontakte oder Automationen
+bestehen, ist offen; eine tatsächliche Übermittlung wird nicht
+unterstellt.
 
 ### B.3 Cookies, Analyse und externe Inhalte
 
 Für Betrieb und Einstellungen können technisch notwendige Cookies
 eingesetzt werden. Für optionale Analyse, Werbung oder externe Inhalte
 holen wir, soweit erforderlich, vorab Ihre Einwilligung ein (§ 165
-Abs. 3 TKG 2021; Art. 6 Abs. 1 lit. a DSGVO). **[F2: tatsächlich aktive
-Dienste – Consent-Verwaltung (Complianz), Statistik (Burst),
-Schriftarten (lokal/Google Fonts), reCAPTCHA, eingebettete
-YouTube-/Social-Inhalte – einzeln bestätigen; nur Bestätigtes
-veröffentlichen.]** **[F5: weitere digitale Angebote (ManyChat, OnePage,
-Zapier, ablefy, WebinarJam, Zoom) nur bei bestätigtem aktivem Einsatz
-aufnehmen.]**
+Abs. 3 TKG 2021; Art. 6 Abs. 1 lit. a DSGVO). Complianz Premium ist
+aktiv und enthält Integrationen für ActiveCampaign, Google Fonts,
+reCAPTCHA, YouTube, Instagram, TikTok und Pinterest. Platzhalter für
+reCAPTCHA sowie YouTube-, Instagram- und TikTok-Einbettungen sind
+aktiviert. Die ausdrückliche reCAPTCHA-Blockierung vor Einwilligung im
+Complianz-Assistenten ist deaktiviert; die tatsächliche Wirkung der
+Platzhalter ist technisch zu verifizieren. Pinterest ist integriert,
+ein Platzhalter dafür ist nicht bestätigt.
+Burst Statistics ist aktiv und in Complianz integriert. Ein Website-
+Scan erkannte Google Analytics und 135 Cookies; in Complianz ist
+Google Analytics ausgewählt, aber ohne hinterlegte Tracking-ID.
+Google Consent Mode V2 ist deaktiviert; Google-Ads-Conversion- und
+Floodlight-IDs sind nicht hinterlegt. Elementor Forms und WPForms
+werden nicht mehr genutzt. Diese Plugin-/Scan-Einstellungen belegen
+für sich allein weder einen aktiven Pixel noch eine Datenübermittlung.
+Tatsächliche Pixel-Aktivität, externe Font-Abrufe und wirksame
+Blockierung vor Einwilligung sind noch technisch zu verifizieren.
+Weitere Dienste (ManyChat, OnePage, Zapier, ablefy, WebinarJam, Zoom)
+sind nicht als aktiv bestätigt.
 
 ## C. Poise Connect (app.mypoise.de)
 
@@ -293,7 +323,8 @@ Gesundheitsbezug erkennen lassen.
 
 Empfänger sind zuständige Mitarbeitende, die beteiligte Fachperson sowie
 Google Calendar (Termindaten) und Resend (Bestätigungs- und
-Erinnerungs-E-Mails). Inhaltliche Angaben zu Ihrer Situation werden
+Erinnerungs-E-Mails; Resend nennt in seiner DPA primäre Verarbeitung in
+den USA und EU-Standardvertragsklauseln). Inhaltliche Angaben zu Ihrer Situation werden
 nicht in Kalendereinträge übernommen. **[F6: eingesetzten Videodienst
 für Onlinegespräche bestätigen und ergänzen.]**
 
@@ -331,8 +362,10 @@ quartalsweise Abrechnung der Plattformleistungen verarbeitet Poise als
 Verantwortliche die hierfür erforderlichen Daten der durchgeführten
 kostenpflichtigen Sitzungen (Termin, Dauer, Honorar, Provisions- bzw.
 Service-Fee-Betrag, Abrechnungsstatus, Rechnungsreferenzen). Kostenlose
-Erstgespräche bleiben unberücksichtigt. Empfänger können Steuerberatung
-und sevDesk sein. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b und lit. c
+Erstgespräche bleiben unberücksichtigt. sevDesk wird ausschließlich für
+Poise-eigene Rechnungen eingesetzt, nicht für Honorarrechnungen der
+Fachpersonen an Klient:innen. Empfänger können Steuerberatung und
+sevDesk sein. Rechtsgrundlagen: Art. 6 Abs. 1 lit. b und lit. c
 DSGVO. Für Rechnungen und Buchhaltungsbelege gilt grundsätzlich die
 siebenjährige Aufbewahrungsfrist des § 132 BAO. **[Steuerlich zu
 bestätigen: betroffene Felder und Fristbeginn.]**
@@ -343,9 +376,14 @@ Für Anmeldung und Betrieb der Anwendung werden technisch notwendige
 Speicherungen (Session-/Authentifizierungsdaten) verwendet. Eine
 Newsletter-Anmeldung über Poise Connect ist derzeit **deaktiviert**.
 Terminbezogene E-Mails (Bestätigungen, Erinnerungen) sind keine Werbung.
-Serverprotokolle werden datensparsam geführt; vollständige
-Anfrageinhalte und Gesundheitsangaben werden nicht protokolliert.
-Speicherdauer der Protokolle und Backups: **[F7]**.
+Die konkrete Protokollierung produktiver Funktionen ist noch zu
+verifizieren. Für Sicherheitslogs ist eine maximale Aufbewahrung von
+90 Tagen angestrebt; die technische Umsetzung und tatsächliche
+Vercel-Retention sind offen. Supabase veröffentlicht tägliche
+Backupfenster von 7 Tagen (Pro), 14 Tagen (Team) und bis zu 30 Tagen
+(Enterprise); Tarif und PITR-Status des Poise-Projekts sind nicht
+bestätigt. Resends konkrete Aufbewahrungsfrist ist kontospezifisch zu
+prüfen.
 
 ## D. Onlineshop shop.mypoise.de
 
@@ -356,7 +394,9 @@ Geräte- und Browserdaten sowie Nutzungsinformationen verarbeitet, um den
 Shop bereitzustellen und abzusichern. Für Warenkorb und ein
 gegebenenfalls angelegtes Kundenkonto werden ausgewählte Produkte,
 Kontaktdaten und Kontoeinstellungen verarbeitet. Rechtsgrundlagen:
-Art. 6 Abs. 1 lit. b und lit. f DSGVO. **[F11: Kundenkonten und
+Art. 6 Abs. 1 lit. b und lit. f DSGVO. Das Shop-Datenhosting war bei
+der letzten Kontoprüfung in der EU konfiguriert; dies belegt keine
+ausschließlich europäische Verarbeitung. **[F11: Kundenkonten und
 Speicherfristen bestätigen.]**
 
 ### D.2 Bestellung, Zahlung, Rechnung und Versand
@@ -371,11 +411,13 @@ Angebotene Zahlungsarten: PayPal, Kreditkarte, Klarna – abgewickelt
 über Shopify Payments beziehungsweise den jeweiligen
 Zahlungsdienstleister. PayPal (Europe) S.à r.l. et Cie, S.C.A. und
 Klarna verarbeiten Zahlungsdaten für eigene Zwecke in eigener
-Verantwortung. **[F11: konkrete Anbindung von Kreditkarte/Klarna in
-Shopify Payments und Vertragsgesellschaften bestätigen.]**
+Verantwortung. Die Zahlungsarten sind bestätigt; die konkrete technische
+Anbindung in Shopify Payments und Vertragsgesellschaften sind noch zu
+prüfen.
 
 Für die Abwicklung werden Bestell- und Versanddaten an Billbee
-(Auftragsabwicklung) **[F11: Anbindung und Datenumfang bestätigen]**
+(Auftragsabwicklung; Relevanz bestätigt, konkrete Anbindung und
+Datenumfang kontospezifisch zu prüfen)
 und an unseren Fulfillmentdienstleister übermittelt: Entwicklungsbüro
 für Ökologischen Landbau und Innovation GmbH, Am Holzweg 4,
 39615 Zehrental OT Lindenberg, Deutschland.
@@ -390,8 +432,12 @@ Shopify stellt die Shopplattform bereit und verarbeitet dabei
 Informationen über Besuche, Bestellungen und Konten; für bestimmte
 eigene Zwecke ist Shopify selbst verantwortlich (siehe
 [Shopify-Datenschutzrichtlinie](https://www.shopify.com/legal/privacy/app-users)).
-**[F11: aktivierte Shopify-Funktionen, personalisierte Werbung und
-Analyse bestätigen; nur Bestätigtes veröffentlichen.]**
+Shopify Network Intelligence war bei der letzten Kontoprüfung aktiviert.
+Shopifys DPA beschreibt globale Transfers an Affiliates und
+Subprozessoren, unter anderem in Singapore und Canada. Konkrete
+Datenflüsse und anwendbare Transfergrundlagen sind kontospezifisch zu
+prüfen. Kundenkonten, personalisierte Werbung, Shopify Audiences und
+Analyse-Apps sind noch nicht abschließend bestätigt.
 
 Newsletter im Shop werden über ActiveCampaign versendet (siehe B.2).
 Der Shop verwendet notwendige Cookies für Warenkorb und Sicherheit;

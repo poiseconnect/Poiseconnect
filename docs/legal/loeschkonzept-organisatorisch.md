@@ -19,8 +19,10 @@ erlaubt keine Löschung ohne die in Abschnitt 2 beschriebenen Freigaben.
   eigene Regeln (siehe Datenschutzerklärung, Abschnitte B und D).
 - **Zuständig für Entscheidungen** über Löschungen ist die Betreiberin
   (Geschäftsführung); die Bearbeitung von Betroffenenanfragen läuft
-  über [hallo@mypoise.de](mailto:hallo@mypoise.de) **[F9: Vertretung
-  und Zielfristen bestätigen]**.
+   über [hallo@mypoise.de](mailto:hallo@mypoise.de) durch die
+   Geschäftsführung. Eine feste Vertretung und ein dokumentierter
+   Prozess zur Sicherung der Monatsfrist nach Art. 12 DSGVO sind noch
+   festzulegen.
 - Soweit Poise Daten im Auftrag einer Fachperson verarbeitet
   (Honorarrechnungen, eigenständig gewonnene Klient:innen), richten
   sich Löschung und Rückgabe zusätzlich nach deren Weisungen und der
@@ -71,17 +73,20 @@ nie automatisiert:
 | Anfrage aus operativer Sicht nehmen | Status `papierkorb` setzen | keine Löschung, nur Sichtbarkeit; Schutz vor versehentlicher Weiterbearbeitung |
 | Datenbanklöschung einzelner Datensätze | manuell über den Supabase-SQL-Editor durch die Betreiberin, nach dokumentierter Freigabe, in geprüfter Fremdschlüssel-Reihenfolge (Nachrichten → Recovery → Termine/Slots → Anfrage) | nur nach Prüfung 2.1; vorher Export der gesetzlich aufzubewahrenden Belege; keine `sessions`-Löschung abgerechneter Sitzungen |
 | Kliententermin im Google Calendar löschen | manuell im Kalender der Fachperson/Poise | `POISE VERFÜGBAR` unangetastet; zugehörigen `blocked_slots`-Eintrag mitbehandeln |
-| Klaviyo-Altkontakt löschen/sperren | manuell in Klaviyo **[F4: Bestand bestätigen]** | unabhängige Rechtsgrundlage Newsletter beachten |
+| Klaviyo-Altkontakt löschen/sperren | WordPress-Plugin deaktiviert; Shopify-App noch installiert; Kontakte und Automationen dort vor Löschung/Deaktivierung prüfen **[F4 offen]** | unabhängige Rechtsgrundlage Newsletter beachten; keine Übermittlung allein aus Installation ableiten |
 | ActiveCampaign-Kontakt löschen/sperren | manuell in ActiveCampaign | Sperrliste für Abmeldungen erhalten |
-| Resend-Kopien | Aufbewahrung beim Anbieter prüfen **[F7]**; bereits zugestellte E-Mails sind nicht rückholbar | Grenzen der Löschung gegenüber der betroffenen Person transparent machen |
+| Resend-Kopien | DPA nennt primäre Verarbeitung in den USA und EU-SCC; konkrete Aufbewahrungsfrist im Konto/Vertrag prüfen **[F7]**; bereits zugestellte E-Mails sind nicht rückholbar | Grenzen der Löschung gegenüber der betroffenen Person transparent machen |
 | Fachperson informieren | bei berechtigtem Löschbegehren die beteiligte Fachperson als eigenständige Verantwortliche informieren | keine Löschung ihrer eigenen Kopien behaupten |
 | Antwort an betroffene Person | Ergebnis, Teilablehnungen (mit Grund) und Grenzen (z. B. Backups, Belege) mitteilen | Frist Art. 12 DSGVO |
 
 ### 2.3 Grenzen des manuellen Prozesses
 
 - **Backups:** gelöschte Datensätze können in Datenbanksicherungen bis
-  zum Ablauf der Rotation fortbestehen **[F7: Rotationsdauer
-  bestätigen]**; nach einem Restore ist die Löschung anhand der
+   zum Ablauf der Rotation fortbestehen. Supabase veröffentlicht tägliche
+   Backupfenster von 7 Tagen (Pro), 14 Tagen (Team) und bis zu 30 Tagen
+   (Enterprise); Tarif, PITR-Status und tatsächliche Rotation des
+   Poise-Projekts bleiben **[F7: kontoabhängig zu bestätigen]**. Nach
+   einem Restore ist die Löschung anhand der
   Dokumentation nachzuziehen.
 - **Snapshots:** Quartalsfreigabe-Snapshots enthalten derzeit
   Session-/Anfrage-IDs; sie werden im manuellen Prozess **nicht**
@@ -158,14 +163,15 @@ nicht in die veröffentlichte Datenschutzerklärung übernommen:
 | Abgeschlossene Betreuungen: operative Inhalte, Gesundheits- und Matchingdaten, Nachrichten, Terminzuordnungen | zeitnah nach Abschluss **und** endgültiger Quartalsabrechnung, spätestens zum nächsten Kontrolltermin (Abschnitt 4) | bestätigter Abschluss |
 | Rein organisatorische Termindaten ohne Abrechnungsbezug | 12 Monate | Terminende |
 | Einwilligungs-/Widerrufsnachweise | 3 Jahre | Ende der nachzuweisenden Verarbeitung |
-| Server-/Zugriffsprotokolle | **[F7]** (Zielwert ≤ 90 Tage) | Protokollierung |
-| Datenbank-Backups | Rotation gemäß **[F7]** | Sicherung |
+| Server-/Zugriffsprotokolle | Zielwert maximal 90 Tage; technische Umsetzung und Vercel-Log-Retention sind konto-/tarifabhängig und noch nicht bestätigt **[F7]** | Protokollierung |
+| Datenbank-Backups | Anbieterfenster tarifabhängig; tatsächliche Rotation/PITR gemäß **[F7]** | Sicherung |
 | Belege nach § 132 BAO | 7 Jahre (Abschnitt 5) | Ende des Kalenderjahres |
 
 ## 7. Inkraftsetzung
 
-1. Betreiberin bestätigt die Prozessrollen (Abschnitt 1) und die
-   offenen Angaben F4, F7, F9.
+1. Betreiberin bestätigt die Prozessrollen (Abschnitt 1), die
+   Klaviyo-Restbestände (F4), tatsächliche Provider-Retention (F7) und
+   die Vertretungs-/Fristensicherung (F9).
 2. Rechtsberatung bestätigt die Fristen (Abschnitt 6) und die
    Nachweisregeln; Steuerberatung bestätigt Abschnitt 5.
 3. Danach: Übernahme der bestätigten Fristen in die veröffentlichte

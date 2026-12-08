@@ -151,8 +151,8 @@ zusichern.]**
 3. **Datenschutzverletzungen:** Die Auftragsverarbeiterin meldet der
    Verantwortlichen Verletzungen des Schutzes der im Auftrag
    verarbeiteten personenbezogenen Daten unverzüglich nach
-   Bekanntwerden, spätestens innerhalb von **[Vorschlag: 48 Stunden –
-   F16 bestätigen]**, per E-Mail an die hinterlegte Kontaktadresse der
+   Bekanntwerden, spätestens innerhalb von **48 Stunden nach
+   Bekanntwerden**, per E-Mail an die hinterlegte Kontaktadresse der
    Verantwortlichen. Die Meldung enthält, soweit bekannt: Art der
    Verletzung, betroffene Datenkategorien und ungefähre Zahl der
    betroffenen Personen und Datensätze, wahrscheinliche Folgen sowie
@@ -168,8 +168,10 @@ zusichern.]**
    keine gesetzliche Aufbewahrungspflicht der Auftragsverarbeiterin
    besteht. Bis zur Bereitstellung einer Exportfunktion in Poise Connect
    erfolgt der Export als manuell erstellter, strukturierter Datenauszug
-   (z. B. CSV) innerhalb von **[Vorschlag: 30 Tagen]** nach
-   Vertragsende; die Übergabe erfolgt nur nach Identitäts- und
+   (z. B. CSV) grundsätzlich innerhalb von **30 Tagen** nach
+   Vertragsende, sofern dies technisch und organisatorisch umsetzbar
+   ist. Ist dies nicht möglich, stimmen die Parteien rechtzeitig einen
+   geeigneten sicheren Ablauf ab. Die Übergabe erfolgt nur nach Identitäts- und
    Berechtigungsprüfung über einen gesicherten Übertragungsweg.
 2. Daten, die Poise als eigenständige Verantwortliche für die eigene
    Service-Fee-Abrechnung und gesetzliche Belege benötigt, bleiben von
@@ -188,11 +190,14 @@ zusichern.]**
 2. Sie ermöglicht und unterstützt Überprüfungen – einschließlich
    Inspektionen – durch die Verantwortliche oder beauftragte Prüfer:innen
    in angemessenem Umfang nach vorheriger Ankündigung in Textform mit
-   einer Frist von mindestens **[Vorschlag: 14 Tagen]**. Überprüfungen
-   erfolgen grundsätzlich durch Beantwortung schriftlicher Anfragen und
+   einer Frist von mindestens **14 Tagen**. Bei konkretem dringendem
+   Anlass, insbesondere bei einer Datenschutzverletzung oder behördlichen
+   Anordnung, gilt diese Frist nicht; die Parteien stimmen den Zugang
+   unverzüglich ab. Überprüfungen erfolgen grundsätzlich durch
+   Beantwortung schriftlicher Anfragen und
    Vorlage geeigneter Nachweise; Vor-Ort-Inspektionen nur bei konkretem
    Anlass. Jede Partei trägt die eigenen Kosten; Prüfer:innen sind zur
-   Vertraulichkeit zu verpflichten. **[F16: Modalitäten bestätigen.]**
+   Vertraulichkeit zu verpflichten.
 
 ## § 12 Schlussbestimmungen
 
@@ -208,44 +213,54 @@ zusichern.]**
 
 Grundlage: dokumentiertes
 [Sicherheits- und Datenschutzkonzept](../security.md) und technische
-Architektur von Poise Connect. **[Vor Versand durch die Betreiberin
-bestätigen, dass alle genannten Maßnahmen aktuell umgesetzt sind; keine
-nicht verifizierte Maßnahme zusichern.]**
+Architektur von Poise Connect. Die nachfolgenden technischen Punkte
+beziehen sich auf den dokumentierten Repository-Stand; sie bestätigen
+nicht automatisch die produktive Konfiguration oder Anbieter-Konten.
 
 1. **Zugangs- und Zugriffskontrolle**
-   - Authentifizierung aller Dashboard- und API-Zugriffe; Vergabe von
-     Berechtigungen nach dem Least-Privilege-Prinzip.
-   - Rollenbasierte Trennung (Fachperson/Administration); Fachpersonen
-     sehen ausschließlich die ihnen zugeordneten Vorgänge
-     (Mandanten-/Coachtrennung, Row Level Security in der Datenbank).
-   - Kein direkter Datenbankzugriff aus dem Browser auf Abrechnungs-
-     und Vertragsdaten; sicherheitskritische Operationen ausschließlich
-     serverseitig.
+    - Geschützte Intake-Routen prüfen vor Verarbeitung sensibler
+       Anfragefelder einen aktiven serverseitigen Einwilligungsnachweis.
+    - Die Repository-Migration für `anfrage_health_data_consents`
+       aktiviert RLS und sieht Tabellenzugriffe über `service_role` vor;
+       der tatsächliche produktive Migrationsstand und Grants sind separat
+       zu bestätigen.
+    - Authentifizierungs-, Rollen- und Coach-Trennung sind in API-Routen
+       und Datenbankregeln umgesetzt; die Produktivkonfiguration ist vor
+       Versand anhand des Zielschemas und der Rollen zu bestätigen.
 2. **Übertragungskontrolle**
-   - Transportverschlüsselung (TLS) für sämtliche Verbindungen zwischen
-     Browser, Anwendung, Datenbank und eingesetzten Dienstleistern.
+    - Anwendung und Provider verwenden HTTPS-Endpunkte. TLS-Konfiguration,
+       Zertifikatskette und vollständige Abdeckung aller Anbieterstrecken
+       sind anhand der jeweiligen Produktivkonten zu bestätigen.
 3. **Datenminimierung und Vertraulichkeit**
    - Keine Speicherung therapeutischer oder psychologischer
-     Sitzungsnotizen in Poise Connect.
+       Sitzungsnotizen oder Gesprächsaufzeichnungen in Poise Connect
+       (Betreiberbestätigung).
    - Keine inhaltlichen Angaben zur persönlichen Situation in
      Kalendereinträgen und Terminbestätigungen.
-   - Serverprotokolle ohne vollständige Request-Bodies; E-Mail-Adressen,
-     Telefonnummern, Anschriften, Freitext-Anliegen, Diagnosen, Tokens
-     und Meeting-Links werden nicht protokolliert oder maskiert.
-   - Tests und Vorschauumgebungen ausschließlich mit künstlichen Daten.
+    - Der Einwilligungsbeleg speichert im Repository-Design nur den Hash
+       des zufälligen Tokens, Textversion, Erteilungszeit und Anfragebezug;
+       der Token-Klartext wird nicht in dieser Tabelle gespeichert.
+    - Die Consent-Route protokolliert generische Fehler statt
+       Formularinhalte. Eine vollständige Prüfung aller produktiven Logs
+       und Routen steht noch aus; eine pauschale Nichtprotokollierung
+       einzelner Datenfelder wird nicht zugesichert.
+    - Testdaten sollen künstlich sein; organisatorische Einhaltung in
+       allen Vorschauumgebungen ist zu bestätigen.
 4. **Schlüssel- und Zugangsdatenverwaltung**
-   - Zugangsschlüssel ausschließlich als geschützte Umgebungsvariablen;
-     keine Schlüssel in Quellcode, Dokumentation oder Logs.
-   - Dokumentierter Prozess bei Verdacht auf kompromittierte Schlüssel
-     (sofortiger Widerruf, Rotation, Prüfung, Meldepflichtprüfung).
+    - Server-Routen beziehen Providerzugänge aus Umgebungsvariablen;
+       keine konkreten Secret-Werte werden in dieser Vereinbarung
+       dokumentiert.
+    - Zugriff, Rotation und Vorfallprozess für produktive Secrets sind
+       durch die Betreiberin zu bestätigen.
 5. **Verfügbarkeit und Wiederherstellbarkeit**
-   - Dokumentiertes Sicherungs- und Wiederherstellungsverfahren der
-     Datenbank; Wiederherstellungen nur kontrolliert und dokumentiert.
-     **[F7: Backup-Rotation und -Fristen bestätigen.]**
+    - Anbieter-Backupfenster sind tarifabhängig. Tatsächlicher Tarif,
+       PITR-/Backup-Konfiguration, Rotation und Wiederherstellungstests
+       des Poise-Projekts sind nicht bestätigt und vor Versand bzw.
+       Inkrafttreten nachzuweisen.
 6. **Auftragskontrolle und Änderungsprozess**
-   - Änderungen am System über getrennte Branches, Review, Preview-
-     Umgebung und kontrollierte Freigabe in die Produktion; keine
-     automatischen Produktionsänderungen durch KI-Systeme.
+    - Änderungen am System werden im Repository auf getrennten Branches
+       vorgenommen und kontrolliert freigegeben. Produktive Freigabe- und
+       Reviewberechtigungen bleiben organisatorisch zu bestätigen.
    - Unterauftragsverarbeiter nur gemäß § 7 und Anlage 2.
 7. **Organisatorische Maßnahmen**
    - Vertraulichkeitsverpflichtung der zur Verarbeitung befugten
@@ -254,30 +269,40 @@ nicht verifizierte Maßnahme zusichern.]**
 
 ## Anlage 2 – Unterauftragsverarbeiter bei Vertragsschluss
 
-**[F8: Je Anbieter Vertragsgesellschaft, Sitz, Verarbeitungsregion und
-Transfermechanismus vor Versand bestätigen – ablesbar aus den
-jeweiligen Vertrags-/Kontoeinstellungen; keine Angabe ungeprüft
-zusichern.]**
+Öffentliche Anbieterunterlagen wurden am 7. Dezember 2026 geprüft.
+Die jeweilige Vertragsgesellschaft, Region und Transferoption des
+Poise-Kontos sind vor Unterzeichnung anhand des konkreten Kontovertrags
+zu bestätigen; öffentliche Anbietertexte ersetzen diese Prüfung nicht.
 
 | Unterauftragsverarbeiter | Funktion | Sitz/Region | Transfergrundlage |
 |---|---|---|---|
-| Supabase – [Gesellschaft bestätigen] | Datenbank und Backend (Hosting der Auftragsdaten) | [Region bestätigen] | [bestätigen] |
-| Vercel – [Gesellschaft bestätigen] | Hosting der Anwendung | [bestätigen] | [bestätigen] |
-| Google – [Gesellschaft bestätigen] | Google Calendar (Termindaten) | [bestätigen] | [bestätigen] |
-| Resend – [Gesellschaft bestätigen] | E-Mail-Versand (u. a. Rechnungsversand der Verantwortlichen) | [bestätigen] | [bestätigen] |
+| Supabase | Datenbank und Backend (Hosting der Auftragsdaten) | Projektregion kontospezifisch; Vertragsgesellschaft im Konto prüfen | DPA und anwendbare Transferregeln; konkrete Grundlage je Konto prüfen |
+| Vercel Inc. (laut DPA für Pro-/Enterprise-Kunden) | Hosting der Anwendung | Projekt-/Runtime-Region kontospezifisch | DPA/Subprozessoren und anwendbare SCCs laut Vertrag prüfen |
+| Google | Google Calendar (Termindaten) | Anwendbares Google-Produkt und Region kontospezifisch | Workspace Data Processing Amendment nur falls auf das konkrete Konto anwendbar |
+| Resend | E-Mail-Versand (u. a. Rechnungsversand der Verantwortlichen) | DPA nennt primäre Verarbeitung in den USA | DPA enthält EU-SCC; tatsächliche Übermittlungen und Ergänzungsmaßnahmen prüfen |
 
-sevDesk ist nach derzeitigem Stand **kein** Unterauftragsverarbeiter im
-Sinne dieser Vereinbarung: Es wird für die eigene
-Service-Fee-Abrechnung von Poise (eigene Verantwortlichkeit)
-eingesetzt, nicht für die Honorarrechnungen der Verantwortlichen an
-ihre Klient:innen. **[F16: bestätigen; andernfalls in die Tabelle
-aufnehmen.]**
+**Öffentliche Primärquellen:** [Supabase DPA](https://supabase.com/legal/dpa),
+[Supabase Backup-Dokumentation](https://supabase.com/docs/guides/platform/backups),
+[Vercel DPA](https://vercel.com/legal/dpa.md),
+[Vercel Runtime-Log-Dokumentation](https://vercel.com/docs/observability/logs),
+[Google Workspace Data Processing Amendment](https://workspace.google.com/terms/dpa_terms.html),
+[Resend DPA](https://resend.com/legal/dpa.md). Anbieter-/Tarifangaben
+wurden zuletzt 7. Dezember 2026 abgerufen; maßgeblich sind die beim
+Vertragsschluss geltenden Anbieterbedingungen.
+
+sevDesk ist nach bestätigter Angabe **kein** Unterauftragsverarbeiter im
+Sinne dieser Vereinbarung: Es wird ausschließlich für Poise-eigene
+Rechnungen eingesetzt, nicht für Honorarrechnungen der Verantwortlichen
+an ihre Klient:innen.
 
 ---
 
 **Offen vor Versand:** anwaltliche Bestätigung der Rollenmatrix (inkl.
 Prüfung, ob für einzelne Vorgänge eine Vereinbarung nach Art. 26 DSGVO
-erforderlich ist); Bestätigung der Anlage-1-Maßnahmen durch die
-Betreiberin; Vervollständigung der Anlage 2 (F8); Bestätigung von
-Meldefrist, Audit-Modalitäten und sevDesk-Einordnung (F16);
-Exportfrist in § 10 Abs. 1.
+erforderlich ist); Bestätigung der tatsächlich eingesetzten
+Anlage-1-Maßnahmen und der produktiven Datenbank-/Providerkonfiguration;
+Prüfung der konkreten Vertragsgesellschaften, Regionen und Transferwege
+in Anlage 2; Bestätigung, dass der manuelle Export innerhalb von 30
+Tagen organisatorisch machbar ist. Meldefrist, Audit-Ausnahme,
+sevDesk-Abgrenzung und bedingtes Exportziel sind Betreiberentscheidungen
+und bereits eingearbeitet.
