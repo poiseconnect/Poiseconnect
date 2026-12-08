@@ -33,6 +33,7 @@ describe("disabled Klaviyo signup", () => {
     expect(source).not.toContain("newsletter_consent");
     expect(source).not.toContain("/api/klaviyo/subscribe");
     expect(source).toContain('fetch("/api/form-submit"');
-    expect(source).toContain("intakeConsentToken: healthDataConsentToken");
+    expect(source).toContain("topicConsentToken:");
+    expect(source).toContain("situationConsentToken:");
   });
 });
