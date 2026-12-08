@@ -1,82 +1,86 @@
 export const MATCHING_TOPICS = [
   {
     key: "partnerschaft_beziehung",
-    label: "Beziehung & Kommunikation",
+    label: "Partnerschaft & Beziehung",
     description:
       "Konflikte, Trennung, Nähe, Kommunikation und Freundschaften",
   },
   {
     key: "beruf_ziele_orientierung",
-    label: "Beruf & persönliche Orientierung",
+    label: "Beruf, Ziele & Orientierung",
     description:
-      "Berufliche Entscheidungen, Ziele und Veränderungen",
+      "Berufliche Entscheidungen, Ziele und persönliche Veränderungen",
   },
   {
     key: "emotionales_essen",
-    label: "Essen & Selbstfürsorge",
+    label: "Essverhalten & Emotionen",
     description:
       "Essgewohnheiten, Gefühle und ein achtsamer Umgang mit sich selbst",
   },
   {
     key: "depressive_verstimmung",
-    label: "Stimmung & Alltag",
+    label: "Innere Leere & Selbstzweifel",
     description:
-      "Stimmung, Antrieb, Erholung und alltägliche Veränderungen",
+      "Gefühl von innerer Leere, Selbstzweifel und wenig Antrieb im Alltag",
   },
   {
     key: "stress",
-    label: "Belastung & Ausgleich",
+    label: "Stress & Überforderung",
     description:
       "Belastende Situationen, Gedankenkreisen und persönliche Balance",
   },
   {
     key: "burnout",
-    label: "Arbeitsbelastung & Erholung",
+    label: "Erschöpfung & Dauerbelastung",
     description:
-      "Hohe Anforderungen, Grenzen setzen und Erholung im Alltag",
+      "Anhaltend hohe Anforderungen, Grenzen setzen und Erholung im Alltag",
   },
   {
     key: "selbstwert_selbstliebe",
     label: "Selbstwert & Selbstliebe",
     description:
-      "Selbstvertrauen, innere Kritiker, Gefühl nicht gut genug zu sein",
+      "Selbstvertrauen stärken, sich selbst annehmen und eigene Stärken entdecken",
   },
   {
     key: "angst_panik",
-    label: "Umgang mit Ängsten",
+    label: "Ängste & innere Unruhe",
     description:
-      "Unsicherheit und belastende Situationen im Alltag",
+      "Sorgen, Anspannung und Unsicherheit in alltäglichen Situationen",
   },
   {
     key: "krankheit_psychosomatik",
-    label: "Wohlbefinden & Lebensveränderungen",
+    label: "Körperliches & seelisches Wohlbefinden",
     description:
-      "Umgang mit persönlichen Veränderungen und dem eigenen Wohlbefinden",
+      "Zusammenspiel von Körper und Psyche und Umgang mit Lebensveränderungen",
   },
   {
     key: "angehoerige",
     label: "Angehörige",
     description:
-      "Grenzen setzen, Selbstfürsorge",
+      "Grenzen setzen und Selbstfürsorge im Umgang mit nahestehenden Menschen",
   },
   {
     key: "sexualitaet",
-    label: "Nähe & Sexualität",
+    label: "Sexualität",
     description:
       "Nähe, Kommunikation und persönliche Fragen zu Sexualität",
   },
   {
     key: "trauer",
-    label: "Trauer",
+    label: "Trauer & Verlust",
     description:
-      "Verlust, Fehlgeburt, Abschied",
+      "Verlust, Abschied und Umgang mit einschneidenden Veränderungen",
   },
   {
     key: "mutterschaft",
-    label: "Kinderwunsch & Elternschaft",
+    label: "Mutterschaft",
     description:
       "Kinderwunsch, Elternschaft und Veränderungen im Familienleben",
   },
 ];
 
 export const MATCHING_TOPIC_KEYS = MATCHING_TOPICS.map((topic) => topic.key);
+
+export const MATCHING_TOPIC_LABELS = Object.fromEntries(
+  MATCHING_TOPICS.map((topic) => [topic.key, topic.label])
+);

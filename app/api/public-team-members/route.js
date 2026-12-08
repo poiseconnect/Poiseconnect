@@ -4,6 +4,7 @@ export const revalidate = 0;
 import { createClient } from "@supabase/supabase-js";
 import { teamData } from "../../lib/teamData";
 import { toPublicCoachMember } from "../../lib/publicCoachDirectory";
+import { MATCHING_TOPIC_LABELS } from "../../lib/matchingTopics";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -76,7 +77,9 @@ export async function GET() {
       return toPublicCoachMember(teamMember, dbMember);
     }).filter(Boolean);
 
-    return json({ members: merged });
+    // Additive Vertragserweiterung: öffentliches Themenwörterbuch (Schlüssel → Label),
+    // keine Scores, Preise, Kontakt- oder Klient:innendaten.
+    return json({ members: merged, topicLabels: MATCHING_TOPIC_LABELS });
   } catch (err) {
     console.error("PUBLIC TEAM MEMBERS SERVER ERROR");
     return json({ error: "INTERNAL_ERROR" }, 500);
