@@ -254,23 +254,23 @@ b) **§ 5 Abs. 4 – Definition „tatsächlich durchgeführt“:** ergänzen,
    kostenpflichtige Beratungseinheit unabhängig von der Zahlungsart;
    kurzfristige Absagen und Ausfallhonorare ausdrücklich regeln –
    derzeit offen, ob ein verrechnetes Ausfallhonorar eine Fee auslöst).
-c) **§ 7 Abs. 8 konkretisieren:** „…, insbesondere die als Anlage
-   beigefügte Vereinbarung zur Auftragsverarbeitung gemäß Art. 28
-   DSGVO“, damit die AVV fester Vertragsbestandteil wird.
+c) **§ 7 Abs. 8:** ist ergänzt und verweist ausdrücklich auf die
+  gesondert mit dem Kooperationsvertrag abzuschließende AVV gemäß
+  Art. 28 DSGVO.
 d) **Anlage C** mit der ausdrücklichen Vergütungszustimmung ist bereits
   in den Vertragsentwurf aufgenommen; anwaltlich prüfen lassen, ob die
   ergänzenden Übergangslösungen aus Abschnitt 4 weiterhin erforderlich
   sind.
 
-### 5.3 Redaktionelle Hinweise (beide Dokumente)
+### 5.3 Redaktioneller Status
 
-- Durchgängig grammatikalisch unvollständige Formen „den Klient“ /
-  „die Klient“ (z. B. AGB § 2, § 6, § 7; KoopV § 1 Abs. 4, § 4) –
-  vermutlich Suchen-und-Ersetzen-Rest von „Klient:innen“.
-- AGB § 1: doppelter Punkt am Ende des Aufzählungspunkts „… der
-  Fachpersonen..“; AGB-Fassungsplatzhalter „\[Dezember/2026\]“ füllen.
-- KoopV: Anschrift von Poise, Firmenbuchnummer und E-Mail wurden gemäß
-  AGB § 1 in den Vertragskopf übernommen.
+- Die unvollständigen Formen „den Klient“ / „die Klient“ und der
+  doppelte Punkt in AGB § 1 wurden korrigiert; die AGB-Fassung ist als
+  Dezember 2026 ausgewiesen.
+- Unternehmensanschrift, Firmenbuchnummer und E-Mail stehen im KoopV-
+  Vertragskopf. Allgemeines Inkrafttretensdatum und AGB-Geltungsbeginn
+  bleiben entsprechend F12 auszufüllen; Fachpersonen-Stammdaten und
+  Vergütungsanlage sind je Vertragspartner zu ergänzen.
 
 ## 6. Anwaltlich zu prüfende Punkte (dieses Dokument)
 

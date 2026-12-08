@@ -146,8 +146,8 @@ dort erneut, wo ein Teilpunkt noch offen ist.
    im Projektkonto zu prüfen. Für Resend wurde in der öffentlichen DPA
    keine einheitliche Inhalts-/Metadatenfrist gefunden; Kontowert offen.
 - **F8 – Anbieter und Transfers:** Supabase-DPA ist laut Betreiberin
-   eingebunden; KI-Datennutzung ist laut Betreiberin deaktiviert, der
-   konkrete Dienst/Schalter ist noch zuzuordnen. Öffentliche Anbieter-
+   eingebunden; KI-Datennutzung ist laut Betreiberin deaktiviert.
+   Öffentliche Anbieter-
    dokumentation: Supabase-DPA verweist auf anwendbare Transferregeln und
    gewählte Projektregion; Vercel-DPA nennt Vercel Inc. und gilt laut
    Text für Pro/Enterprise; Googles Workspace Data Processing Amendment
@@ -245,23 +245,35 @@ dort erneut, wo ein Teilpunkt noch offen ist.
 
 ## 6. Technische Änderungen – zwingend **vor** Inkrafttreten
 
+**Umsetzungsstand 8. Dezember 2026:** Die Themenorientierung,
+Direktauswahl, getrennten Consent-Scopes, AGB-/Datenschutzhinweis-
+Versionierung und Submit-Prüfungen sind im Branch
+`feature/privacy-intake-consents-p0` implementiert. Die Migration wurde
+zusammen mit der P0-Basis ausschließlich in einer wegwerfbaren,
+netzwerklosen PostgreSQL-Testumgebung validiert; Tests und Build liefen
+im Feature-Worktree erfolgreich. **Nichts davon ist nach `main` gemergt
+oder produktiv angewendet.** Die P0-Access-Basis ist laut Referenz kein
+bestätigter Produktionsstand; vor einem Merge/Produktivrollout muss die
+Basis mit dem tatsächlichen Produktionsschema und den Rollen abgeglichen
+werden.
+
 Vor Geltungsbeginn der neuen AGB / Vertragsbeginn der
 Kooperationsverträge (nicht vor der bloßen Veröffentlichung/dem
 Versand):
 
-1. **AGB-Bestätigungs-Checkbox** im Anfrageformular mit versioniertem
-   Nachweis (fehlt produktiv vollständig).
-2. **Rein thematische Orientierungslogik**: Belastungs-/Diagnosefaktoren,
-   Ausbildungsrollen-Bonus und internes Qualifikationsranking entfernen;
-   vollständige Liste verfügbarer Fachpersonen zeigen und direkte Auswahl
-   ohne Themenangabe ermöglichen; Themenbestand an das außerheilkundliche
-   Beratungsangebot der AGB anpassen.
-3. **Getrennte, versionierte Nachweise**: AGB-Bestätigung,
-   Datenschutzhinweis-Kenntnisnahme, ausdrückliche Einwilligung zur
-   Themenorientierung und separate freiwillige ausdrückliche Einwilligung
-   für persönliche Situationsangaben/Weitergabe. Die Themeneinwilligung
-   muss vor Speicherung und Scoreberechnung vorliegen; die
-   Situationseinwilligung vor Eingabe/Verarbeitung dieser Angaben.
+1. **AGB-Bestätigungs-Checkbox:** im Feature-Branch mit Zeit- und
+   Versionsnachweis implementiert; vor Inkrafttreten produktiv freigeben
+   und Migration kontrolliert anwenden.
+2. **Rein thematische Orientierung:** Belastungs-/Diagnosefaktoren,
+   Ausbildungsrollen-Bonus und internes Qualifikationsranking sind aus
+   der Intake-Sortierung entfernt; Themenliste sprachlich angepasst.
+   Coach-Auswahl beruht auf `available_for_intake`; Termin-Slots werden
+   anschließend separat geladen.
+3. **Getrennte, versionierte Nachweise:** Topics und persönliche
+   Situationsangaben besitzen getrennte Scopes; AGB und
+   Datenschutzhinweis haben getrennte Quittungen. Direktauswahl ohne
+   Themen ist möglich. Vor Inkrafttreten Migration, Form und Rollen nach
+   Abgleich der P0-Basis produktiv freigeben.
 4. **Anlage-B-Abrechnungslogik** (AT, fix je Termin) inklusive
    fee-freier Einheiten und Vertragskonditionsauflösung je
    Leistungsdatum – spätestens vor der ersten Quartalsabrechnung unter

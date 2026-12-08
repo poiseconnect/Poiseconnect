@@ -30,7 +30,7 @@ nachfolgend „Fachperson“ genannt.
 
 3.  Die im Rahmen dieser Zusammenarbeit angebotenen Leistungen beschränken sich ausschließlich auf außerheilkundliche psychologische Beratung, psychologische Begleitung und Coaching. Psychotherapeutische, klinisch-psychologische und gesundheitspsychologische Leistungen im Sinne der jeweils anwendbaren berufsrechtlichen Vorschriften sind nicht Gegenstand dieser Zusammenarbeit.
 
-4.  Die Fachperson bietet ihre Leistungen im eigenen Namen, auf eigene Rechnung und in eigener fachlicher Verantwortung an. Das Beratungsverhältnis kommt unmittelbar zwischen der Fachperson und den jeweiligen Klient zustande.
+4.  Die Fachperson bietet ihre Leistungen im eigenen Namen, auf eigene Rechnung und in eigener fachlicher Verantwortung an. Das Beratungsverhältnis kommt unmittelbar zwischen der Fachperson und den jeweiligen Klient:innen zustande.
 
 5.  Die Fachperson entscheidet eigenständig über ihre Verfügbarkeit, Honorargestaltung sowie die Aufnahme, Fortsetzung und Beendigung von Beratungsverhältnissen.
 
@@ -142,15 +142,15 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 1.  Interessierte Personen können sich anhand der öffentlich verfügbaren Profile sowie der digitalen Such-, Filter- und Orientierungsfunktionen eigenständig über die auf Poise vertretenen Fachpersonen informieren. Poise kann hierzu die von den interessierten Personen selbst ausgewählten Themengebiete automatisiert mit den hinterlegten und gewichteten Themenschwerpunkten der Fachpersonen abgleichen und die Suchergebnisse entsprechend der thematischen Übereinstimmung darstellen und sortieren.
 
-2.  Die Auswahl der Fachperson erfolgt eigenständig durch die Klient. Die thematische Orientierungsfunktion dient der Unterstützung dieser Auswahl und stellt keine diagnostische Beurteilung, fachliche Eignungsprüfung oder verbindliche Zuweisung dar. Die Fachperson bleibt für die eigenverantwortliche Einschätzung der Eignung des jeweiligen Anliegens verantwortlich.
+2.  Die Auswahl der Fachperson erfolgt eigenständig durch die Klient:innen. Die thematische Orientierungsfunktion dient der Unterstützung dieser Auswahl und stellt keine diagnostische Beurteilung, fachliche Eignungsprüfung oder verbindliche Zuweisung dar. Die Fachperson bleibt für die eigenverantwortliche Einschätzung der Eignung des jeweiligen Anliegens verantwortlich.
 
 3.  Die Fachperson entscheidet eigenständig, ob sie eine Anfrage annimmt oder ablehnt.
 
-4.  Das unverbindliche Erstgespräch dient dem gegenseitigen Kennenlernen und der Einschätzung, ob eine Zusammenarbeit sinnvoll ist. Das über Poise angebotene Erstgespräch dauert grundsätzlich 30 Minuten und ist für Klient kostenlos.
+4.  Das unverbindliche Erstgespräch dient dem gegenseitigen Kennenlernen und der Einschätzung, ob eine Zusammenarbeit sinnvoll ist. Das über Poise angebotene Erstgespräch dauert grundsätzlich 30 Minuten und ist für Klient:innen kostenlos.
 
-5.  Aus dem Erstgespräch entsteht weder für die Fachperson noch für die Klient eine Verpflichtung zur Aufnahme eines kostenpflichtigen Beratungsverhältnisses.
+5.  Aus dem Erstgespräch entsteht weder für die Fachperson noch für die Klient:innen eine Verpflichtung zur Aufnahme eines kostenpflichtigen Beratungsverhältnisses.
 
-6.  Die Fachperson kann Poise Connect gleichermaßen für über die Plattform zustande gekommene Beratungsverhältnisse sowie für eigenständig gewonnene Klient nutzen. Der Funktionsumfang und die Vergütungsbedingungen sind unabhängig von der Herkunft der Klient identisch.
+6.  Die Fachperson kann Poise Connect gleichermaßen für über die Plattform zustande gekommene Beratungsverhältnisse sowie für eigenständig gewonnene Klient:innen nutzen. Der Funktionsumfang und die Vergütungsbedingungen sind unabhängig von der Herkunft der Klient:innen identisch.
 
 7.  Die Fachperson ist nicht verpflichtet, ihre außerhalb von Poise ausgeübte berufliche Tätigkeit über Poise Connect abzuwickeln.
 
@@ -160,7 +160,7 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 10. Bei erheblichen oder wiederholten Verletzungen dieser Verpflichtungen ist Poise nach vorheriger Aufforderung zur Behebung der Vertragsverletzung berechtigt, die Zusammenarbeit aus wichtigem Grund zu beenden, sofern deren Fortsetzung unzumutbar ist.
 
-11. Die eigenständige berufliche Tätigkeit der Fachperson außerhalb der Plattform sowie die freie Wahl der Fachperson durch die Klient bleiben hiervon unberührt.
+11. Die eigenständige berufliche Tätigkeit der Fachperson außerhalb der Plattform sowie die freie Wahl der Fachperson durch die Klient:innen bleiben hiervon unberührt.
 
 **§ 5 Service Fee und Abrechnung**
 
@@ -176,7 +176,7 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 4.  Die Service Fee fällt für tatsächlich durchgeführte kostenpflichtige Beratungstermine an, die unter Inanspruchnahme der vereinbarten Plattform- und Serviceleistungen über Poise Connect abgewickelt werden.
 
-5.  Die Herkunft der Klient hat keinen Einfluss auf die Höhe oder Berechnung der Service Fee.
+5.  Die Herkunft der Klient:innen hat keinen Einfluss auf die Höhe oder Berechnung der Service Fee.
 
 6.  Kostenlose Erstgespräche, unentgeltliche Beratungseinheiten sowie abgesagte oder nicht durchgeführte Termine bleiben gebührenfrei.
 
@@ -213,7 +213,7 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 3.  Die Fachperson ist für das Vorliegen und die Aufrechterhaltung sämtlicher erforderlicher beruflicher Qualifikationen, Berufs- und Gewerbeberechtigungen sowie für die Einhaltung der auf ihre Tätigkeit anwendbaren gesetzlichen und berufsrechtlichen Vorschriften verantwortlich.
 
-4.  Die Fachperson beurteilt eigenverantwortlich, ob das Anliegen der jeweiligen Klient innerhalb des vereinbarten Tätigkeitsbereichs begleitet werden kann. Anliegen, die eine außerhalb des vereinbarten Tätigkeitsbereichs liegende Behandlung erfordern, werden im Rahmen dieser Zusammenarbeit nicht behandelt.
+4.  Die Fachperson beurteilt eigenverantwortlich, ob das Anliegen der jeweiligen Klient:innen innerhalb des vereinbarten Tätigkeitsbereichs begleitet werden kann. Anliegen, die eine außerhalb des vereinbarten Tätigkeitsbereichs liegende Behandlung erfordern, werden im Rahmen dieser Zusammenarbeit nicht behandelt.
 
 5.  Poise nimmt keine diagnostischen oder therapeutischen Beurteilungen vor und erhält keinen Einblick in vertrauliche Inhalte der Beratungsgespräche.
 
@@ -235,11 +235,11 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 5.  Personenbezogene Daten werden ausschließlich im erforderlichen Umfang, auf einer geeigneten datenschutzrechtlichen Grundlage und unter Einhaltung der jeweils anwendbaren Datenschutzvorschriften verarbeitet.
 
-6.  Die Übermittlung personenbezogener Daten von Klient durch Poise an die Fachperson erfolgt auf einer geeigneten datenschutzrechtlichen Grundlage und, soweit erforderlich, auf Grundlage einer zuvor eingeholten ausdrücklichen Einwilligung der Klient. Die Fachperson verpflichtet sich, die übermittelten Daten ausschließlich zweckgebunden und unter Wahrung ihrer gesetzlichen Verschwiegenheits- und Datenschutzpflichten zu verarbeiten.
+6.  Die Übermittlung personenbezogener Daten von Klient:innen durch Poise an die Fachperson erfolgt auf einer geeigneten datenschutzrechtlichen Grundlage und, soweit erforderlich, auf Grundlage einer zuvor eingeholten ausdrücklichen Einwilligung der Klient:innen. Die Fachperson verpflichtet sich, die übermittelten Daten ausschließlich zweckgebunden und unter Wahrung ihrer gesetzlichen Verschwiegenheits- und Datenschutzpflichten zu verarbeiten.
 
 7.  Diagnosen, Gesprächsinhalte und sonstige vertrauliche fachliche Informationen sind nicht Bestandteil der administrativen Abrechnungsdokumentation.
 
-8.  Die datenschutzrechtlichen Verantwortlichkeiten richten sich nach den tatsächlichen Verarbeitungsvorgängen. Soweit erforderlich, schließen die Vertragsparteien ergänzende Datenschutzvereinbarungen, insbesondere eine Vereinbarung zur Auftragsverarbeitung gemäß Art. 28 DSGVO.
+8.  Die datenschutzrechtlichen Verantwortlichkeiten richten sich nach den tatsächlichen Verarbeitungsvorgängen. Für die in der gesondert mit diesem Vertrag abzuschließenden Vereinbarung zur Auftragsverarbeitung beschriebenen Vorgänge schließen die Vertragsparteien eine Vereinbarung gemäß Art. 28 DSGVO. Weitere Datenschutzvereinbarungen werden geschlossen, soweit die tatsächlichen Rollen und Verarbeitungen dies erfordern.
 
 9.  Die Verpflichtungen zur Verschwiegenheit bestehen auch nach Beendigung des Vertrages fort.
 
@@ -265,7 +265,7 @@ Der jeweils vereinbarte Kooperationsstatus wird in Poise Connect dokumentiert. �
 
 4.  Mit Beendigung des Vertrages enden grundsätzlich der Zugang zu Poise Connect, die Veröffentlichung des öffentlichen Profils und das Recht zur Darstellung als Mitglied des Poise-Netzwerks oder als Poise-Partner.
 
-5.  Die Beendigung dieses Vertrages berührt die unmittelbar zwischen der Fachperson und ihren Klient bestehenden Beratungsverhältnisse nicht.
+5.  Die Beendigung dieses Vertrages berührt die unmittelbar zwischen der Fachperson und ihren Klient:innen bestehenden Beratungsverhältnisse nicht.
 
 6.  Die Fachperson kann bestehende Beratungsverhältnisse unabhängig von Poise fortsetzen. Für nach Vertragsbeendigung außerhalb der Plattform erbrachte Beratungsleistungen fällt keine Service Fee an.
 
@@ -364,7 +364,7 @@ Als Nettohonorar gilt das für die jeweilige Beratungseinheit vereinbarte Honora
 
 Die Fachperson legt die Höhe ihrer Beratungshonorare eigenständig fest.
 
-Die Service Fee gilt unabhängig von der Herkunft der Klient. Für eigenständig gewonnene und über die öffentliche Poise-Plattform zustande gekommene Beratungsverhältnisse gelten dieselben Vergütungsbedingungen.
+Die Service Fee gilt unabhängig von der Herkunft der Klient:innen. Für eigenständig gewonnene und über die öffentliche Poise-Plattform zustande gekommene Beratungsverhältnisse gelten dieselben Vergütungsbedingungen.
 
 Kostenlose Erstgespräche, unentgeltliche Beratungseinheiten sowie abgesagte oder nicht durchgeführte Termine bleiben bei der Berechnung unberücksichtigt.
 
@@ -402,7 +402,7 @@ Die Höhe der Service Fee ist unabhängig von:
 
 - der Dauer des jeweiligen Beratungstermins;
 
-- der Herkunft der Klient.
+- der Herkunft der Klient:innen.
 
 Die Fachperson legt die Höhe ihrer Beratungshonorare eigenständig fest.
 

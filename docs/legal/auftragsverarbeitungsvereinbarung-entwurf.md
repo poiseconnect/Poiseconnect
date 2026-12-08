@@ -218,17 +218,17 @@ beziehen sich auf den dokumentierten Repository-Stand; sie bestätigen
 nicht automatisch die produktive Konfiguration oder Anbieter-Konten.
 
 1. **Zugangs- und Zugriffskontrolle**
-    - Geschützte Intake-Routen prüfen vor Verarbeitung sensibler
+   - Geschützte Intake-Routen prüfen vor Verarbeitung sensibler
        Anfragefelder einen aktiven serverseitigen Einwilligungsnachweis.
-    - Die Repository-Migration für `anfrage_health_data_consents`
+   - Die Repository-Migration für `anfrage_health_data_consents`
        aktiviert RLS und sieht Tabellenzugriffe über `service_role` vor;
        der tatsächliche produktive Migrationsstand und Grants sind separat
        zu bestätigen.
-    - Authentifizierungs-, Rollen- und Coach-Trennung sind in API-Routen
+   - Authentifizierungs-, Rollen- und Coach-Trennung sind in API-Routen
        und Datenbankregeln umgesetzt; die Produktivkonfiguration ist vor
        Versand anhand des Zielschemas und der Rollen zu bestätigen.
 2. **Übertragungskontrolle**
-    - Anwendung und Provider verwenden HTTPS-Endpunkte. TLS-Konfiguration,
+   - Anwendung und Provider verwenden HTTPS-Endpunkte. TLS-Konfiguration,
        Zertifikatskette und vollständige Abdeckung aller Anbieterstrecken
        sind anhand der jeweiligen Produktivkonten zu bestätigen.
 3. **Datenminimierung und Vertraulichkeit**
@@ -238,27 +238,28 @@ nicht automatisch die produktive Konfiguration oder Anbieter-Konten.
    - Keine inhaltlichen Angaben zur persönlichen Situation in
      Kalendereinträgen und Terminbestätigungen.
     - Der Einwilligungsbeleg speichert im Repository-Design nur den Hash
+   - Der Einwilligungsbeleg speichert im Repository-Design nur den Hash
        des zufälligen Tokens, Textversion, Erteilungszeit und Anfragebezug;
        der Token-Klartext wird nicht in dieser Tabelle gespeichert.
-    - Die Consent-Route protokolliert generische Fehler statt
+   - Die Consent-Route protokolliert generische Fehler statt
        Formularinhalte. Eine vollständige Prüfung aller produktiven Logs
        und Routen steht noch aus; eine pauschale Nichtprotokollierung
        einzelner Datenfelder wird nicht zugesichert.
-    - Testdaten sollen künstlich sein; organisatorische Einhaltung in
+   - Testdaten sollen künstlich sein; organisatorische Einhaltung in
        allen Vorschauumgebungen ist zu bestätigen.
 4. **Schlüssel- und Zugangsdatenverwaltung**
-    - Server-Routen beziehen Providerzugänge aus Umgebungsvariablen;
+   - Server-Routen beziehen Providerzugänge aus Umgebungsvariablen;
        keine konkreten Secret-Werte werden in dieser Vereinbarung
        dokumentiert.
-    - Zugriff, Rotation und Vorfallprozess für produktive Secrets sind
+   - Zugriff, Rotation und Vorfallprozess für produktive Secrets sind
        durch die Betreiberin zu bestätigen.
 5. **Verfügbarkeit und Wiederherstellbarkeit**
-    - Anbieter-Backupfenster sind tarifabhängig. Tatsächlicher Tarif,
+   - Anbieter-Backupfenster sind tarifabhängig. Tatsächlicher Tarif,
        PITR-/Backup-Konfiguration, Rotation und Wiederherstellungstests
        des Poise-Projekts sind nicht bestätigt und vor Versand bzw.
        Inkrafttreten nachzuweisen.
 6. **Auftragskontrolle und Änderungsprozess**
-    - Änderungen am System werden im Repository auf getrennten Branches
+   - Änderungen am System werden im Repository auf getrennten Branches
        vorgenommen und kontrolliert freigegeben. Produktive Freigabe- und
        Reviewberechtigungen bleiben organisatorisch zu bestätigen.
    - Unterauftragsverarbeiter nur gemäß § 7 und Anlage 2.

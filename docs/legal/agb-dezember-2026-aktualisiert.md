@@ -26,7 +26,7 @@ Zu den Funktionen der Plattform zählen insbesondere:
 
 - Darstellung beruflicher Qualifikationen, Themenschwerpunkte und Beratungsangebote.
 
-- Bereitstellung von Such-, Filter- und thematischen Orientierungsfunktionen, einschließlich des automatisierten Abgleichs selbst ausgewählter Themengebiete mit den hinterlegten Themenschwerpunkten der Fachpersonen..
+- Bereitstellung von Such-, Filter- und thematischen Orientierungsfunktionen, einschließlich des automatisierten Abgleichs selbst ausgewählter Themengebiete mit den hinterlegten Themenschwerpunkten der Fachpersonen.
 
 - Digitale Kontaktaufnahme und Terminvereinbarung.
 
@@ -38,13 +38,13 @@ Poise erbringt selbst keine psychologischen Beratungs- oder Coachingleistungen.
 
 **2. Geltungsbereich**
 
-Diese AGB gelten für die Nutzung der öffentlichen Poise-Plattform durch interessierte Personen und Klient.
+Diese AGB gelten für die Nutzung der öffentlichen Poise-Plattform durch interessierte Personen und Klient:innen.
 
 Es gilt die zum Zeitpunkt des jeweiligen Vertragsabschlusses gültige und unter [<u>www.mypoise.de/agb</u>](http://www.mypoise.de/agb) abrufbare Fassung.
 
 Die Zusammenarbeit zwischen Poise und den auf der Plattform vertretenen Fachpersonen wird durch gesonderte Kooperations- und Plattformdienstleistungsverträge geregelt.
 
-Das Vertragsverhältnis über die eigentlichen Beratungs- und Coachingleistungen kommt unmittelbar zwischen der jeweiligen Fachperson und den Klient zustande.
+Das Vertragsverhältnis über die eigentlichen Beratungs- und Coachingleistungen kommt unmittelbar zwischen der jeweiligen Fachperson und den Klient:innen zustande.
 
 **3. Tätigkeitsbereich und Abgrenzung des Beratungsangebots**
 
@@ -107,11 +107,11 @@ Ein Anspruch auf die Annahme einer Anfrage, die Verfügbarkeit einer bestimmten 
 
 **6. Kostenloses und unverbindliches Erstgespräch**
 
-Das über Poise angebotene unverbindliche Erstgespräch dauert grundsätzlich 30 Minuten und ist für Klient kostenlos.
+Das über Poise angebotene unverbindliche Erstgespräch dauert grundsätzlich 30 Minuten und ist für Klient:innen kostenlos.
 
 Das Erstgespräch dient dem gegenseitigen Kennenlernen, der Besprechung des persönlichen Anliegens und der Einschätzung, ob eine Zusammenarbeit innerhalb des angebotenen Tätigkeitsbereichs sinnvoll ist.
 
-Die Fachperson und die Klient entscheiden anschließend eigenständig, ob sie ein Beratungsverhältnis eingehen möchten.
+Die Fachperson und die Klient:innen entscheiden anschließend eigenständig, ob sie ein Beratungsverhältnis eingehen möchten.
 
 Aus der Kontaktaufnahme oder der Teilnahme an einem Erstgespräch entsteht keine Verpflichtung zur Buchung weiterer kostenpflichtiger Beratungseinheiten.
 
@@ -119,7 +119,7 @@ Sollte ein vereinbartes Erstgespräch nicht wahrgenommen werden können, ist die
 
 **7. Beratungsverhältnis und Honorare**
 
-Kommt nach dem Erstgespräch ein Beratungsverhältnis zustande, wird der entsprechende Beratungsvertrag unmittelbar zwischen der Fachperson und den Klient abgeschlossen.
+Kommt nach dem Erstgespräch ein Beratungsverhältnis zustande, wird der entsprechende Beratungsvertrag unmittelbar zwischen der Fachperson und den Klient:innen abgeschlossen.
 
 Die Fachperson erbringt ihre Leistungen selbstständig, im eigenen Namen, auf eigene Rechnung und in eigener fachlicher Verantwortung.
 
@@ -137,13 +137,13 @@ Die Fachperson legt insbesondere folgende Bedingungen eigenständig fest:
 
 - Beendigung des Beratungsverhältnisses.
 
-Die Fachperson informiert die Klient vor Abschluss eines kostenpflichtigen Beratungsvertrages über die maßgeblichen Vertragsbedingungen, insbesondere über die anfallenden Kosten und gegebenenfalls bestehende gesetzliche Rücktritts- oder Widerrufsrechte.
+Die Fachperson informiert die Klient:innen vor Abschluss eines kostenpflichtigen Beratungsvertrages über die maßgeblichen Vertragsbedingungen, insbesondere über die anfallenden Kosten und gegebenenfalls bestehende gesetzliche Rücktritts- oder Widerrufsrechte.
 
 Poise ist nicht Vertragspartnerin des Beratungsvertrages und nimmt keinen Einfluss auf die fachliche Gestaltung der Beratungsleistungen.
 
 Die Zahlung der Beratungshonorare erfolgt unmittelbar an die jeweilige Fachperson.
 
-Für die Nutzung der öffentlichen Plattform, die Kontaktaufnahme und das unverbindliche Erstgespräch erhebt Poise gegenüber den Klient keine Gebühren.
+Für die Nutzung der öffentlichen Plattform, die Kontaktaufnahme und das unverbindliche Erstgespräch erhebt Poise gegenüber den Klient:innen keine Gebühren.
 
 **8. Gruppenangebote**
 
@@ -203,7 +203,7 @@ Weitere Informationen über die hierfür verarbeiteten Daten, die Funktionsweise
 
 Im Zusammenhang mit der Kontaktaufnahme und Bearbeitung von Anfragen können auch besondere Kategorien personenbezogener Daten gemäß Art. 9 DSGVO verarbeitet werden.
 
-Die Verarbeitung und Übermittlung solcher Daten an die von den Klient ausgewählte Fachperson erfolgt auf einer geeigneten datenschutzrechtlichen Grundlage und, soweit erforderlich, auf Grundlage einer zuvor eingeholten ausdrücklichen Einwilligung.
+Die Verarbeitung und Übermittlung solcher Daten an die von den Klient:innen ausgewählte Fachperson erfolgt auf einer geeigneten datenschutzrechtlichen Grundlage und, soweit erforderlich, auf Grundlage einer zuvor eingeholten ausdrücklichen Einwilligung.
 
 Die hierfür erforderliche Einwilligung wird gesondert im Rahmen des Anfrageformulars eingeholt.
 
@@ -247,7 +247,7 @@ Ein wichtiger Grund kann insbesondere vorliegen bei:
 
 Entsprechende Maßnahmen erfolgen unter Berücksichtigung der Umstände des Einzelfalls und des Grundsatzes der Verhältnismäßigkeit.
 
-Die unmittelbar zwischen einer Fachperson und den Klient bestehenden Beratungsverhältnisse werden durch einen Ausschluss von der Plattform nicht automatisch beendet.
+Die unmittelbar zwischen einer Fachperson und den Klient:innen bestehenden Beratungsverhältnisse werden durch einen Ausschluss von der Plattform nicht automatisch beendet.
 
 **13. Haftung**
 
@@ -257,7 +257,7 @@ Die jeweilige Fachperson trägt die fachliche Verantwortung für die von ihr ang
 
 Poise übernimmt keine Garantie für einen bestimmten persönlichen, gesundheitlichen oder wirtschaftlichen Erfolg der Beratungsleistungen.
 
-Ansprüche aus dem unmittelbar zwischen der Fachperson und den Klient abgeschlossenen Beratungsvertrag sind grundsätzlich gegenüber der jeweiligen Vertragspartei geltend zu machen.
+Ansprüche aus dem unmittelbar zwischen der Fachperson und den Klient:innen abgeschlossenen Beratungsvertrag sind grundsätzlich gegenüber der jeweiligen Vertragspartei geltend zu machen.
 
 Eine eigene gesetzliche oder vertragliche Verantwortlichkeit von Poise bleibt hiervon unberührt.
 
@@ -265,11 +265,11 @@ Zwingende gesetzliche Haftungsbestimmungen und Verbraucher bleiben uneingeschrä
 
 **14. Dauer und Beendigung der Plattformnutzung**
 
-Die Nutzung der öffentlichen Poise-Plattform ist freiwillig und kann durch die Klient jederzeit beendet werden.
+Die Nutzung der öffentlichen Poise-Plattform ist freiwillig und kann durch die Klient:innen jederzeit beendet werden.
 
-Die Beendigung der Plattformnutzung berührt die unmittelbar zwischen der Fachperson und den Klient bestehenden Beratungsverhältnisse nicht.
+Die Beendigung der Plattformnutzung berührt die unmittelbar zwischen der Fachperson und den Klient:innen bestehenden Beratungsverhältnisse nicht.
 
-Die organisatorische und administrative Abwicklung bestehender Beratungsverhältnisse richtet sich nach den zwischen Poise und der jeweiligen Fachperson vereinbarten Kooperationsbedingungen. Hierdurch entstehen für die Klient keine zusätzlichen Verpflichtungen gegenüber Poise.
+Die organisatorische und administrative Abwicklung bestehender Beratungsverhältnisse richtet sich nach den zwischen Poise und der jeweiligen Fachperson vereinbarten Kooperationsbedingungen. Hierdurch entstehen für die Klient:innen keine zusätzlichen Verpflichtungen gegenüber Poise.
 
 Die datenschutzrechtlichen Bestimmungen zur Aufbewahrung und Löschung personenbezogener Daten bleiben unberührt.
 
