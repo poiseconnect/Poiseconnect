@@ -11,6 +11,9 @@ export async function GET() {
       .from("team_members")
       .select(`
         id,
+        active,
+        role,
+        available_for_intake,
         profile_name,
         profile_role,
         profile_calendar_mode,
@@ -23,7 +26,10 @@ export async function GET() {
         paarcoaching_dauer_min,
         proposal_earliest_time,
         proposal_latest_time
-      `);
+      `)
+      .eq("active", true)
+      .eq("role", "therapist")
+      .eq("available_for_intake", true);
 
     if (error) {
       return json({ error: "TEAM_MEMBERS_LOAD_FAILED" }, 500);

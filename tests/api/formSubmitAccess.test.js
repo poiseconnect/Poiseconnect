@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { hashHealthDataConsentToken } from "../../app/lib/healthDataConsent.js";
 import {
-  HEALTH_DATA_CONSENT_VERSION,
-  hashHealthDataConsentToken,
-} from "../../app/lib/healthDataConsent.js";
+  AGB_VERSION,
+  PRIVACY_NOTICE_VERSION,
+  SITUATION_CONSENT_VERSION,
+} from "../../app/lib/healthDataConsentShared.js";
 
 const mocks = vi.hoisted(() => ({
   filters: [], writes: [], validToken: "synthetic-current-token", race: false,
@@ -66,7 +68,7 @@ vi.mock("@supabase/supabase-js", () => ({
 }));
 import { POST } from "../../app/api/form-submit/route.js";
 const CONSENT_TOKEN = "c".repeat(64);
-const body = { anfrageId: "existing-request", booking_token: "synthetic-current-token", intakeConsentToken: CONSENT_TOKEN, email: "new@example.invalid", wunschtherapeut: "Testcoach", assigned_therapist_id: "coach-1" };
+const body = { anfrageId: "existing-request", booking_token: "synthetic-current-token", email: "new@example.invalid", wunschtherapeut: "Testcoach", assigned_therapist_id: "coach-1", agbAccepted: true, agbVersion: AGB_VERSION, privacyNoticeAcknowledged: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION };
 const request = (value) => {
   mocks.consent.request_id = value.anfrageId || null;
   return new Request("https://app.example.invalid/api/form-submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) });
@@ -80,7 +82,7 @@ describe("public request finalization access", () => {
       id: "consent-test-id",
       request_id: "existing-request",
       token_hash: hashHealthDataConsentToken(CONSENT_TOKEN),
-      text_version: HEALTH_DATA_CONSENT_VERSION,
+      text_version: SITUATION_CONSENT_VERSION,
       granted_at: "2026-10-16T10:00:00.000Z",
       revoked_at: null,
     };
@@ -110,16 +112,27 @@ describe("public request finalization access", () => {
   });
   it("rejects sensitive form content without a recorded active consent", async () => {
     const response = await POST(
-      request({ ...body, intakeConsentToken: null, anliegen: "synthetic sensitive content" })
+      request({ ...body, situationConsentToken: null, anliegen: "synthetic sensitive content" })
     );
 
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({
-      error: "HEALTH_DATA_CONSENT_REQUIRED",
+      error: "SITUATION_CONSENT_REQUIRED",
     });
     expect(mocks.writes).toHaveLength(0);
     expect(mocks.send).not.toHaveBeenCalled();
     expect(mocks.ensure).not.toHaveBeenCalled();
+  });
+  it.each([
+    [{ agbAccepted: false }, "AGB_ACCEPTANCE_REQUIRED"],
+    [{ agbVersion: "andere-version" }, "AGB_ACCEPTANCE_REQUIRED"],
+    [{ privacyNoticeAcknowledged: false }, "PRIVACY_NOTICE_REQUIRED"],
+  ])("rejects a submit without valid document acceptance (%j)", async (override, expectedError) => {
+    const response = await POST(request({ ...body, ...override }));
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ error: expectedError });
+    expect(mocks.writes).toHaveLength(0);
+    expect(mocks.send).not.toHaveBeenCalled();
   });
   it("rejects a credential rotated between lookup and update without mail side effects", async () => {
     mocks.race = true;
@@ -139,7 +152,13 @@ describe("public request finalization access", () => {
     mocks.consent.linkFails = true;
 
     const response = await POST(
-      request({ ...body, anfrageId: null, booking_token: null })
+      request({
+        ...body,
+        anfrageId: null,
+        booking_token: null,
+        anliegen: "synthetic sensitive content",
+        situationConsentToken: CONSENT_TOKEN,
+      })
     );
 
     expect(response.status).toBe(503);

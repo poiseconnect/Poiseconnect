@@ -554,8 +554,9 @@ Testprofil-Erkennung aus `publicCoachDirectory` an.
 Der Response ist explizit auf folgende Felder begrenzt:
 
 ```text
-id, name, role, educationCategories, short, image, video, topics,
+members: id, name, role, educationCategories, short, image, video, topics,
 topicRelevance, requestUrl
+topicLabels: { topicKey: öffentliche Themenbezeichnung }
 ```
 
 `requestUrl` ist eine absolute URL zu `https://app.mypoise.de/` mit der
@@ -571,6 +572,40 @@ auf `teamData.scores` zurück. Das Feld dient ausschließlich dem sanften
 öffentlichen Themenranking; es enthält keine Qualification-, Diagnose-,
 Leidensdruck- oder Gesamtscores und wird nicht als Qualitätsrangliste
 dargestellt.
+
+`topicLabels` ist eine additive Vertragserweiterung: das vollständige
+öffentliche Themenwörterbuch (interner Themenschlüssel → freigegebene
+öffentliche Bezeichnung), direkt abgeleitet aus `app/lib/matchingTopics.js`
+(`MATCHING_TOPIC_LABELS`). Es enthält ausschließlich die 13 Schlüssel/Labels
+und keine personenbezogenen Daten, Scores oder Gewichtungen. Bestehende
+Verbraucher, die nur `members` lesen, bleiben unverändert funktionsfähig;
+das WordPress-Plugin `poise-team` nutzt `topicLabels` ab v1.3.0 als primäre
+Quelle der Filter- und Überschriftenbeschriftungen (lokale Fallback-Map im
+Plugin).
+
+### Getrennte Bestätigungen ohne Schemaänderung
+
+Das Anfrageformular erhebt vier getrennte Bestätigungen und weist sie
+ausschließlich über die bestehende Tabelle `anfrage_health_data_consents`
+nach (eine Zeile je Nachweis, Scope in `text_version` kodiert, Token-Hash
+und `granted_at` serverseitig):
+
+- Themen-Einwilligung `2026-12-07-topics-v1` und Situations-Einwilligung
+  `2026-12-07-situation-v1` werden vor der jeweiligen Eingabe über
+  `POST /api/intake-consent` (Aktion `grant` mit `scope`) erteilt, sind
+  scope-spezifisch widerruflich und werden beim finalen Submit serverseitig
+  geprüft und der Anfrage zugeordnet.
+- AGB-Bestätigung (`agb-acceptance:2026-12-07-v1`) und
+  Datenschutzhinweis-Kenntnisnahme (`privacy-notice:2026-12-07-v1`) werden
+  beim Submit als serverseitige Nachweiszeilen gespeichert; die Tokens
+  verbleiben ausschließlich serverseitig.
+
+Ausgewählte Themen werden nur mit aktiver Themen-Einwilligung übernommen
+und als öffentliche Bezeichnungen in das bestehende Feld `anliegen`
+geschrieben; eine eigene Themen-Spalte existiert nicht. Drafts enthalten
+weiterhin ausschließlich Kontakt-, Coach- und Organisationsdaten und
+benötigen keine Einwilligung. Die frühere kombinierte Einwilligung
+(`2026-10-16-v1`) bleibt als historischer Nachweis unverändert gültig.
 
 ### Formularverträge
 

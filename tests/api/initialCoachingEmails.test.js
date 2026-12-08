@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mergeFormTeamMembers, toFormTeamMember } from "../../app/lib/formTeamMembers.js";
 import { SELF_PAYMENT_NOTICE } from "../../app/lib/coachingCosts.js";
 import { hashHealthDataConsentToken } from "../../app/lib/healthDataConsent.js";
+import { AGB_VERSION, PRIVACY_NOTICE_VERSION } from "../../app/lib/healthDataConsentShared.js";
 
 const CONSENT_TOKEN = "d".repeat(64);
 
@@ -120,7 +121,7 @@ async function runMode(mode, options = {}) {
   mocks.sb = state.sb;
   const body = mode === "booking"
     ? { token: "synthetic-booking-token", start: START, bookingType: "erstgespraech", durationMin: 30, ...options.body }
-    : { anfrageId: "request-1", booking_token: "synthetic-booking-token", intakeConsentToken: CONSENT_TOKEN, vorname: "Testperson", email: CLIENT_EMAIL, wunschtherapeut: "Testcoach", assigned_therapist_id: coachId, coaching_typ: options.coachingType || "einzel", ...options.body };
+    : { anfrageId: "request-1", booking_token: "synthetic-booking-token", agbAccepted: true, agbVersion: AGB_VERSION, privacyNoticeAcknowledged: true, privacyNoticeVersion: PRIVACY_NOTICE_VERSION, vorname: "Testperson", email: CLIENT_EMAIL, wunschtherapeut: "Testcoach", assigned_therapist_id: coachId, coaching_typ: options.coachingType || "einzel", ...options.body };
   const response = await (mode === "booking" ? book : submit)(request(body));
   return { ...state, response, clientMail: mocks.send.mock.calls.map(([mail]) => mail).find((mail) => mail.to === CLIENT_EMAIL) };
 }

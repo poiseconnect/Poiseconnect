@@ -28,6 +28,7 @@ describe("form team member contract", () => {
 
     expect(member).toMatchObject({
       id: "coach-1",
+      available_for_intake: true,
       name: "Coach One",
       role: "Psychologin",
       calendar_mode: "proposal",
@@ -37,7 +38,6 @@ describe("form team member contract", () => {
     });
     expect(member).not.toHaveProperty("email");
     expect(member).not.toHaveProperty("active");
-    expect(member).not.toHaveProperty("available_for_intake");
     expect(member).not.toHaveProperty("matching_scores");
   });
 
@@ -67,5 +67,15 @@ describe("form team member contract", () => {
       qualificationLevel: 1,
       scores: { stress: 4 },
     });
+  });
+
+  it("includes a current active coach not present in the static fallback", () => {
+    const merged = mergeFormTeamMembers([], [
+      { id: "dynamic-coach", available_for_intake: true, name: "Dynamic" },
+    ]);
+
+    expect(merged).toEqual([
+      { id: "dynamic-coach", available_for_intake: true, name: "Dynamic" },
+    ]);
   });
 });

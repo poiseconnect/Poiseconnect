@@ -8,8 +8,16 @@ import { loadPublishedCoachingCosts } from "../../lib/loadPublishedCoachingCosts
 import {
   attachHealthDataConsent,
   findActiveHealthDataConsent,
+  recordServerEvidence,
   removeRequestAfterConsentLinkFailure,
 } from "../../lib/healthDataConsent.js";
+import {
+  AGB_VERSION,
+  PRIVACY_NOTICE_VERSION,
+  SITUATION_CONSENT_VERSION,
+  TOPIC_CONSENT_VERSION,
+} from "../../lib/healthDataConsentShared.js";
+import { MATCHING_TOPIC_LABELS } from "../../lib/matchingTopics.js";
 
 function JSONResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -79,13 +87,62 @@ const requestId = body.rid || body.anfrageId || null;
       if (!existing) return JSONResponse({ error: "REQUEST_NOT_FOUND" }, 404);
     }
 
-    const consent = await findActiveHealthDataConsent(
-      supabase,
-      body.intakeConsentToken,
-      requestId ? { requestId } : { requestId: null }
+    // Vier getrennte Bestätigungen (migrationsfrei über die bestehende
+    // Nachweistabelle): AGB- und Datenschutzhinweis-Bestätigung sind Pflicht
+    // und werden serverseitig mit Version und Zeitpunkt nachgewiesen.
+    if (body.agbAccepted !== true || body.agbVersion !== AGB_VERSION) {
+      return JSONResponse({ error: "AGB_ACCEPTANCE_REQUIRED" }, 403);
+    }
+    if (
+      body.privacyNoticeAcknowledged !== true ||
+      body.privacyNoticeVersion !== PRIVACY_NOTICE_VERSION
+    ) {
+      return JSONResponse({ error: "PRIVACY_NOTICE_REQUIRED" }, 403);
+    }
+
+    // Themenauswahl: nur bekannte Schlüssel, nur mit aktiver Topics-Einwilligung.
+    const selectedTopicKeys = Array.isArray(body.themen)
+      ? body.themen.filter((key) => key in MATCHING_TOPIC_LABELS)
+      : [];
+    let topicConsent = null;
+    if (selectedTopicKeys.length > 0) {
+      topicConsent = await findActiveHealthDataConsent(
+        supabase,
+        body.topicConsentToken,
+        {
+          expectedVersion: TOPIC_CONSENT_VERSION,
+          ...(requestId ? { requestId, allowUnlinked: true } : { requestId: null }),
+        }
+      );
+      if (!topicConsent) {
+        return JSONResponse({ error: "TOPIC_CONSENT_REQUIRED" }, 403);
+      }
+    }
+
+    // Persönliche Situationsangaben: nur mit aktiver Situations-Einwilligung.
+    const hasSituationData = Boolean(
+      String(body.anliegen || "").trim() ||
+        body.leidensdruck ||
+        String(body.verlauf || "").trim() ||
+        body.diagnose ||
+        String(body.ziel || "").trim() ||
+        body.check_suizid === true ||
+        body.check_gesundheit === true ||
+        String(body.terminwunsch_text || "").trim()
     );
-    if (!consent) {
-      return JSONResponse({ error: "HEALTH_DATA_CONSENT_REQUIRED" }, 403);
+    let situationConsent = null;
+    if (hasSituationData) {
+      situationConsent = await findActiveHealthDataConsent(
+        supabase,
+        body.situationConsentToken,
+        {
+          expectedVersion: SITUATION_CONSENT_VERSION,
+          ...(requestId ? { requestId, allowUnlinked: true } : { requestId: null }),
+        }
+      );
+      if (!situationConsent) {
+        return JSONResponse({ error: "SITUATION_CONSENT_REQUIRED" }, 403);
+      }
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -141,12 +198,13 @@ const requestId = body.rid || body.anfrageId || null;
       ? new Date(startAt.getTime() + 60 * 60000)
       : null;
 
-    // Anliegen zusammenbauen wie früher (Checkbox + Freitext)
+    // Anliegen zusammenbauen wie früher (Checkbox + Freitext);
+    // nur mit Einwilligung übermittelte Themen als öffentliche Bezeichnungen.
     let anliegenText = "";
-    if (Array.isArray(body.themen) && body.themen.length) {
+    if (topicConsent && selectedTopicKeys.length) {
       anliegenText += "Ausgewählte Themen:\n";
-      body.themen.forEach((t) => {
-        anliegenText += `• ${t}\n`;
+      selectedTopicKeys.forEach((key) => {
+        anliegenText += `• ${MATCHING_TOPIC_LABELS[key]}\n`;
       });
     }
     if (body.anliegen?.trim()) {
@@ -236,25 +294,38 @@ check_datenschutz: Boolean(body.check_datenschutz),
       finalRequestId = inserted.id;
     }
 
-    if (!requestId) {
-      try {
+    try {
+      // Einwilligungen der Anfrage zuordnen (bei neuer Anfrage) und die
+      // AGB-/Datenschutzhinweis-Bestätigung serverseitig nachweisen.
+      for (const consentRow of [topicConsent, situationConsent]) {
+        if (!consentRow) continue;
         const linked = await attachHealthDataConsent(
           supabase,
-          consent,
+          consentRow,
           finalRequestId
         );
         if (!linked) {
           throw new Error("HEALTH_DATA_CONSENT_LINK_FAILED");
         }
-      } catch {
-        console.error("HEALTH_DATA_CONSENT_LINK_FAILED");
+      }
+      await recordServerEvidence(supabase, {
+        requestId: finalRequestId,
+        textVersion: `agb-acceptance:${AGB_VERSION}`,
+      });
+      await recordServerEvidence(supabase, {
+        requestId: finalRequestId,
+        textVersion: `privacy-notice:${PRIVACY_NOTICE_VERSION}`,
+      });
+    } catch {
+      console.error("HEALTH_DATA_CONSENT_LINK_FAILED");
+      if (!requestId) {
         try {
           await removeRequestAfterConsentLinkFailure(supabase, finalRequestId);
         } catch {
           console.error("HEALTH_DATA_CONSENT_ROLLBACK_FAILED");
         }
-        return JSONResponse({ error: "CONSENT_UNAVAILABLE" }, 503);
       }
+      return JSONResponse({ error: "CONSENT_UNAVAILABLE" }, 503);
     }
 
     await ensureOpenConversation({

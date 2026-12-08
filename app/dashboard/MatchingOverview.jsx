@@ -165,7 +165,7 @@ export default function MatchingOverview({ getAccessToken }) {
   if (loading) {
     return (
       <section style={{ padding: 24, color: "#777" }}>
-        Lade Matching-Übersicht …
+        Lade Themen-Übersicht …
       </section>
     );
   }
@@ -181,7 +181,7 @@ export default function MatchingOverview({ getAccessToken }) {
           color: "#8A6D00",
         }}
       >
-        Matching-Übersicht konnte nicht geladen werden ({loadError}).
+        Themen-Übersicht konnte nicht geladen werden ({loadError}).
       </section>
     );
   }
@@ -195,12 +195,12 @@ export default function MatchingOverview({ getAccessToken }) {
         background: "#fff",
       }}
     >
-      <h2 style={{ marginTop: 0 }}>📊 Matching-Übersicht</h2>
+      <h2 style={{ marginTop: 0 }}>📊 Themen-Übersicht</h2>
       <p style={{ fontSize: 13, color: "#666", marginTop: 4 }}>
         Rein lesende Ansicht: effektive Themengewichtungen (0–{MAX_MATCHING_SCORE})
-        nach der produktiven Matching-Regel (DB-Wert, sonst statischer
-        teamData-Fallback – mit&nbsp;* markiert) und aktuelle
-        Intake-Verfügbarkeit. Änderungen sind hier nicht möglich.
+        nach der produktiven Sortierregel der thematischen Orientierung
+        (DB-Wert, sonst statischer teamData-Fallback – mit&nbsp;* markiert) und
+        aktuelle Intake-Verfügbarkeit. Änderungen sind hier nicht möglich.
       </p>
 
       {/* VERFÜGBARKEIT – ZUSAMMENFASSUNG */}
