@@ -7,8 +7,10 @@ dass die im
 [Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md)
 beschriebenen Arbeitspakete 1–3 umgesetzt sind (neuer Formularablauf,
 getrennte Einwilligungen, Reihenfolge ohne belastungs- und
-diagnosebasierte Faktoren, vollständige Liste). Bis dahin gilt die
-[Ist-Fassung](./datenschutzerklaerung-ist-fassung.md). Mit `[F‑Nr.]`
+diagnosebasierte Faktoren, vollständige Liste). Die vorbereitete
+[Ist-Fassung](./datenschutzerklaerung-ist-fassung.md) ist ebenfalls ein
+ungeprüfter Entwurf; aus ihr folgt keine Aussage über den aktuell
+veröffentlichten Text. Mit `[F‑Nr.]`
 markierte Angaben sind gemäß Fragenkatalog der
 [Statusübersicht](./rechtsdokumente-status-uebersicht.md) zu bestätigen;
 anwaltliche Prüfung erforderlich.
@@ -141,9 +143,11 @@ darstellen; er dient ausschließlich der Sortierung der Ergebnisliste.
 Berechnete Reihenfolgen werden nicht dauerhaft gespeichert.
 
 Verarbeitete Daten: Ihre ausgewählten Themengebiete und Suchkriterien
-sowie die Themenschwerpunkte der Fachpersonen. Rechtsgrundlage: Art. 6
-Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen auf Ihre
-Anfrage). **[Anwaltlich bestätigen.]**
+sowie die Themenschwerpunkte der Fachpersonen. Rechtsgrundlage für die
+freiwillige Themenorientierung ist Ihre Einwilligung nach Art. 6 Abs. 1
+lit. a DSGVO und, soweit Themen Gesundheitsdaten offenbaren, Ihre
+ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO.
+**[Anwaltlich bestätigen.]**
 
 Nach Ihrer Auswahl erhält die ausgewählte Fachperson Ihre Anfrage
 einschließlich Ihrer freiwilligen Angaben zur Vorbereitung des

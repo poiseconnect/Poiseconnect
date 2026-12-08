@@ -18,6 +18,10 @@ zwischen
 **der Fachperson** gemäß Kooperations- und Plattformdienstleistungsvertrag
 – nachfolgend „Verantwortliche“ –
 
+Name/Firma: __________________________________________________
+
+Anschrift: ____________________________________________________
+
 und der
 
 **Poise by Linda Leinweber GmbH**, Hamberg 21, 4813 Altmünster, Österreich
@@ -237,7 +241,6 @@ nicht automatisch die produktive Konfiguration oder Anbieter-Konten.
        (Betreiberbestätigung).
    - Keine inhaltlichen Angaben zur persönlichen Situation in
      Kalendereinträgen und Terminbestätigungen.
-    - Der Einwilligungsbeleg speichert im Repository-Design nur den Hash
    - Der Einwilligungsbeleg speichert im Repository-Design nur den Hash
        des zufälligen Tokens, Textversion, Erteilungszeit und Anfragebezug;
        der Token-Klartext wird nicht in dieser Tabelle gespeichert.
@@ -278,8 +281,8 @@ zu bestätigen; öffentliche Anbietertexte ersetzen diese Prüfung nicht.
 | Unterauftragsverarbeiter | Funktion | Sitz/Region | Transfergrundlage |
 |---|---|---|---|
 | Supabase | Datenbank und Backend (Hosting der Auftragsdaten) | Projektregion kontospezifisch; Vertragsgesellschaft im Konto prüfen | DPA und anwendbare Transferregeln; konkrete Grundlage je Konto prüfen |
-| Vercel Inc. (laut DPA für Pro-/Enterprise-Kunden) | Hosting der Anwendung | Projekt-/Runtime-Region kontospezifisch | DPA/Subprozessoren und anwendbare SCCs laut Vertrag prüfen |
-| Google | Google Calendar (Termindaten) | Anwendbares Google-Produkt und Region kontospezifisch | Workspace Data Processing Amendment nur falls auf das konkrete Konto anwendbar |
+| Vercel Inc. (laut DPA für Pro-/Enterprise-Kunden) | Hosting der Anwendung | Pro und Frankfurt vorgesehen; tatsächlicher Tarif und Projekt-/Runtime-Region noch zu bestätigen | DPA/Subprozessoren und anwendbare SCCs laut Vertrag prüfen |
+| Google | Google Calendar (Termindaten) | Workspace Business Starter eingerichtet, Domain bestätigt; Übernahme des bestehenden Kalenderkontos steht aus; Vertragsgesellschaft und Region kontospezifisch prüfen | Abschluss und Anwendbarkeit des Workspace Data Processing Amendment für das tatsächlich eingesetzte Konto prüfen |
 | Resend | E-Mail-Versand (u. a. Rechnungsversand der Verantwortlichen) | DPA nennt primäre Verarbeitung in den USA | DPA enthält EU-SCC; tatsächliche Übermittlungen und Ergänzungsmaßnahmen prüfen |
 
 **Öffentliche Primärquellen:** [Supabase DPA](https://supabase.com/legal/dpa),
@@ -295,6 +298,14 @@ sevDesk ist nach bestätigter Angabe **kein** Unterauftragsverarbeiter im
 Sinne dieser Vereinbarung: Es wird ausschließlich für Poise-eigene
 Rechnungen eingesetzt, nicht für Honorarrechnungen der Verantwortlichen
 an ihre Klient:innen.
+
+## Vertragsabschluss
+
+Ort, Datum: ___________________________________________________
+
+Für die verantwortliche Fachperson: ____________________________
+
+Für Poise by Linda Leinweber GmbH: _____________________________
 
 ---
 

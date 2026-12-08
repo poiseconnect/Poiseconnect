@@ -16,7 +16,6 @@ vorbereiten, technische Umstellung danach.
 | [AGB Dezember 2026](./agb-dezember-2026-aktualisiert.md) | neue Nutzungsbedingungen | Text fertig; direkte Auswahl ohne vorherige Themenauswahl ergänzt | anwaltliche Prüfung; Geltungsdatum F12 und AGB-Checkbox + A1/A3 vor Inkrafttreten (Abschnitt 5) |
 | [Kooperationsvertrag mit Anlagen A/B/C](./kooperationsvertrag-dezember-2026-aktualisiert.md) | neue Vertragsgrundlage Fachpersonen | Entwurf mit ausdrücklicher Anlage C für Vergütungsbeginn ab 01.10.2026 | anwaltliche Prüfung; allgemeines Inkrafttretensdatum F12 und Übergangsregelungen final abstimmen |
 | [Übergangsregelung AGB/KoopV](./agb-kooperationsvertrag-uebergangsregelung.md) | Inkrafttreten, Altfälle, Änderungsvorschläge | fertig | anwaltliche Prüfung |
-| [Auftragsverarbeitungsvereinbarung](./auftragsverarbeitungsvereinbarung-entwurf.md) inkl. Anlagen 1/2 | Art.-28-Vereinbarung, Versand mit KoopV | finalisierter Entwurf | F8 + F16 beantwortet, TOM-Bestätigung, anwaltliche Prüfung (inkl. Rollenmatrix/Art. 26) |
 | [Organisatorisches Löschkonzept](./loeschkonzept-organisatorisch.md) | Betriebsfassung Löschprozesse | fertig | F4/F7/F9 beantwortet + Rechts-/Steuerbestätigung der Fristen (F10) |
 | [Lösch-/Aufbewahrungskonzept (Analyse)](./loeschkonzept-entwurf.md), [Implementierungsplan](./loeschkonzept-implementierungsplan.md), [Rollenmatrix](./datenschutz-rollenmatrix.md), [Umstellungsplan](./geschaeftsmodell-umstellung-implementierungsplan.md) | interne Grundlagen | fertig | keine Veröffentlichung vorgesehen |
 
@@ -35,18 +34,16 @@ einem Faktor aus **Leidensdruck** (0,5–2,0; Pflichtangabe) und
 **Diagnose ja/nein** (+0,5; Pflichtauswahl) multipliziert wird.
 Angezeigt werden nur Fachpersonen mit Themenwert > 0.
 
-1. **Rechtsgrundlage vorhanden, aber lückenhaft informiert:** Es
+1. **Einwilligung und Informiertheit prüfen:** Es
    existiert eine ausdrückliche Einwilligung **vor** der Datenerhebung
    (Version `2026-10-16-v1`), die die Verarbeitung „zur Bearbeitung
    meiner Anfrage und Vermittlung an eine geeignete Fachperson“ deckt.
-   Die Verwendung von Leidensdruck/Diagnose für die Reihung lässt sich
-   darunter fassen (Art. 9 Abs. 2 lit. a DSGVO) – **aber nur, wenn die
-   veröffentlichte Datenschutzerklärung diese Logik beschreibt**. Die
-   derzeit veröffentlichte Erklärung (19.10.2026) tut das nicht.
-   → Die **Veröffentlichung der Ist-Fassung ist die zentrale
-   kurzfristige Maßnahme** und ersetzt insoweit keine Rechtsgrundlage,
-   sondern stellt die Informiertheit der bestehenden Einwilligung her
-   (für Neuanfragen ab Veröffentlichung).
+   Ob diese Einwilligung die Verwendung von Leidensdruck und Diagnose für
+   die Reihung wirksam abdeckt, ist rechtlich zu prüfen. Die bisherige
+   Datenschutzerklärung vom 19.10.2026 beschreibt diese Logik nicht.
+   → Eine korrigierte, geprüfte Information kann die Transparenz für
+   zukünftige Anfragen verbessern; sie heilt keine früheren Mängel und
+   ersetzt keine Prüfung von Freiwilligkeit und Rechtsgrundlage.
 2. **Pflichtcharakter ist das eigentliche Problem:** Leidensdruck und
    Diagnosefrage sind Pflichtangaben, obwohl sie für die bloße
    Kontaktaufnahme nicht erforderlich sind (Art. 5 Abs. 1 lit. c,
@@ -60,12 +57,11 @@ Angezeigt werden nur Fachpersonen mit Themenwert > 0.
    Einwilligung, aber ohne veröffentlichte Beschreibung der Logik
    verarbeitet. Risiko einordnen lassen (anwaltlich); die Scores wurden
    nicht gespeichert und nicht übermittelt, was das Risiko mindert.
-4. **Kein Art.-22-Fall:** keine ausschließlich automatisierte
-   Entscheidung (freie Auswahl, menschliche Bearbeitung); als Profiling
-   nach Art. 4 Nr. 4 DSGVO transparent beschrieben. DSFA-Erfordernis
-   bleibt zu prüfen (F19).
+4. **Art.-22-Abgrenzung:** Freie Auswahl und menschliche Bearbeitung
+   sprechen gegen eine ausschließlich automatisierte Entscheidung;
+   Profiling-Einordnung, mögliche Auswirkungen und DSFA-Erfordernis
+   bleiben rechtlich zu prüfen (F19).
 
-**Fazit:** Die gegenwärtige Verarbeitung ist als dokumentierte,
 **Fazit:** Die Geschäftsentscheidung legt für den Zielzustand eine
 ausschließlich thematische Orientierung fest. Die produktive
 Reihenfolgeberechnung verwendet derzeit weiterhin Belastungs-/Diagnose-
@@ -147,6 +143,10 @@ dort erneut, wo ein Teilpunkt noch offen ist.
    keine einheitliche Inhalts-/Metadatenfrist gefunden; Kontowert offen.
 - **F8 – Anbieter und Transfers:** Supabase-DPA ist laut Betreiberin
    eingebunden; KI-Datennutzung ist laut Betreiberin deaktiviert.
+   Google Workspace Business Starter ist eingerichtet und die Domain
+   bestätigt; die Übernahme des Kalenderkontos und der Google-AVV stehen
+   noch aus. Vercel Pro und Frankfurt sind vorgesehen; der tatsächliche
+   Umstellungsstand ist noch offen.
    Öffentliche Anbieter-
    dokumentation: Supabase-DPA verweist auf anwendbare Transferregeln und
    gewählte Projektregion; Vercel-DPA nennt Vercel Inc. und gilt laut
@@ -321,30 +321,40 @@ Teil der technischen Umsetzung, keine offene Produktentscheidung.
 
 ## 8. Einzige operative Freigabeliste
 
-**Zwingend vor Versand oder Veröffentlichung:**
+**Vor Vertragsversand und Unterzeichnung:**
 
-- Betreiberin bestätigt F1 (Verantwortlichkeitsverteilung, Shop-Impressum,
-  Datenschutzbeauftragte:r) und F9 (Vertretung/Monatsfrist).
-- F2–F5 und F11: tatsächliche Website-/Shop-Transfers, Tracking,
-  ActiveCampaign-Abmeldung, Klaviyo-Restbestand/Automationen und aktive
-  weitere Dienste technisch bzw. in den Konten verifizieren; nur belegte
-  Vorgänge in die Datenschutzerklärung aufnehmen.
-- F6–F8: Videodienst, Vercel-/Supabase-/Resend-Retention, Kontotarife,
-  Vertragsgesellschaften, Regionen, Transfergrundlagen und
-  KI-Datennutzung anhand der konkreten Konten bestätigen.
-- F10: Lösch- und Aufbewahrungsfristen rechtlich/steuerlich freigeben.
-- F12: allgemeines Inkrafttretensdatum des Kooperationsvertrags und
-  Geltungsdatum der AGB festlegen; Anlage C erlaubt den Vergütungsbeginn
-  ab 1. Oktober 2026 nur mit individueller ausdrücklicher Zustimmung.
-- F14/F15/F17–F19 und die AVV-Rollenmatrix durch Betreiberin/Kanzlei
-  klären, soweit für die tatsächlich angebotenen Funktionen und den
-  Vertragsversand relevant.
-- Kanzlei prüft AGB, Ist-/Ziel-Datenschutzerklärung, KoopV, AVV,
-  Übergang, Einwilligungstexte, Art.-26-Rollen und Übergangsrisiko;
-  Steuerberatung bestätigt die in Abschnitt 5 genannten Fragen.
+- Kooperationsvertrag, Anlagen A/B/C und AVV einschließlich Rollen,
+   TOMs, Unterauftragsverarbeitung, Q4-Rückwirkung und bestehenden
+   Ansprüchen anwaltlich prüfen. Die jeweils gewählte Vergütungsanlage,
+   den Status und die Vertragspartei im Einzelfall eintragen; Q4 nur
+   nach ausdrücklicher Zustimmung gemäß Anlage C abrechnen. Steuerliche
+   Behandlung und die manuelle Q4-Abrechnung prüfen.
+- Tatsächlich eingesetzte Unterauftragnehmer, ihre Vertragsgesellschaften,
+   Regionen, Transfergrundlagen und die umgesetzten TOMs für die AVV
+   belegen; offene Angaben in Anlage 2 nicht als bestätigt versenden.
+   Die Übernahme des bestehenden Google-Kalenderkontos ist ein separater
+   Vorgang und blockiert die Vorbereitung des Vertragspakets nicht. Der
+   ausstehende Google-AVV und die Datenflüsse müssen vor der tatsächlichen
+   Verarbeitung über das betreffende Workspace-Konto geklärt sein; die
+   derzeitige Kalenderanbindung ist für die AVV gesondert zu prüfen.
+- Allgemeines Inkrafttretensdatum und berechtigte Unterzeichnende je
+   Vertrag festlegen. Export innerhalb von 30 Tagen organisatorisch
+   absichern; bei unklarer Umsetzbarkeit die Klausel rechtlich prüfen.
 
-**Zwingend vor Inkrafttreten der AGB bzw. Ziel-Fassung, nicht vor bloßem
-Versand:** AGB-Checkbox mit Zeit-/Versionsnachweis; getrennte Consent-
+**Vor Veröffentlichung der Datenschutzerklärung:**
+
+- Verantwortlichkeiten und eine gegebenenfalls bestellte
+   Datenschutzbeauftragte klären; aktuelle Website-/Shop-Datenflüsse,
+   wirksame Einwilligungsblockierung, Newsletter-/Klaviyo-Konfiguration,
+   Videodienst, Empfänger und Transfergrundlagen kontobezogen verifizieren.
+- Tatsächliche Log-, Backup- und Anbieterfristen sowie rechtlich und
+   steuerlich erforderliche Lösch-/Aufbewahrungskriterien feststellen.
+   Beide Datenschutzfassungen und die bisherige Matching-Verarbeitung
+   anwaltlich prüfen; die Ist-Fassung nicht als Nachweis verwenden, dass
+   der Zielzustand bereits produktiv ist.
+
+**Vor Inkrafttreten der AGB bzw. Veröffentlichung der Ziel-Fassung:**
+AGB-Geltungsdatum festlegen; AGB-Checkbox mit Zeit-/Versionsnachweis; getrennte Consent-
 Scopes; rein thematische Sortierung ohne Gesundheits-/Eignungsfaktoren;
 vollständige Coachliste und direkte Auswahl; neue Themenliste; technische
 und rechtliche Abnahme der Änderungen. Keine Migration wird automatisch

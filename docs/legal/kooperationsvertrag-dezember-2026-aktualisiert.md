@@ -416,11 +416,25 @@ Die Abrechnung erfolgt quartalsweise gemäß § 5 des Kooperations- und Plattfor
 
 **Anlage C – Einvernehmliche Vergütungsregelung ab 1. Oktober 2026**
 
+**Fachperson:** _________________________________________________
+
+**Tätigkeitsland:** ______________________________________________
+
 **Datum der letzten Unterzeichnung:** ____________________________
 
 **Allgemeines Inkrafttretensdatum:** ______________________________
 
 **Einvernehmlicher Vergütungsbeginn:** 1. Oktober 2026
+
+**Vereinbartes Modell (genau eine Auswahl):**
+
+☐ Deutschland, Netzwerkstatus: 25 % des Nettohonorars gemäß Anlage A.
+
+☐ Deutschland, Partnerstatus: 30 % des Nettohonorars gemäß Anlage A.
+
+☐ Österreich, Netzwerkstatus: 37,50 € netto je Termin gemäß Anlage B.
+
+☐ Österreich, Partnerstatus: 45,00 € netto je Termin gemäß Anlage B.
 
 Die Fachperson stimmt ausdrücklich zu, dass die gewählte Vergütungsanlage
 Anlage A oder Anlage B für tatsächlich erbrachte kostenpflichtige

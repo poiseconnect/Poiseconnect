@@ -261,7 +261,7 @@ Ansprüche aus dem unmittelbar zwischen der Fachperson und den Klient:innen abge
 
 Eine eigene gesetzliche oder vertragliche Verantwortlichkeit von Poise bleibt hiervon unberührt.
 
-Zwingende gesetzliche Haftungsbestimmungen und Verbraucher bleiben uneingeschränkt bestehen.
+Zwingende gesetzliche Haftungsbestimmungen und Verbraucherrechte bleiben uneingeschränkt bestehen.
 
 **14. Dauer und Beendigung der Plattformnutzung**
 

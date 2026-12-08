@@ -1,13 +1,14 @@
 # Datenschutzerklärung für Poise (Ist-Fassung)
 
-**Status: veröffentlichungsfähige Fassung des gegenwärtigen tatsächlichen
-Stands. Stand: 7. Dezember 2026. Vor Veröffentlichung sind ausschließlich
-die mit `[F‑Nr.]` markierten Angaben zu bestätigen (Fragenkatalog in der
-[Statusübersicht](./rechtsdokumente-status-uebersicht.md)) und eine
-anwaltliche Prüfung durchzuführen.** Diese Fassung beschreibt den am
-7. Dezember 2026 gegen den produktiven Code (`origin/main`) verifizierten
-Zustand von Poise Connect, einschließlich der derzeit produktiven
-Reihenfolgeberechnung. Die Fassung für den Zeitpunkt nach der technischen
+**Status: Entwurf zur Beschreibung des gegenwärtigen Stands, nicht zur
+Veröffentlichung freigegeben. Stand: 7. Dezember 2026.** Vor einer
+Veröffentlichung müssen die in der
+[Statusübersicht](./rechtsdokumente-status-uebersicht.md) aufgeführten
+Angaben und Datenflüsse geprüft und die Erklärung anwaltlich geprüft
+werden. Diese Fassung beschreibt die am 7. Dezember 2026 anhand des
+Repository-Stands `origin/main` untersuchte Reihenfolgeberechnung. Der
+Repository-Stand ist nicht automatisch der tatsächliche Produktionsstand.
+Die Fassung für den Zeitpunkt nach der technischen
 Umstellung ist die
 [Ziel-Fassung](./datenschutzerklaerung-ziel-fassung.md); bei der
 Umstellung ist diese Ist-Fassung zu ersetzen.
@@ -77,8 +78,8 @@ insbesondere:
 | Dienstleister | Funktion |
 |---|---|
 | Supabase | Datenbank und Backend; DPA laut Betreiberin eingebunden. Gewählte Projektregion und Vertragskonto prüfen **[F8]** |
-| Vercel | Hosting der Anwendung; Laufzeit-Log-Retention hängt laut Anbieter von Tarif und Observability-Plus-Status ab **[F7/F8]** |
-| Google (Google Calendar) | Kalenderintegration und Terminverwaltung; anwendbare Google-Vertragsbedingungen prüfen **[F8]** |
+| Vercel | Hosting der Anwendung; Pro und Frankfurt sind vorgesehen, tatsächlicher Umstellungsstand und Log-Retention sind zu prüfen **[F7/F8]** |
+| Google (Google Calendar) | Kalenderintegration und Terminverwaltung; Workspace Business Starter eingerichtet und Domain bestätigt, Übernahme des bestehenden Kalenderkontos und Abschluss des AVV stehen aus **[F8]** |
 | Resend | E-Mail-Versand; DPA nennt primäre Verarbeitung in den USA und EU-Standardvertragsklauseln **[F7/F8]** |
 | sevDesk | Rechnungssoftware ausschließlich für Poise-eigene Rechnungen, nicht für Klient:innen-Honorarrechnungen der Fachpersonen |
 
