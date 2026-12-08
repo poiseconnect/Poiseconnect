@@ -98,38 +98,39 @@ zusätzlich den Draft-Status ein, damit ein paralleler Final-Submit nicht durch
 einen verspäteten Draft-Save zurückgesetzt werden kann. Der Formularclient
 blockiert Draft-Saves außerdem nach erfolgreichem Final-Submit.
 
-## Ausdrückliche Einwilligung für Gesundheitsangaben
+## Getrennte Intake-Einwilligungen
 
-Der Einstieg besteht aus einer eigenständigen Willkommensseite mit vorhandenem
-Poise-Logo, der Einwilligungsseite und anschließend den bisherigen zwölf
-Formularschritten. „Fragebogen starten“ öffnet ausschließlich die Einwilligung;
-von dort führt „Zurück“ zur Begrüßung. Die Fortschrittsanzeige zählt alle
-14 Ansichten. Interne Schrittwerte, Resume-Links und gespeicherte Draft-Schritte
-bleiben unverändert (0–11). Der Willkommenszustand ist nur im Arbeitsspeicher:
-Nach Neuladen erscheint die Begrüßung erneut, auch beim Wiederaufnehmen nach
-der bestehenden Linkprüfung. Das vorhandene Resume-Ziel wird erst nach der
-Einwilligung angezeigt.
+Vor Themenauswahl und persönlichen Situationsangaben zeigt die App zwei
+unabhängige, nicht vorausgewählte Einwilligungen. Die Themen-Einwilligung
+erlaubt Speicherung und Scoreberechnung der ausgewählten Themen; ohne sie ist
+eine Direktauswahl der Fachperson ohne Themen möglich. Die separate
+Situations-Einwilligung ist erforderlich, bevor Freitext, Belastung, Verlauf,
+Diagnose oder Ziele erfasst werden. Diese persönlichen Angaben beeinflussen
+nicht die Reihenfolge der Fachpersonen.
 
-Vor dem Anfrageformular zeigt die App eine separate, nicht vorausgewählte
-Einwilligung für potenziell gesundheitsbezogene Angaben. Bis eine
-serverseitige Einwilligung erfolgreich protokolliert ist, bleiben Formular,
-Matching und Zusammenfassung gesperrt. Anliegen, Leidensdruck, Diagnose und
-andere sensible Angaben werden nicht in Draft-Requests aufgenommen.
+`POST /api/intake-consent` erwartet für jede Einwilligung `accepted`, den
+Scope und die passende Textversion. Der Server stellt jeweils einen zufälligen
+Token aus; in `anfrage_health_data_consents` werden Token-Hash, Scope,
+Textversion, Erteilungszeitpunkt und Anfragebezug gespeichert. Draft-Saves
+enthalten weiterhin ausschließlich Kontakt-, Coach- und Organisationsdaten.
+Der finale Submit verlangt zusätzlich getrennte AGB- und
+Datenschutzhinweis-Versionen; sie werden in `anfrage_document_acceptances`
+pro Anfrage und Dokumenttyp nachgewiesen.
 
-`POST /api/intake-consent` erzeugt einen zufälligen Beleg und speichert in
-`anfrage_health_data_consents` nur dessen Hash, Textversion, Erteilungszeitpunkt
-und Anfragebezug. Die geschützten Formular-/Lese-Routen prüfen den aktiven
-Beleg. Bei Wiederherstellung werden bestehende sensible Felder erst nach einer
-neuen ausdrücklichen Einwilligung geladen. Ein Widerruf setzt den
-Widerrufszeitpunkt, verhindert spätere belegpflichtige Verarbeitung und löscht
-keine bestehenden Anfrageinhalte. Die Anfragetabellen werden durch die
-Migration nicht verändert; Bestandsdaten erhalten keinen automatisch gesetzten
-Consent. Newsletter-Anmeldungen über Klaviyo sind vorübergehend deaktiviert.
+Öffentliche Wiederaufnahme, Staff-Leseprojektion und `privacy_save_intake`
+prüfen Topics und persönliche Daten getrennt. Bestehende kombinierte
+Einwilligungen werden als `legacy_combined` geführt und nicht rückwirkend in
+die neuen Scopes übertragen. Widerruf ist scope-spezifisch und löscht keine
+bestehenden Inhalte. Newsletter-Anmeldungen über Klaviyo sind vorübergehend
+deaktiviert.
 
-Die Migration
-`supabase/migrations/20261017000000_anfrage_health_data_consent.sql` ist
-additiv und muss vor Produktivaktivierung separat freigegeben und kontrolliert
-angewendet werden. Sie wurde durch die Anwendung nicht ausgeführt.
+Die additive Migration
+`supabase/migrations/20261207000000_scoped_intake_consents.sql` ergänzt
+`anfragen.themen` als `text[]`, wenn die Spalte fehlt, und erweitert die
+Consent-Tabellen sowie P0-RPCs. Sie setzt die P0-Access-RPCs voraus. Die
+Migration wurde ausschließlich gegen eine synthetische, netzwerklose,
+wegwerfbare PostgreSQL-15-Instanz ausgeführt; sie wurde nicht auf Produktion
+angewendet. P0-Phase-1 ist laut Referenz kein bestätigter Produktionsstand.
 
 ## Klaviyo
 
@@ -1265,3 +1266,50 @@ Dateien dürfen nicht manuell geändert werden.
 
 Mehrere Resume-Modi und historische API-Pfade sind produktiv relevant. Sie
 sollten nicht ohne Workflow-Tests vereinfacht oder entfernt werden.
+
+## Lokale P0-Implementierung: stabile Anfrage und Betreuungsperioden
+
+Die freigegebene lokale Fortsetzung auf `fix/privacy-p0-phase1` verwendet
+weiterhin `anfragen.assigned_therapist_id` als aktuelle Ownerprojektion.
+Der nicht angewendete SQL-Entwurf
+`20261028000000_privacy_phase1_access.sql` ergaenzt Betreuungsperioden,
+monotone `care_version`, empfaengerbezogene Gesundheitsfreigaben,
+idempotente Transfernachweise und persistente Terminoperationsreservierungen.
+Es gibt keinen automatischen Backfill historischer Consent- oder
+Betreuungsnachweise.
+
+`coach-handover` nutzt eine atomare RPC statt Anfragekopien. Admins koennen
+einen Zielcoach bestimmen; Coaches geben den Fall an die Adminauswahl
+zurueck. Eine neue Klientenwahl braucht frische, versionsgebundene
+Adminauswahl und ausdrueckliche Empfaengerfreigabe. Draft-Neuauswahl ist bei
+aktuell intake-berechtigtem Coach und konfliktfreien Terminen moeglich.
+Historische Wunsch-/Adminangaben bleiben erhalten und begruenden keine Rechte.
+
+Sessions und Rechnungen bleiben an ihren historischen Ownern. Klientenrechnungs-
+Leserouten sind ownerbezogen; Invoice-Save und Session-Delete revalidieren
+den Actor und die aktuelle Betreuung in gesperrten DB-Operationen.
+Der Poise→Coach-/sevDesk-Arbeitsstrang bleibt unveraendert.
+
+Terminprovideraufrufe und Transfers teilen eine persistente Operationsgrenze,
+ohne Transaktion ueber HTTP. Unklare Ausgaenge bleiben offen. Bestehende
+Termine werden vom Transfer nicht geloescht, verschoben oder umgebucht.
+Proposals werden bei Anlage mit der aktuellen Betreuungs-Version versehen;
+veraltete Bestätigungen koennen den Owner nicht wieder zuruecksetzen.
+Der Legacy-Endpunkt `send-proposals` schreibt dieselben kanonischen
+`anfrage_id`-/`date`-Felder wie die uebrigen Proposalrouten.
+
+Messaging-Inhalte sind bis zu einer eigenen Kommunikations-/Dispatchfreigabe
+bewusst pausiert; aus einer neutralen Terminaktion darf keine automatische
+Health-/Messagingberechtigung entstehen. Eine neue leere Conversation ist
+bis dahin als `pending` modelliert; alte Inhalte bleiben gesperrt gespeichert.
+Siehe [Umsetzungsstand und Abnahmegrenzen](./privacy-handover-architecture-decision.md#16-lokaler-umsetzungsstand-nach-implementierungsfreigabe).
+
+Der lokale Endloeschpfad-Kandidat ersetzt den direkten Parent-DELETE durch den
+admingebundenen RPC `privacy_delete_request`. Bekannte Consent-, Care-,
+Messaging-, Re-Engagement-, Recovery-, Abrechnungs- und Terminabhaengigkeiten
+blockieren die Loeschung; unbekannte FK-Abhaengigkeiten rollen die gesamte
+Transaktion zurueck. Nur requestgebundene Kurzzeit-Recovery-Challenges werden
+bei erfolgreicher Loeschung mitentfernt. Migration und SQL-Abnahmetests sind
+nicht produktiv angewendet; SQL/RLS/Trigger-Assertions und 19
+Lock-Barrierefaelle bestanden in einem netzwerkisolierten PostgreSQL-15-
+Wegwerfcontainer. Das Test-Grundschema ist kein Abbild der produktiven Datenbank.

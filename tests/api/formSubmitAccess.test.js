@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
-  HEALTH_DATA_CONSENT_VERSION,
   hashHealthDataConsentToken,
 } from "../../app/lib/healthDataConsent.js";
 
@@ -16,6 +15,14 @@ vi.mock("../../app/lib/loadPublishedCoachingCosts.js", () => ({ loadPublishedCoa
 vi.mock("resend", () => ({ Resend: class { emails = { send: mocks.send }; } }));
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
+    rpc: vi.fn(async (name, args) => {
+      expect(name).toBe("privacy_save_intake");
+      if (mocks.race) return { data: null, error: { message: "REQUEST_NOT_FOUND" } };
+      if (mocks.consent.linkFails) return { data: null, error: { message: "CONSENT_LINK_FAILED" } };
+      mocks.writes.push(args.p_payload);
+      mocks.filters.push({ operation: "rpc", filters: [["booking_token", args.p_booking_token]] });
+      return { data: { id: args.p_request_id || "new-request" }, error: null };
+    }),
     from: (table) => {
       let operation = "select";
       let payload;
@@ -66,7 +73,7 @@ vi.mock("@supabase/supabase-js", () => ({
 }));
 import { POST } from "../../app/api/form-submit/route.js";
 const CONSENT_TOKEN = "c".repeat(64);
-const body = { anfrageId: "existing-request", booking_token: "synthetic-current-token", intakeConsentToken: CONSENT_TOKEN, email: "new@example.invalid", wunschtherapeut: "Testcoach", assigned_therapist_id: "coach-1" };
+const body = { anfrageId: "existing-request", booking_token: "synthetic-current-token", situationConsentToken: CONSENT_TOKEN, agbAccepted: true, agbVersion: "2026-12-07-v1", privacyNoticeAcknowledged: true, privacyNoticeVersion: "2026-12-07-v1", email: "new@example.invalid", wunschtherapeut: "Testcoach", assigned_therapist_id: "coach-1" };
 const request = (value) => {
   mocks.consent.request_id = value.anfrageId || null;
   return new Request("https://app.example.invalid/api/form-submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) });
@@ -80,9 +87,11 @@ describe("public request finalization access", () => {
       id: "consent-test-id",
       request_id: "existing-request",
       token_hash: hashHealthDataConsentToken(CONSENT_TOKEN),
-      text_version: HEALTH_DATA_CONSENT_VERSION,
+      consent_scope: "situation",
+      text_version: "2026-12-07-situation-v1",
       granted_at: "2026-10-16T10:00:00.000Z",
       revoked_at: null,
+      superseded_at: null,
     };
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://supabase.example.invalid");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "synthetic-key");
@@ -106,16 +115,16 @@ describe("public request finalization access", () => {
     expect(response.status).toBe(200);
     expect(mocks.writes).toHaveLength(1);
     expect(mocks.writes[0]).toMatchObject({ email: body.email, status: "neu" });
-    expect(mocks.filters.find(({ operation }) => operation === "update").filters).toContainEqual(["booking_token", body.booking_token]);
+    expect(mocks.filters.find(({ operation }) => operation === "rpc").filters).toContainEqual(["booking_token", body.booking_token]);
   });
   it("rejects sensitive form content without a recorded active consent", async () => {
     const response = await POST(
-      request({ ...body, intakeConsentToken: null, anliegen: "synthetic sensitive content" })
+      request({ ...body, situationConsentToken: null, anliegen: "synthetic sensitive content" })
     );
 
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({
-      error: "HEALTH_DATA_CONSENT_REQUIRED",
+      error: "SITUATION_CONSENT_REQUIRED",
     });
     expect(mocks.writes).toHaveLength(0);
     expect(mocks.send).not.toHaveBeenCalled();
@@ -130,12 +139,13 @@ describe("public request finalization access", () => {
     expect(mocks.ensure).not.toHaveBeenCalled();
   });
   it("preserves new public intake without requiring an existing token", async () => {
-    const response = await POST(request({ ...body, anfrageId: null, booking_token: null }));
+    const response = await POST(request({ ...body, anfrageId: null, booking_token: null,
+      situationConsentToken: null }));
     expect(response.status).toBe(200);
     expect(mocks.writes).toHaveLength(1);
-    expect(mocks.writes[0].booking_token).toMatch(/^[a-f0-9-]{36}$/);
+    expect(mocks.writes[0].booking_token).toBeUndefined();
   });
-  it("rolls back a newly created request if its consent cannot be linked", async () => {
+  it("fails closed on atomic consent-link failure without separate deletion or mail", async () => {
     mocks.consent.linkFails = true;
 
     const response = await POST(
@@ -143,8 +153,7 @@ describe("public request finalization access", () => {
     );
 
     expect(response.status).toBe(503);
-    expect(mocks.rollbacks).toHaveLength(1);
-    expect(mocks.rollbacks[0]).toContainEqual(["id", "new-request"]);
+    expect(mocks.rollbacks).toHaveLength(0);
     expect(mocks.ensure).not.toHaveBeenCalled();
     expect(mocks.send).not.toHaveBeenCalled();
   });

@@ -145,15 +145,16 @@ describe("severity-weighted qualification", () => {
     expect(noThemeCoach.isVisible).toBe(false);
   });
 
-  it("wendet die neuen Dependencies für Leidensdruck und Diagnose im aktiven useMemo an", () => {
+  it("sortiert die öffentliche Coachliste ausschließlich nach Themenwerten und zeigt alle Coaches", () => {
     const pageClientSource = readFileSync(
       new URL("../../app/page-client.jsx", import.meta.url),
       "utf8"
     );
 
-    expect(pageClientSource).toMatch(
-      /form\.themen,\s*form\.leidensdruck,\s*form\.diagnose,/
-    );
+    expect(pageClientSource).toContain("_score: themeScore");
+    expect(pageClientSource).not.toContain("getWeightedQualificationBonus");
+    expect(pageClientSource).not.toContain("roleBonus + qualificationBonus");
+    expect(pageClientSource).not.toContain("_themeScore > 0");
   });
 
   it("behandelt leere und unbekannte Leidensdruckwerte neutral", () => {
