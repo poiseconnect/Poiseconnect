@@ -4,13 +4,15 @@ import { hashHealthDataConsentToken } from "../../app/lib/healthDataConsent.js";
 
 const queryConfig = vi.hoisted(() => ({
   selectFields: "",
-  consentValid: false,
+  topicConsentValid: false,
+  situationConsentValid: false,
   eqId: null,
   eqToken: null,
   mockData: null,
   mockError: null,
 }));
 const CONSENT_TOKEN = "d".repeat(64);
+const TOPIC_TOKEN = "e".repeat(64);
 
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
@@ -18,9 +20,16 @@ vi.mock("@supabase/supabase-js", () => ({
       expect(name).toBe("privacy_read_public_health");
       expect(args).toEqual({ p_request_id: "anfrage-123",
         p_booking_token: "token-uuid-123",
-        p_consent_hash: hashHealthDataConsentToken(CONSENT_TOKEN) });
-      return { data: queryConfig.consentValid ? { anliegen: queryConfig.mockData.anliegen } : null,
-        error: null };
+        p_consent_hash: expect.any(String) });
+      if (args.p_consent_hash === hashHealthDataConsentToken(TOPIC_TOKEN)) {
+        return { data: queryConfig.topicConsentValid
+          ? { themen: queryConfig.mockData.themen } : null, error: null };
+      }
+      if (args.p_consent_hash === hashHealthDataConsentToken(CONSENT_TOKEN)) {
+        return { data: queryConfig.situationConsentValid
+          ? { anliegen: queryConfig.mockData.anliegen } : null, error: null };
+      }
+      return { data: null, error: null };
     }),
     from: vi.fn((table) => {
       if (table === "anfrage_health_data_consents") {
@@ -112,7 +121,7 @@ import {
   PUBLIC_REQUEST_SELECT_FIELDS,
 } from "../../app/api/public-request/route.js";
 
-function getRequestUrl(id, token, consentToken = null) {
+function getRequestUrl(id, token, topicToken = null, situationToken = null) {
   let url = `https://app.example.invalid/api/public-request`;
   const params = [];
   if (id) params.push(`id=${encodeURIComponent(id)}`);
@@ -120,9 +129,10 @@ function getRequestUrl(id, token, consentToken = null) {
   if (params.length) url += `?${params.join("&")}`;
   return new Request(url, {
     method: "GET",
-    headers: consentToken
-      ? { "x-health-data-consent": consentToken }
-      : {},
+    headers: {
+      ...(topicToken ? { "x-topic-consent": topicToken } : {}),
+      ...(situationToken ? { "x-situation-consent": situationToken } : {}),
+    },
   });
 }
 
@@ -131,7 +141,8 @@ describe("public request route security fix", () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = "https://example.supabase.co";
     process.env.SUPABASE_SERVICE_ROLE_KEY = "test-key";
     queryConfig.selectFields = "";
-    queryConfig.consentValid = false;
+    queryConfig.topicConsentValid = false;
+    queryConfig.situationConsentValid = false;
     queryConfig.eqId = null;
     queryConfig.eqToken = null;
     queryConfig.mockError = null;
@@ -161,10 +172,10 @@ describe("public request route security fix", () => {
     };
   });
 
-  it("returns sensitive fields only with a matching, active consent token", async () => {
-    queryConfig.consentValid = true;
+  it("returns personal situation fields only with a matching situation consent", async () => {
+    queryConfig.situationConsentValid = true;
     const res = await GET(
-      getRequestUrl("anfrage-123", "token-uuid-123", CONSENT_TOKEN)
+      getRequestUrl("anfrage-123", "token-uuid-123", null, CONSENT_TOKEN)
     );
 
     expect(res.status).toBe(200);
@@ -177,10 +188,26 @@ describe("public request route security fix", () => {
     expect(json.request.booking_token).toBeUndefined();
     expect(queryConfig.selectFields).toBe(PUBLIC_REQUEST_BASE_SELECT_FIELDS);
     expect(json.request.anliegen).toBe("Mehr Ruhe finden");
+    expect(json.request.themen).toBeUndefined();
+    expect(json.situationConsentRequired).toBe(false);
+    expect(json.topicConsentRequired).toBe(true);
     expect(queryConfig.selectFields).not.toContain("*");
     expect(queryConfig.selectFields).not.toContain("booking_token");
     expect(queryConfig.eqId).toBe("anfrage-123");
     expect(queryConfig.eqToken).toBe("token-uuid-123");
+  });
+
+  it("returns selected topics without disclosing personal situation fields", async () => {
+    queryConfig.topicConsentValid = true;
+    const res = await GET(
+      getRequestUrl("anfrage-123", "token-uuid-123", TOPIC_TOKEN)
+    );
+    const json = await res.json();
+    expect(res.status).toBe(200);
+    expect(json.request.themen).toEqual(["stress"]);
+    expect(json.request.anliegen).toBeUndefined();
+    expect(json.topicConsentRequired).toBe(false);
+    expect(json.situationConsentRequired).toBe(true);
   });
 
   it("does not disclose existing health data until the user grants again", async () => {
@@ -237,7 +264,8 @@ describe("public request route security fix", () => {
     expect(clientCode).toContain("tokenFromUrl");
     expect(clientCode).toContain("&token=");
     expect(clientCode).toContain("public-request?id=");
-    expect(clientCode).toContain("x-health-data-consent");
+    expect(clientCode).toContain("x-topic-consent");
+    expect(clientCode).toContain("x-situation-consent");
   });
 
   it("includes token parameter in link generators admin-forward and forward-request", () => {

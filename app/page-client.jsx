@@ -10,7 +10,6 @@ import StepIndicator from "./components/StepIndicator";
 import TeamCarousel from "./components/TeamCarousel";
 import { mergeFormTeamMembers } from "./lib/formTeamMembers";
 import { SELF_PAYMENT_NOTICE } from "./lib/coachingCosts";
-import { getWeightedQualificationBonus } from "./lib/qualificationBonus";
 import { MATCHING_TOPICS } from "./lib/matchingTopics";
 import { teamData } from "./lib/teamData";
 import {
@@ -312,11 +311,15 @@ const requestFinalizedRef = useRef(false);
 const [bookingToken, setBookingToken] = useState(null);
 const [savingDraft, setSavingDraft] = useState(false);
 const [submitting, setSubmitting] = useState(false);
-const [healthDataConsentToken, setHealthDataConsentToken] = useState("");
-const [healthDataConsentGranted, setHealthDataConsentGranted] = useState(false);
+const [topicConsentToken, setTopicConsentToken] = useState("");
+const [situationConsentToken, setSituationConsentToken] = useState("");
+const [topicConsentGranted, setTopicConsentGranted] = useState(false);
+const [situationConsentGranted, setSituationConsentGranted] = useState(false);
+const [directSelectionMode, setDirectSelectionMode] = useState(false);
+const consentGateComplete = topicConsentGranted || directSelectionMode;
 const [healthDataConsentBusy, setHealthDataConsentBusy] = useState(false);
 const [healthDataConsentError, setHealthDataConsentError] = useState("");
-const displayStep = !welcomeCompleted ? 0 : !healthDataConsentGranted ? 1 : step + 2;
+const displayStep = !welcomeCompleted ? 0 : !consentGateComplete ? 1 : step + 2;
  const [formStartedAt] = useState(Date.now());
 // 🔑 WICHTIG: dieser State hat gefehlt
 const [assignedTherapistId, setAssignedTherapistId] = useState(
@@ -347,6 +350,7 @@ const [form, setForm] = useState({
   geburtsdatum: "",
   beschaeftigungsgrad: "",
   check_datenschutz: false,
+  check_agb: false,
   check_online_setting: false,
   check_gesundheit: false,
   newsletter_consent: false,
@@ -506,8 +510,10 @@ return [...teamMembers].sort((a, b) => {
     return age > 18 || (age === 18 && m >= 0);
   };
 
-  const next = () => setStep((s) => s + 1);
-  const back = () => setStep((s) => s - 1);
+  const next = () => setStep((s) => s === 0 && !situationConsentGranted ? 5 : s + 1);
+  const back = () => setStep((s) => s === 5 && !situationConsentGranted
+    ? (topicConsentGranted ? 0 : 5)
+    : s - 1);
 
   // Coachwechsel: nur coachabhängige Felder zurücksetzen, restliche
   // Formulardaten (Anliegen, Kontaktdaten, frühe Zeitpräferenz) bleiben erhalten.
@@ -569,7 +575,6 @@ const matchedTeam = useMemo(() => {
   return baseTeam
     .map((m) => {
       let themeScore = 0;
-      let roleBonus = 0;
 
       const dbScores = dbMatchingScores[String(m.id)] || {};
       const fallbackScores = m.scores || {};
@@ -577,38 +582,17 @@ const matchedTeam = useMemo(() => {
       form.themen.forEach((t) => {
         const basisScore = dbScores[t] ?? fallbackScores[t] ?? 0;
         themeScore += Number(basisScore) || 0;
-
-        const ausbildung = ROLE_TO_AUSBILDUNG(m.role);
-        roleBonus += AUSBILDUNGS_BONUS?.[ausbildung]?.[t] ?? 0;
       });
-
-      const qualificationBonus = getWeightedQualificationBonus({
-        qualificationLevel: m.qualificationLevel,
-        leidensdruck: form.leidensdruck,
-        diagnose: form.diagnose,
-      });
-      const finalScore = themeScore + roleBonus + qualificationBonus;
 
       return {
         ...m,
         _themeScore: themeScore,
-        _roleBonus: roleBonus,
-        _qualificationBonus: qualificationBonus,
-        _score: finalScore,
+        _score: themeScore,
       };
-    })
-    .filter((m) => {
-      if (form.themen.length > 0) {
-        return m._themeScore > 0;
-      }
-
-      return true;
     })
     .sort((a, b) => b._score - a._score);
 }, [
   form.themen,
-  form.leidensdruck,
-  form.diagnose,
   form.coaching_typ,
   dbMatchingScores,
   teamMembers,

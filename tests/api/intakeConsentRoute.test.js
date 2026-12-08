@@ -116,13 +116,16 @@ describe("POST /api/intake-consent", () => {
       if (name === "privacy_authorize_recipient") return { data: true, error: null };
       const request = mocks.requests.find((row) =>
         row.id === args.p_request_id && row.booking_token === args.p_booking_token);
-      if (name === "privacy_grant_intake_consent") {
+      if (name === "privacy_grant_scoped_intake_consent") {
         if (args.p_request_id && !request) {
           return { data: null, error: { message: "REQUEST_NOT_FOUND" } };
         }
         const row = { id: `consent-${mocks.consents.length + 1}`,
           request_id: args.p_request_id, token_hash: args.p_token_hash,
-          text_version: "2026-10-16-v1", granted_at: "2026-10-27T10:00:00Z",
+          consent_scope: args.p_scope,
+          text_version: args.p_scope === "topics"
+            ? "2026-12-07-topics-v1" : "2026-12-07-situation-v1",
+          granted_at: "2026-10-27T10:00:00Z",
           revoked_at: null };
         mocks.consents.push(row);
         return { data: row.id, error: null };
@@ -140,22 +143,38 @@ describe("POST /api/intake-consent", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
-  it("records a versioned grant without storing or returning client-entered fields", async () => {
-    const response = await POST(request({ action: "grant" }));
+  it("requires explicit scoped consent and records only its version and proof hash", async () => {
+    const response = await POST(request({ action: "grant", accepted: true,
+      scope: "topics", version: "2026-12-07-topics-v1" }));
     const result = await response.json();
 
     expect(response.status).toBe(200);
-    expect(result.version).toBe("2026-10-16-v1");
+    expect(result.version).toBe("2026-12-07-topics-v1");
+    expect(result.scope).toBe("topics");
     expect(result.consentToken).toMatch(/^[a-f0-9]{64}$/);
     expect(mocks.consents).toHaveLength(1);
     expect(mocks.consents[0]).toMatchObject({
       request_id: null,
       token_hash: hashHealthDataConsentToken(result.consentToken),
+      consent_scope: "topics",
       text_version: result.version,
       granted_at: expect.any(String),
       revoked_at: null,
     });
     expect(JSON.stringify(mocks.consents[0])).not.toContain(result.consentToken);
+  });
+
+  it("rejects missing acceptance, unknown scopes, and version mismatches", async () => {
+    for (const body of [
+      { action: "grant", scope: "topics", version: "2026-12-07-topics-v1" },
+      { action: "grant", accepted: true, scope: "unknown", version: "v1" },
+      { action: "grant", accepted: true, scope: "situation", version: "2026-12-07-topics-v1" },
+    ]) {
+      const response = await POST(request(body));
+      expect(response.status).toBe(400);
+    }
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.consents).toHaveLength(0);
   });
 
   it("requires the existing request booking token before recording a grant", async () => {
@@ -164,6 +183,9 @@ describe("POST /api/intake-consent", () => {
         action: "grant",
         requestId: "request-1",
         booking_token: "wrong-token",
+        accepted: true,
+        scope: "situation",
+        version: "2026-12-07-situation-v1",
       })
     );
 
@@ -177,6 +199,9 @@ describe("POST /api/intake-consent", () => {
         action: "grant",
         requestId: "request-1",
         booking_token: "booking-token",
+        accepted: true,
+        scope: "situation",
+        version: "2026-12-07-situation-v1",
       })
     );
     const { consentToken } = await grantResponse.json();
@@ -202,6 +227,9 @@ describe("POST /api/intake-consent", () => {
         action: "grant",
         requestId: "request-1",
         booking_token: "booking-token",
+        accepted: true,
+        scope: "situation",
+        version: "2026-12-07-situation-v1",
       })
     );
     const { consentToken } = await grantResponse.json();

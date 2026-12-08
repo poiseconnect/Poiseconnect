@@ -7,6 +7,10 @@ import PageClient from "../../app/page-client.jsx";
 import {
   HEALTH_DATA_CONSENT_TEXT,
   HEALTH_DATA_CONSENT_VERSION,
+  SITUATION_CONSENT_SCOPE,
+  SITUATION_CONSENT_VERSION,
+  TOPIC_CONSENT_SCOPE,
+  TOPIC_CONSENT_VERSION,
 } from "../../app/lib/healthDataConsentShared.js";
 
 vi.mock("next/navigation", () => ({
@@ -89,6 +93,14 @@ describe("intake welcome screen", () => {
 });
 
 describe("health-data consent form gate", () => {
+  it("keeps topic and personal-situation consent scopes separately versioned", () => {
+    expect(TOPIC_CONSENT_SCOPE).toBe("topics");
+    expect(SITUATION_CONSENT_SCOPE).toBe("situation");
+    expect(TOPIC_CONSENT_VERSION).not.toBe(SITUATION_CONSENT_VERSION);
+    expect(TOPIC_CONSENT_VERSION).not.toBe(HEALTH_DATA_CONSENT_VERSION);
+    expect(SITUATION_CONSENT_VERSION).not.toBe(HEALTH_DATA_CONSENT_VERSION);
+  });
+
   it("uses a separate, versioned consent and a privacy-policy link", () => {
     const source = readFileSync("app/page-client.jsx", "utf8");
 

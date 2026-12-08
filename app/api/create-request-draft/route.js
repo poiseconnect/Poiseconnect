@@ -2,9 +2,6 @@ export const dynamic = "force-dynamic";
 
 import { createClient } from "@supabase/supabase-js";
 import { buildDraftRecoveryFields } from "../../lib/draftRecovery.js";
-import {
-  findActiveHealthDataConsent,
-} from "../../lib/healthDataConsent.js";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -41,19 +38,7 @@ const {
   structured_time_preference,
   draft_recovery_consent,
   draft_current_step,
-  intakeConsentToken,
 } = body || {};
-
-    const consent = await findActiveHealthDataConsent(
-      supabase,
-      intakeConsentToken,
-      anfrageId
-        ? { requestId: anfrageId }
-        : { requestId: null }
-    );
-    if (!consent) {
-      return json({ error: "HEALTH_DATA_CONSENT_REQUIRED" }, 403);
-    }
 
     if (anfrageId) {
       if (typeof booking_token !== "string" || !booking_token.trim()) {
@@ -128,14 +113,14 @@ match_state: "draft",
     const { data, error } = await supabase.rpc("privacy_save_intake", {
       p_request_id: anfrageId || null,
       p_booking_token: booking_token || null,
-      p_consent_id: consent.id,
+      p_consent_id: null,
       p_payload: payload,
       p_draft: true,
     });
     if (error || !data?.id) {
       const conflicts = [
         "REQUEST_ALREADY_FINALIZED", "INTAKE_RECIPIENT_CHANGE_REQUIRES_APPROVAL",
-        "RECIPIENT_CONSENT_REQUIRED", "HEALTH_DATA_CONSENT_REQUIRED",
+        "RECIPIENT_CONSENT_REQUIRED",
       ];
       const code = error?.message;
       console.error("DRAFT_SAVE_UNAVAILABLE", { code: error?.code || null });

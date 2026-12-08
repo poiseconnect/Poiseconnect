@@ -10,7 +10,8 @@ describe("central sensitive field projection", () => {
     const [result] = mergeRequestHealth([request], [{ id: request.id, __healthAllowed: false }]);
     for (const key of HEALTH_DATA_FIELDS) expect(result).not.toHaveProperty(key);
     expect(result).toEqual({ id: request.id, status: "active", invoice_with_vat: false,
-      sensitiveDataAccessRequired: true });
+      sensitiveDataAccessRequired: true, situationConsentRequired: true,
+      topicConsentRequired: true });
   });
 
   it("drops the entire stale live-case row if the current owner check no longer authorizes A", () => {
@@ -19,12 +20,25 @@ describe("central sensitive field projection", () => {
 
   it("merges only the explicit sensitive allowlist from the RPC", () => {
     const [result] = mergeRequestHealth([request], [{ id: request.id,
-      __healthAllowed: true, anliegen: "authorized-synthetic", reply_alias: "not-for-client" }]);
+      __healthAllowed: true, __topicsAllowed: false,
+      anliegen: "authorized-synthetic", themen: ["stress"], reply_alias: "not-for-client" }]);
     expect(result.anliegen).toBe("authorized-synthetic");
+    expect(result).not.toHaveProperty("themen");
     expect(result).not.toHaveProperty("diagnose");
     expect(result).not.toHaveProperty("reply_alias");
     expect(result).not.toHaveProperty("__healthAllowed");
-    expect(result.sensitiveDataAccessRequired).toBe(false);
+    expect(result.situationConsentRequired).toBe(false);
+    expect(result.topicConsentRequired).toBe(true);
+  });
+
+  it("can expose selected topics without exposing personal situation fields", () => {
+    const [result] = mergeRequestHealth([request], [{ id: request.id,
+      __healthAllowed: false, __topicsAllowed: true,
+      themen: ["stress"], anliegen: "synthetic personal narrative" }]);
+    expect(result.themen).toEqual(["stress"]);
+    expect(result).not.toHaveProperty("anliegen");
+    expect(result.situationConsentRequired).toBe(true);
+    expect(result.topicConsentRequired).toBe(false);
   });
 
   it("does not merge a sensitive payload when the RPC explicitly denies consent", () => {

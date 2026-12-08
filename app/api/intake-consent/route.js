@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { createClient } from "@supabase/supabase-js";
 import {
-  HEALTH_DATA_CONSENT_VERSION,
+  consentVersionForScope,
   hashHealthDataConsentToken,
   newHealthDataConsentToken,
 } from "../../lib/healthDataConsent.js";
@@ -58,12 +58,17 @@ export async function POST(req) {
     }
 
     if (body.action === "grant") {
+      const version = consentVersionForScope(body.scope);
+      if (body.accepted !== true || !version || body.version !== version) {
+        return json({ error: "SCOPED_CONSENT_REQUIRED" }, 400);
+      }
       const requestId = body.requestId || null;
       const token = newHealthDataConsentToken();
-      const { data, error } = await supabase.rpc("privacy_grant_intake_consent", {
+      const { data, error } = await supabase.rpc("privacy_grant_scoped_intake_consent", {
         p_request_id: requestId,
         p_booking_token: body.booking_token || null,
         p_token_hash: hashHealthDataConsentToken(token),
+        p_scope: body.scope,
       });
 
       if (error || !data) {
@@ -74,7 +79,7 @@ export async function POST(req) {
         return json({ error: "CONSENT_UNAVAILABLE" }, 503);
       }
 
-      return json({ consentToken: token, version: HEALTH_DATA_CONSENT_VERSION });
+      return json({ consentToken: token, version, scope: body.scope });
     }
 
     if (body.action === "revoke") {

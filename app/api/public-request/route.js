@@ -72,7 +72,6 @@ export async function GET(req) {
       return json({ error: "SUPABASE_NOT_CONFIGURED" }, 500);
     }
 
-    const consentToken = req.headers.get("x-health-data-consent");
     const { data, error } = await supabase
       .from("anfragen")
       .select(PUBLIC_REQUEST_BASE_SELECT_FIELDS)
@@ -84,8 +83,10 @@ export async function GET(req) {
       return json({ error: "REQUEST_NOT_FOUND" }, 404);
     }
 
-    let health = null;
-    if (hasHealthDataConsentToken(consentToken)) {
+    const topicToken = req.headers.get("x-topic-consent");
+    const situationToken = req.headers.get("x-situation-consent");
+    const readScope = async (consentToken) => {
+      if (!hasHealthDataConsentToken(consentToken)) return null;
       const { data: result, error: healthError } = await supabase.rpc(
         "privacy_read_public_health", {
           p_request_id: id,
@@ -93,15 +94,20 @@ export async function GET(req) {
           p_consent_hash: hashHealthDataConsentToken(consentToken),
         }
       );
-      if (healthError) {
-        console.error("HEALTH_DATA_ACCESS_UNAVAILABLE");
-        return json({ error: "HEALTH_DATA_ACCESS_UNAVAILABLE" }, 503);
-      }
-      health = result;
-    }
+      if (healthError) throw new Error("HEALTH_DATA_ACCESS_UNAVAILABLE");
+      return result;
+    };
+    const [topics, situation] = await Promise.all([
+      readScope(topicToken),
+      readScope(situationToken),
+    ]).catch(() => {
+      throw new Error("HEALTH_DATA_ACCESS_UNAVAILABLE");
+    });
     return json({
-      request: { ...data, ...(health || {}) },
-      sensitiveDataConsentRequired: !health,
+      request: { ...data, ...(topics || {}), ...(situation || {}) },
+      topicConsentRequired: !topics,
+      situationConsentRequired: !situation,
+      sensitiveDataConsentRequired: !topics || !situation,
     });
   } catch (err) {
     console.error("PUBLIC REQUEST ERROR");

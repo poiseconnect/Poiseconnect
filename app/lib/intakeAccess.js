@@ -1,4 +1,8 @@
-import { HEALTH_DATA_FIELDS } from "./healthDataConsent.js";
+import {
+  HEALTH_DATA_FIELDS,
+  PERSONAL_SITUATION_FIELDS,
+  TOPIC_DATA_FIELDS,
+} from "./healthDataConsent.js";
 import { currentMeetingLinkOverride } from "./meetingLinkScope.js";
 
 export async function readRequestHealth(supabase, requestIds, actorId) {
@@ -26,10 +30,16 @@ export function mergeRequestHealth(requests, healthRows) {
     return {
       ...base,
       ...Object.fromEntries(
-        HEALTH_DATA_FIELDS.filter((key) => health.__healthAllowed === true && Object.hasOwn(health, key))
+        PERSONAL_SITUATION_FIELDS.filter((key) => health.__healthAllowed === true && Object.hasOwn(health, key))
           .map((key) => [key, health[key]])
       ),
-      sensitiveDataAccessRequired: health.__healthAllowed !== true,
+      ...Object.fromEntries(
+        TOPIC_DATA_FIELDS.filter((key) => health.__topicsAllowed === true && Object.hasOwn(health, key))
+          .map((key) => [key, health[key]])
+      ),
+      sensitiveDataAccessRequired: health.__healthAllowed !== true || health.__topicsAllowed !== true,
+      situationConsentRequired: health.__healthAllowed !== true,
+      topicConsentRequired: health.__topicsAllowed !== true,
     };
   });
 }
