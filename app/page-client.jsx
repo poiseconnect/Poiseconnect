@@ -417,6 +417,8 @@ const isAdminResume =
 const [errors, setErrors] = useState({});
 
 const [loadingMatchingScores, setLoadingMatchingScores] = useState(false);
+const [availableTherapists, setAvailableTherapists] = useState([]);
+const [loadingAvailability, setLoadingAvailability] = useState(false);
 
 // STEP 10 – Termine
 const [slots, setSlots] = useState([]);
