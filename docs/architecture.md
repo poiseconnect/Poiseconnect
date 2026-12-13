@@ -1131,6 +1131,17 @@ UI-Logik entfallen. Implementierung erst nach den Rückmeldungen entscheiden.
 
 ## Verfügbarkeit, Admin und Termine
 
+Der lokal geprüfte Intake-Hotfix vom 13.12.2026 auf Basis von `5c76fd7`
+stellt die entfernten Availability-States wieder her und verknüpft vor dem
+Empfängernachweis bereits erteilte, noch unzugeordnete Einwilligungen sicher
+mit der tokenautorisierten Anfrage. Er nutzt ausschließlich die bestehenden
+Tabellen `anfragen` und `anfrage_health_data_consents` sowie deren vorhandene
+Service-Role-Rechte; keine neue Migration, Policy, RPC oder Triggeränderung.
+Die Zuordnung erfolgt durch den bestehenden bedingten Update-Helper;
+fremde Zuordnungen bleiben ausgeschlossen. Dieser lokale Stand bestätigt
+keinen produktiven Rollout. Testgrenzen, Recovery-SQL und Freigabeplan:
+[Intake-Hotfix](operations/intake-hotfix-2026-12.md).
+
 Folgende Konzepte sind strikt getrennt:
 
 1. `available_for_intake`: Nimmt ein Coach neue Klient:innen an?

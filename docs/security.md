@@ -374,8 +374,12 @@ Draft-Erinnerungs-Consent. Die aktuelle Textversion wird zentral in
 Der Client erhält ein zufälliges Consent-Token; in
 `anfrage_health_data_consents` wird ausschließlich dessen SHA-256-Hash sowie
 Anfrage-ID, Textversion, Erteilungszeitpunkt und optionaler Widerrufszeitpunkt
-gespeichert. Der Beleg wird beim Draft bzw. finalen Request mit der Anfrage
-verknüpft. `form-submit`, `create-request-draft` und der sensible Teil von
+gespeichert. Neutrale Drafts erfordern keinen Gesundheits-Consent. Vor der
+Empfängerfreigabe prüft `intake-consent` Anfrage-ID und aktuellen Booking-Token
+und ordnet einen aktiven, versionskonformen, noch unverknüpften Beleg mit
+`request_id IS NULL AND revoked_at IS NULL` bedingt zu. Fremdzuordnungen werden
+abgelehnt; nach der Zuordnung wird die aktive Bindung erneut gelesen, bevor
+der Empfängernachweis geschrieben wird. `form-submit` und der sensible Teil von
 `GET /api/public-request` verlangen einen aktiven Beleg. Der öffentliche
 Request-Leseweg gibt ohne einen zur Anfrage passenden Beleg keine sensiblen
 Felder zurück. Wiederherstellung öffnet deshalb zunächst nur die nicht

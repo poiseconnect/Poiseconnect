@@ -1,11 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { useSearchParams } from "next/navigation";
 import PageClient from "../../app/page-client.jsx";
 import {
   AGB_VERSION,
+  HEALTH_DATA_RECIPIENT_NOTICE_VERSION,
   PRIVACY_NOTICE_VERSION,
   SITUATION_CONSENT_SCOPE,
   SITUATION_CONSENT_TEXT,
@@ -143,4 +145,122 @@ describe("health-data consent form gate", () => {
     expect(source).toContain('action: "revoke"');
     expect(source).not.toContain("/api/klaviyo/subscribe");
   });
+});
+
+describe("intake availability and submission regressions", () => {
+  const source = readFileSync("app/page-client.jsx", "utf8");
+
+  it.each([true, false])("executes availability with restored state setters (booking enabled: %s)", async (bookingEnabled) => {
+    const declarations = [
+      source.match(/const \[availableTherapists, setAvailableTherapists\] = useState\(\[\]\);/)?.[0],
+      source.match(/const \[loadingAvailability, setLoadingAvailability\] = useState\(false\);/)?.[0],
+    ];
+    expect(declarations.every(Boolean)).toBe(true);
+    const start = source.indexOf("async function loadAvailability()");
+    const end = source.indexOf("\n  loadAvailability();", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const setAvailable = vi.fn();
+    const setLoading = vi.fn();
+    const setters = [setAvailable, setLoading];
+    const fetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        members: [
+          { id: "proposal", active: true, available_for_intake: true },
+          { id: "booking", active: true, available_for_intake: true },
+          { id: "inactive", active: false, available_for_intake: true },
+        ],
+        bookingSettings: [{ therapist_id: "booking", booking_enabled: bookingEnabled }],
+      }),
+    }));
+    const consoleError = vi.fn();
+    await runInNewContext(`${declarations.join("\n")}\n${source.slice(start, end)}\nloadAvailability();`, {
+      useState: initial => [initial, setters.shift()],
+      isMounted: true,
+      fetch,
+      setDbMatchingScores: vi.fn(),
+      teamMembers: [
+        { id: "proposal", name: "Synthetic Proposal", calendar_mode: "proposal" },
+        { id: "booking", name: "Synthetic Booking", calendar_mode: "booking" },
+        { id: "inactive", name: "Synthetic Inactive", calendar_mode: "proposal" },
+      ],
+      console: { log: vi.fn(), error: consoleError },
+    });
+    expect(fetch).toHaveBeenCalledWith("/api/public-availability", { cache: "no-store" });
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(setLoading.mock.calls).toEqual([[true], [false]]);
+    expect(Array.from(setAvailable.mock.calls[0][0])).toEqual(bookingEnabled ? ["proposal", "booking"] : ["proposal"]);
+  });
+
+  it.each(["proposal", "booking"])("submits without sensitive fields in %s mode", async (calendarMode) => {
+    const context = makeSubmitContext(calendarMode);
+    await runSubmit(context);
+    expect(context.approveHealthRecipient).not.toHaveBeenCalled();
+    expect(context.fetch.mock.calls.map(([url]) => url)).toEqual(
+      calendarMode === "booking" ? ["/api/booking/book", "/api/form-submit"] : ["/api/form-submit"]
+    );
+    expect(context.requestFinalizedRef.current).toBe(true);
+  });
+
+  it.each(["proposal", "booking"])("authorizes topics before booking or finalization in %s mode", async (calendarMode) => {
+    const context = makeSubmitContext(calendarMode);
+    context.form.themen = ["synthetic-topic"];
+    context.topicConsentToken = "a".repeat(64);
+    const calls = [];
+    context.approveHealthRecipient.mockImplementation(async () => { calls.push("recipient"); return true; });
+    context.fetch.mockImplementation(async url => {
+      calls.push(url);
+      return { ok: true, json: async () => ({ ok: true, id: "synthetic-draft" }) };
+    });
+    await runSubmit(context);
+    expect(calls).toEqual(calendarMode === "booking"
+      ? ["recipient", "/api/booking/book", "/api/form-submit"]
+      : ["recipient", "/api/form-submit"]);
+    expect(context.requestFinalizedRef.current).toBe(true);
+    const finalCall = context.fetch.mock.calls.find(([url]) => url === "/api/form-submit");
+    expect(JSON.parse(finalCall[1].body)).toMatchObject({
+      anfrageId: "synthetic-draft", booking_token: "synthetic-booking-token",
+      topicConsentToken: context.topicConsentToken,
+      agbAccepted: true, privacyNoticeAcknowledged: true,
+    });
+  });
+
+  it("does not book or finalize after rejected recipient authorization", async () => {
+    const context = makeSubmitContext("booking");
+    context.form.themen = ["synthetic-topic"];
+    context.topicConsentToken = "a".repeat(64);
+    context.approveHealthRecipient.mockRejectedValue(new Error("RECIPIENT_CONSENT_UNAVAILABLE"));
+    await runSubmit(context);
+    expect(context.fetch).not.toHaveBeenCalled();
+    expect(context.requestFinalizedRef.current).toBe(false);
+    expect(context.setSubmitting).toHaveBeenLastCalledWith(false);
+  });
+
+  function makeSubmitContext(calendarMode) {
+    return {
+      submitting: false, calendarMode,
+      form: { check_agb: true, check_datenschutz: true, themen: [], email: "test@example.invalid", terminISO: "2026-12-14T12:00:00.000Z" },
+      topicConsentToken: "", situationConsentToken: "",
+      assignedTherapistId: "coach-1",
+      selectedTherapist: { id: "coach-1", name: "Synthetic Coach" },
+      teamMembers: [], draftRequestId: "synthetic-draft", anfrageId: null,
+      bookingToken: "synthetic-booking-token", tokenFromUrl: "", formStartedAt: 0,
+      AGB_VERSION, PRIVACY_NOTICE_VERSION, HEALTH_DATA_RECIPIENT_NOTICE_VERSION,
+      healthDataRecipientNotice: () => "Synthetic notice",
+      window: { confirm: vi.fn(() => true) },
+      approveHealthRecipient: vi.fn(async () => true),
+      fetch: vi.fn(async () => ({ ok: true, json: async () => ({ ok: true, id: "synthetic-draft" }) })),
+      setSubmitting: vi.fn(), setStep: vi.fn(), alert: vi.fn(),
+      requestFinalizedRef: { current: false }, console: { error: vi.fn() },
+    };
+  }
+
+  function runSubmit(context) {
+    const start = source.indexOf("const send = async () => {");
+    const end = source.indexOf("\nasync function grantScopedConsent", start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    return runInNewContext(`${source.slice(start, end)}\nsend();`, context);
+  }
 });

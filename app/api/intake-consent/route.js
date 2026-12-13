@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import { createClient } from "@supabase/supabase-js";
 import {
   HEALTH_DATA_CONSENT_VERSION,
+  attachHealthDataConsent,
   findActiveHealthDataConsent,
   hashHealthDataConsentToken,
   newHealthDataConsentToken,
@@ -171,17 +172,31 @@ export async function POST(req) {
       const consent =
         (await findActiveHealthDataConsent(supabase, body.consentToken, {
           requestId,
+          allowUnlinked: true,
           expectedVersion: SITUATION_CONSENT_VERSION,
         })) ||
         (await findActiveHealthDataConsent(supabase, body.consentToken, {
           requestId,
+          allowUnlinked: true,
           expectedVersion: TOPIC_CONSENT_VERSION,
         })) ||
         (await findActiveHealthDataConsent(supabase, body.consentToken, {
           requestId,
+          allowUnlinked: true,
           expectedVersion: HEALTH_DATA_CONSENT_VERSION,
         }));
       if (!consent) return json({ error: "CONSENT_NOT_FOUND" }, 404);
+
+      const linked = await attachHealthDataConsent(supabase, consent, requestId);
+      if (
+        !linked ||
+        !(await findActiveHealthDataConsent(supabase, body.consentToken, {
+          requestId,
+          expectedVersion: consent.text_version,
+        }))
+      ) {
+        return json({ error: "CONSENT_NOT_FOUND" }, 404);
+      }
 
       await recordServerEvidence(supabase, {
         requestId,
