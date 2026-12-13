@@ -7,9 +7,27 @@ Basis: `5c76fd766074bf60f8fe49ecf5e5b1c160c6937b`, Production-Deployment
 08.12.2026, 21:40:28 UTC. Vorheriges Production-Deployment: `bdf6b714`.
 Branch: `hotfix/intake-consent-availability`.
 Arbeitskopie: `/workspaces/poise-intake-hotfix`.
+Commit: `f28125bbed8443692194aeab2fa3a90fd8406b99`.
+PR: https://github.com/poiseconnect/Poiseconnect/pull/16 (gegen `main`, offen,
+Checks bestanden, nicht gemergt).
+Vercel Preview: https://poiseconnect-7cjto7vjj-sebastians-projects-ebc03f9c.vercel.app
+(Deployment `8511180188`, erfolgreich 13.12.2026 10:40:49 UTC, SSO-Schutz
+beobachtet; GET antwortet mit Redirect zur Vercel-Anmeldung).
+Production und `main` waren bei letzter Pruefung weiterhin auf `5c76fd7`.
 Keine uncommitteten Dateien aus `/workspaces/Poiseconnect` uebernommen.
-Kein Commit, Push, Merge oder Deployment ausgefuehrt; keine Produktionsabfrage,
-Migration, Kontaktaufnahme oder produktive Konfigurationsaenderung.
+Kein Merge, Production-Deployment, Produktionsdatenzugriff/-schreibzugriff,
+Migration oder Kontaktaufnahme ausgefuehrt.
+
+**Preview-Isolation NICHT VERIFIZIERT:** Vercel-Projektbindung und Preview-
+Environment-Variablen sind aus dieser Workspace-Integration nicht lesbar;
+der Vercel-CLI-Zugang fehlt. Der SSO-Redirect schuetzt den Zugriff, beweist
+aber keine isolierte Supabase-DB oder Mail-/Kalenderziele. Vor einem Submit
+muss eine autorisierte Person in Vercel Project Settings > Environment
+Variables > Preview bestaetigen, dass `NEXT_PUBLIC_SUPABASE_URL` und
+`SUPABASE_SERVICE_ROLE_KEY` zu einem dedizierten Testprojekt gehoeren,
+Resend deaktiviert oder auf einen Test-/Sink-Modus gesetzt ist und Google-
+OAuth/Calendar ausschliesslich Testkalender verwenden. Secret-Werte nicht
+teilen. Bis zu dieser Pruefung wurde kein manueller E2E-Test ausgefuehrt.
 
 ## Ursachen und Umfang
 
@@ -154,6 +172,25 @@ Loeschen, Wiederherstellen von Gesundheitsdaten oder Anschreiben.
    Fehler wieder her, daher ggf. den zuvor geprueften `bdf6b714` bevorzugen.
    Entscheidung anhand aktueller Deployment-/Schema-Kompatibilitaet;
    vorhandene Drafts/Consents nicht loeschen oder umhaengen.
+
+## Preview-Test nach Isolationsfreigabe
+
+1. Preview-URL oben oeffnen und ueber Vercel SSO anmelden. Die Besitzerin bzw.
+   der Besitzer des Vercel-Projekts muss vorab die Preview-Environment-Scope-
+   Zuordnung zu Test-Supabase, Mail-Sink/abgeschaltetem Resend und Testkalender
+   bestaetigen. Ohne diese Bestaetigung nicht absenden.
+2. Proposal-Coach aus dem isolierten Testbestand waehlen; synthetischen Namen
+   und `test@example.invalid` verwenden. Consent fuer Themen und/oder Situation
+   erteilen, das Formular bis zum Ende fortsetzen und Submit ausloesen.
+3. Erwartung: Draft wird angelegt, Recipient-Freigabe antwortet erfolgreich,
+   Submit zeigt Erfolg und genau derselbe Testdatensatz wechselt auf `neu` und
+   ist im Test-Admin-Dashboard sichtbar. Benachrichtigungen bleiben im Sink/
+   abgeschaltet; keine echten Personen kontaktieren.
+4. Optionaler Booking-Zweig nur mit explizitem Test-Coach und Testkalender;
+   Proposal-Test allein darf keinen Google-Termin erzeugen. Danach in der
+   Test-DB den Status und die Consent-Zuordnung lesen, keine produktiven Daten.
+5. Testdokumentation enthaelt nur Commit, UTC-Zeitfenster, Route-Statuscodes
+   und synthetische Test-IDs; keine Browser-Bodies, Tokens oder PII.
 
 ## Neues Systemwissen
 
